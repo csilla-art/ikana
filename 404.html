@@ -97,7 +97,7 @@ a{color:inherit}
       <a href="#cikkek">Írások</a>
       <a href="#evkor">Évkör</a>
       <a href="#kerdesek">Kérdések</a>
-      <a href="#tanfolyam">A tanfolyam</a>
+      <a href="#tanfolyam">Tanfolyam</a>
     </nav>
   </div>
 </header>
@@ -238,9 +238,9 @@ a.entry:hover h3,a.entry:focus-visible h3{color:var(--plum)}
 .band img{display:block;width:100%;height:auto}
 </style>
 <figure class="band"><picture><source type="image/avif" srcset="img/naplemente-nadas-480.avif 480w, img/naplemente-nadas-800.avif 800w, img/naplemente-nadas-1280.avif 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><source type="image/webp" srcset="img/naplemente-nadas-480.webp 480w, img/naplemente-nadas-800.webp 800w, img/naplemente-nadas-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><img src="img/naplemente-nadas-1280.jpg" alt="Naplemente a nádas fölött a Hanságban" loading="lazy" width="1280" height="733" decoding="async"></picture><figcaption>A Hanság, nyáron. Saját felvétel.</figcaption></figure>
-<section class="wrap list-head" id="cikkek" data-eyebrow="négy bejárat">
+<section class="wrap list-head" id="cikkek" data-eyebrow="tanító történetek">
   <h2>Az írások</h2>
-  <p>Ugyanaz az anyag, négyféle bejárattal. Válassz, ahogy gondolkodni szeretnél.</p>
+  <p>Mindegyik egy szó vagy egy asszony nyomát követi végig, és a végén ott van, ami ebből ránk tartozik. Ugyanaz az anyag, négyféle bejárattal — válassz, ahogy gondolkodni szeretnél.</p>
   <div class="doors" role="tablist">
     <button role="tab" id="d-sorrend" aria-selected="true">Sorrend</button>
     <button role="tab" id="d-ido" aria-selected="false">Idő</button>
@@ -2824,6 +2824,11 @@ figcaption{color:#55604f!important}
 #article .artfig figcaption,#article figcaption{color:#55604f!important}
 #article .src{color:#55604f!important}
 #article .tag,.art .tag{color:#6d5121!important}
+
+/* A menü soha ne törjön szó közben, és szűk telefonon is elférjen */
+.nav{flex-wrap:nowrap!important;gap:14px!important}
+.nav a{white-space:nowrap!important}
+@media (max-width:430px){.nav{gap:11px!important;font-size:.66rem!important;letter-spacing:.08em!important}}
 </style>
 </body>
 </html>
