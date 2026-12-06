@@ -163,8 +163,26 @@ a{color:inherit}
     <p>1885-ben szegedi falvakban megkérdezték az asszonyokat, ki a Nagyboldogasszony. Akik nem jártak hitoktatásra, azt mondták: Szent Anna.</p>
     <p>1900-ban egy néprajzos feljegyzett egy nőt, akinek saját sátra volt, és aki minden hónap 9-én, 19-én és 29-én táncolt. Az anyja melegítette neki a dobot.</p>
     <p class="src">Mindháromnak megvan a helye a kötetben és az oldalszáma. Az írásokban ott áll.</p>
+    <p class="src"><a href="#ki-irja">Ki írja ezt &rarr;</a></p>
   </div>
 </section>
+
+<section class="wrap about" id="ki-irja" data-eyebrow="aki írja">
+  <h2>Ki írja ezt</h2>
+  <p>Farkas Csilla vagyok.</p>
+  <p>Győrben születtem, de a gyerekkorom nagy része egy rábaközi faluban telt. Onnan való az egész családom: a szüleim, a nagyszüleim, és azok is, akiket már csak hírből ismerek.</p>
+  <p>Abban a faluban nem volt dolgom. Csatangoltam. És minden házba bejáratos voltam — leültem az öregek mellé, és szinte mindegyik tanított nekem valamit. Volt köztük egy vak néni, aki csuda dolgokat tudott.</p>
+  <p>Akkor nem tudtam, hogy ez bármi. Azt hittem, ilyen egy falu.</p>
+  <p>Később derült ki, hogy ugyanezekhez az emberekhez néprajzosok is eljártak, és a nevük ott áll a gyűjtések végén, az adatközlők között.</p>
+  <p>A saját családomból is. <strong>Jámbor János</strong> néven szerepel a könyvekben az, akit a családban Giczi Jánosnak hívtak: a nagyapám testvére. Az apai nagyapámat, <strong>Farkas Ignácot</strong>, a faluban „Tudós Ignác”-nak csúfolták, és ő nem nyilatkozott. Nem szerette, ha kikérdezik. Olvasni viszont rengeteget olvasott.</p>
+  <p>Egyikükkel sem találkoztam: mind a ketten meghaltak, mire megszülettem. Amit tudok róluk, azt a családban mondták el — ez emlékezés, nem forrás, és ezt itt is kiírom.</p>
+  <p>Az egyik tehát más néven került a könyvbe. A másik nem engedte, hogy beírják. Talán innen jön, hogy engem azóta is az érdekel, kinek maradt meg a neve, és kinek nem.</p>
+  <p>Gyerekként volt egy könyvem, amit szétolvastam: Timaffy László <em>A Tündértó titka</em> című kisalföldi népmesegyűjteménye (Móra, 1987). Sírtam rajta, és a kedvencem volt. Évekkel később került a kezembe ugyanattól a szerzőtől a mondagyűjtemény, a <em>Táltosok, tudósok, boszorkányok</em> (Hazánk, 1992). Abban vettem észre azt, amiről az egyik írás szól: hogy a férfi táltosoknak neve van benne, a boszorkányoknak nincs.</p>
+  <p>Közgazdásznak tanultam, és évekig vittem egy kört, ahol nőkkel dolgoztam, élőben. Tanultam asztrológiát, gyógynövénytant, természetgyógyászatot, és belenéztem sokféle gyógymódba. Gyerekkoromban Agatha Christie volt a kedvencem, és azt hiszem, ez megmaradt: mindennek utánanézek, és amit nem találok, arról megmondom, hogy nem találtam.</p>
+  <p>Ezért van minden mellett évszám és oldalszám: hogy ne kelljen elhinned nekem semmit.</p>
+  <p class="zar"><strong>Nézz utána. A forrás ott áll mellette, és ettől az egész a tiéd lesz, nem az enyém.</strong></p>
+</section>
+
 
 
 <div class="aprok">
@@ -2005,7 +2023,7 @@ Object.assign(TESTS, {
   }
 
 
-  var SECT = {start:1,cikkek:1,evkor:1,kerdesek:1,tanfolyam:1,"mi-ez":1,home:1,maroom:1,article:1};
+  var SECT = {start:1,cikkek:1,evkor:1,kerdesek:1,tanfolyam:1,"mi-ez":1,"ki-irja":1,home:1,maroom:1,article:1};
   var B = (window.__BASE__||"/");
   function hrefFor(id){ return SECT[id] ? B+"#"+id : B+"irasok/"+id; }
   window.hrefFor = hrefFor;
@@ -2829,6 +2847,12 @@ figcaption{color:#55604f!important}
 .nav{flex-wrap:nowrap!important;gap:14px!important}
 .nav a{white-space:nowrap!important}
 @media (max-width:430px){.nav{gap:11px!important;font-size:.66rem!important;letter-spacing:.08em!important}}
+
+#ki-irja .zar{margin-top:22px;padding-top:16px;border-top:1px solid var(--rule)}
+#ki-irja p{margin:0 0 14px}
+
+#ki-irja p{text-align:left!important}
+#ki-irja h2,#ki-irja .zar{text-align:center!important}
 </style>
 </body>
 </html>
