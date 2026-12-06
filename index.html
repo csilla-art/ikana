@@ -2,6 +2,20 @@
 <html lang="hu">
 <head>
 <meta charset="utf-8">
+<script>
+(function(){
+  /* A lap gyokere: GitHub Pages alkonyvtar (/ikana/) vagy sajat domain (/). */
+  var p = location.pathname, b = "/";
+  var m = p.match(/^\/([^\/]+)\/(?=irasok\/|$)/);
+  if (m && m[1] !== "irasok") b = "/" + m[1] + "/";
+  else if (/^\/[^\/]+\/?$/.test(p) && !/^\/irasok/.test(p) && p !== "/") {
+    /* /ikana vagy /ikana/ */
+    b = p.replace(/\/?$/, "/");
+  }
+  window.__BASE__ = b;
+  document.write('<base href="' + b + '">');
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ikana — írások a női vonalról</title>
 <meta name="description" content="Negyvenkilenc heti lecke nőknek, az évkör nyolc állomására építve. Minden tétel mellett ott van, honnan van: néprajzi gyűjtés, oldalszámmal. Indulás 2026. december 21.">
@@ -18,16 +32,16 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Nő ül egy erdei patak partján, fölötte az Ikana felirat">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" as="image" href="/img/patak-no-1280.avif" type="image/avif" fetchpriority="high">
+
 <style>
-@font-face{font-family:'Spectral';font-style:normal;font-weight:400;font-display:swap;src:url('/f/spectral-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'Spectral';font-style:normal;font-weight:400;font-display:swap;src:url('/f/spectral-latin-ext-400-normal.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'Spectral';font-style:normal;font-weight:600;font-display:swap;src:url('/f/spectral-latin-600-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'Spectral';font-style:normal;font-weight:600;font-display:swap;src:url('/f/spectral-latin-ext-600-normal.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'Spectral';font-style:italic;font-weight:400;font-display:swap;src:url('/f/spectral-latin-400-italic.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'Spectral';font-style:italic;font-weight:400;font-display:swap;src:url('/f/spectral-latin-ext-400-italic.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url('/f/ibm-plex-mono-latin-500-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url('/f/ibm-plex-mono-latin-ext-500-normal.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Spectral';font-style:normal;font-weight:400;font-display:swap;src:url('f/spectral-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Spectral';font-style:normal;font-weight:400;font-display:swap;src:url('f/spectral-latin-ext-400-normal.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Spectral';font-style:normal;font-weight:600;font-display:swap;src:url('f/spectral-latin-600-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Spectral';font-style:normal;font-weight:600;font-display:swap;src:url('f/spectral-latin-ext-600-normal.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Spectral';font-style:italic;font-weight:400;font-display:swap;src:url('f/spectral-latin-400-italic.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Spectral';font-style:italic;font-weight:400;font-display:swap;src:url('f/spectral-latin-ext-400-italic.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url('f/ibm-plex-mono-latin-500-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url('f/ibm-plex-mono-latin-ext-500-normal.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 </style>
 
 <style>
@@ -77,13 +91,13 @@ a{color:inherit}
 </style>
 <header class="site-head">
   <div class="wrap">
-    <a class="brand" href="/#start">Ikana<small>Írások a női vonalról</small></a>
+    <a class="brand" href="#start">Ikana<small>Írások a női vonalról</small></a>
     <nav class="nav">
-      <a href="/#start">Kezdés</a>
-      <a href="/#cikkek">Írások</a>
-      <a href="/#evkor">Évkör</a>
-      <a href="/#kerdesek">Kérdések</a>
-      <a href="/#tanfolyam">A tanfolyam</a>
+      <a href="#start">Kezdés</a>
+      <a href="#cikkek">Írások</a>
+      <a href="#evkor">Évkör</a>
+      <a href="#kerdesek">Kérdések</a>
+      <a href="#tanfolyam">A tanfolyam</a>
     </nav>
   </div>
 </header>
@@ -95,7 +109,7 @@ a{color:inherit}
 .heroimg figcaption{max-width:40rem;margin:0 auto;padding:9px 20px 0;font:400 .76rem/1.6 var(--mono);color:var(--muted)}
 </style>
 <figure class="heroimg">
-  <picture><source type="image/avif" srcset="/img/patak-no-480.avif 480w, /img/patak-no-800.avif 800w, /img/patak-no-1280.avif 1280w" sizes="100vw"><source type="image/webp" srcset="/img/patak-no-480.webp 480w, /img/patak-no-800.webp 800w, /img/patak-no-1280.webp 1280w" sizes="100vw"><img src="/img/patak-no-1280.jpg" alt="Nő ül egy erdei patak partján, lábát a vízbe lógatva, mögötte búzatábla" width="1280" height="715" decoding="async" fetchpriority="high"></picture>
+  <picture><source type="image/avif" srcset="img/patak-no-480.avif 480w, img/patak-no-800.avif 800w, img/patak-no-1280.avif 1280w" sizes="100vw"><source type="image/webp" srcset="img/patak-no-480.webp 480w, img/patak-no-800.webp 800w, img/patak-no-1280.webp 1280w" sizes="100vw"><img src="img/patak-no-1280.jpg" alt="Nő ül egy erdei patak partján, lábát a vízbe lógatva, mögötte búzatábla" width="1280" height="715" decoding="async" fetchpriority="high"></picture>
   <figcaption>Egy patak, nyár elején.</figcaption>
 </figure>
 
@@ -156,12 +170,12 @@ a{color:inherit}
 <div class="aprok">
   <p class="aprok-fej">apróságok útközben</p>
 
-  <a class="apro" href="/irasok/jobb-anya">
+  <a class="apro" href="irasok/jobb-anya">
     <span class="apro-n">229<small>év</small></span>
     <span class="apro-t">Ennyi kellett ahhoz, hogy a <b>jobb anya</b> szó nagyanyából boszorkány legyen. 1562 → 1791.</span>
   </a>
 
-  <a class="apro" href="/irasok/soos-peter">
+  <a class="apro" href="irasok/soos-peter">
     <span class="apro-n sm">180 : 0<small>oldal : név</small></span>
     <span class="apro-t">Száznyolcvan oldal kisalföldi népmonda. A férfiaknak van nevük. A nőknek nincs.</span>
   </a>
@@ -169,10 +183,10 @@ a{color:inherit}
   <div class="cetli" style="--rot:-1.7deg">
     <span class="tape"></span>
     <span class="cet-line">Hét dolgot csináltál ma. Egyik sem kerül fel soha semmilyen teendőlistára.</span>
-    <a class="cet-go" href="/irasok/het-dolog">az írásban &rarr;</a>
+    <a class="cet-go" href="irasok/het-dolog">az írásban &rarr;</a>
   </div>
 
-  <a class="apro" href="/irasok/najduk">
+  <a class="apro" href="irasok/najduk">
     <span class="apro-n sm">9 · 19 · 29<small>a hónap napjai</small></span>
     <span class="apro-t">Egy 1900-ban feljegyzett nő ezeken a napokon táncolt. Az anyja melegítette neki a dobot.</span>
   </a>
@@ -223,7 +237,7 @@ a.entry:hover h3,a.entry:focus-visible h3{color:var(--plum)}
 .band{margin:40px 0 0}
 .band img{display:block;width:100%;height:auto}
 </style>
-<figure class="band"><picture><source type="image/avif" srcset="/img/naplemente-nadas-480.avif 480w, /img/naplemente-nadas-800.avif 800w, /img/naplemente-nadas-1280.avif 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><source type="image/webp" srcset="/img/naplemente-nadas-480.webp 480w, /img/naplemente-nadas-800.webp 800w, /img/naplemente-nadas-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><img src="/img/naplemente-nadas-1280.jpg" alt="Naplemente a nádas fölött a Hanságban" loading="lazy" width="1280" height="733" decoding="async"></picture><figcaption>A Hanság, nyáron. Saját felvétel.</figcaption></figure>
+<figure class="band"><picture><source type="image/avif" srcset="img/naplemente-nadas-480.avif 480w, img/naplemente-nadas-800.avif 800w, img/naplemente-nadas-1280.avif 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><source type="image/webp" srcset="img/naplemente-nadas-480.webp 480w, img/naplemente-nadas-800.webp 800w, img/naplemente-nadas-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><img src="img/naplemente-nadas-1280.jpg" alt="Naplemente a nádas fölött a Hanságban" loading="lazy" width="1280" height="733" decoding="async"></picture><figcaption>A Hanság, nyáron. Saját felvétel.</figcaption></figure>
 <section class="wrap list-head" id="cikkek" data-eyebrow="négy bejárat">
   <h2>Az írások</h2>
   <p>Ugyanaz az anyag, négyféle bejárattal. Válassz, ahogy gondolkodni szeretnél.</p>
@@ -241,7 +255,7 @@ a.entry:hover h3,a.entry:focus-visible h3{color:var(--plum)}
 <div class="aprok">
   <p class="aprok-fej">amit a források mondanak</p>
 
-  <a class="apro" href="/irasok/perekben-no">
+  <a class="apro" href="irasok/perekben-no">
     <span class="apro-n sm">17–18. sz.<small>boszorkányperek</small></span>
     <span class="apro-t">A perekben szereplő táltos <b>következetesen nő</b>. A férfi táltos a 19–20. századi mondáké.</span>
   </a>
@@ -249,15 +263,15 @@ a.entry:hover h3,a.entry:focus-visible h3{color:var(--plum)}
   <div class="cetli" style="--rot:1.4deg">
     <span class="tape"></span>
     <span class="cet-line">A villámhárító nem állítja meg a vihart. Utat ad neki.</span>
-    <a class="cet-go" href="/irasok/villamharito">az írásban &rarr;</a>
+    <a class="cet-go" href="irasok/villamharito">az írásban &rarr;</a>
   </div>
 
-  <a class="apro" href="/irasok/kikelet">
+  <a class="apro" href="irasok/kikelet">
     <span class="apro-n">1559<small>első írásos adat</small></span>
     <span class="apro-t">A <b>kikelet</b> szó legkorábbi előfordulása: <em>ki keletre</em>. Az eredeti jelentése: kizöldül.</span>
   </a>
 
-  <a class="apro" href="/irasok/kikelet">
+  <a class="apro" href="irasok/kikelet">
     <span class="apro-n">3 : 1<small>jelentés : igető</small></span>
     <span class="apro-t">Égtáj, évszak és kizöldülés — a magyar nyelv mindhármat ugyanabba az igébe tette. <em>Kel.</em></span>
   </a>
@@ -265,10 +279,10 @@ a.entry:hover h3,a.entry:focus-visible h3{color:var(--plum)}
   <div class="cetli" style="--rot:-1.6deg">
     <span class="tape"></span>
     <span class="cet-line">Az indokolt nem nem döntés. Ajánlat.</span>
-    <a class="cet-go" href="/irasok/magyarazod">az írásban &rarr;</a>
+    <a class="cet-go" href="irasok/magyarazod">az írásban &rarr;</a>
   </div>
 
-  <a class="apro" href="/irasok/magam">
+  <a class="apro" href="irasok/magam">
     <span class="apro-n sm">mag = ’test’<small>finnugor örökség</small></span>
     <span class="apro-t">Amikor azt mondod, hogy <b>magam</b>, a <em>mag</em> szó régi jelentését mondod ki. A sor: test → saját test → saját személy → maga.</span>
   </a>
@@ -276,10 +290,10 @@ a.entry:hover h3,a.entry:focus-visible h3{color:var(--plum)}
   <div class="cetli" style="--rot:1.2deg">
     <span class="tape"></span>
     <span class="cet-line">Minden ügyednek van egy sürgetője. Egynek nincs, és pontosan az marad el.</span>
-    <a class="cet-go" href="/irasok/het-dolog">az írásban &rarr;</a>
+    <a class="cet-go" href="irasok/het-dolog">az írásban &rarr;</a>
   </div>
 
-  <a class="apro" href="/irasok/kikelet">
+  <a class="apro" href="irasok/kikelet">
     <span class="apro-n sm">be-kelet<small>baranyai tájszó</small></span>
     <span class="apro-t">Ha van <em>kikelet</em>, van <em>bekelet</em> is. Az őszt jelentette. Ami kijön, és ami visszamegy.</span>
   </a>
@@ -288,7 +302,7 @@ a.entry:hover h3,a.entry:focus-visible h3{color:var(--plum)}
 
 <section class="wrap evkor" id="evkor" data-eyebrow="egy év, egy dolog">
 <figure class="evk-kep evk-kerek">
-  <picture><source type="image/avif" srcset="/img/evkor-kerek-480.avif 480w, /img/evkor-kerek-800.avif 800w, /img/evkor-kerek-1280.avif 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><source type="image/webp" srcset="/img/evkor-kerek-480.webp 480w, /img/evkor-kerek-800.webp 800w, /img/evkor-kerek-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><img src="/img/evkor-kerek-1280.jpg" alt="Az évkör nyolc állomása kör alakú ábrán, dátumokkal és igékkel, zöld-arany rajz" width="1280" height="1280" loading="lazy" decoding="async"></picture>
+  <picture><source type="image/avif" srcset="img/evkor-kerek-480.avif 480w, img/evkor-kerek-800.avif 800w, img/evkor-kerek-1280.avif 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><source type="image/webp" srcset="img/evkor-kerek-480.webp 480w, img/evkor-kerek-800.webp 800w, img/evkor-kerek-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><img src="img/evkor-kerek-1280.jpg" alt="Az évkör nyolc állomása kör alakú ábrán, dátumokkal és igékkel, zöld-arany rajz" width="1280" height="1280" loading="lazy" decoding="async"></picture>
 </figure>
 <h2>Az évkör</h2>
 <p class="k-lead">Nyolc ünnep egy évben. Nem nyolc téma — <b>egy dolgot</b> viszel át mind a nyolcon, és a következő télen más lesz, mint amikor elkezdted.</p>
@@ -302,7 +316,7 @@ a.entry:hover h3,a.entry:focus-visible h3{color:var(--plum)}
 <details class="kq evk"><summary><span class="evk-d">szept. 22.</span> Őszi napéjegyenlőség <span class="evk-v">· elszámolsz</span></summary><p class="evk-r"><span class="evk-l">Mit kapsz</span>a vonalat.</p><p class="evk-r"><span class="evk-l">Az egy mozdulat</span>vedd elő a decemberi papírt, és olvasd el. Írd alá egy mondatban, hol áll. Három válasz lehet, és mind a három rendben van: <b>megvan</b>; <b>nem jött össze</b>; vagy <b>közben kiderült, hogy nem is azt akartad.</b></p><div class="evk-sz"><p class="evk-r"><span class="evk-l">A szertartás</span><span class="evk-opt">ha van rá idő vagy ember</span>a megszáradt augusztusi csokor a parázsra kerül. Eltesz valamit, ami eláll — befőtt, lekvár, egy üveg szárított tea —, egy adagot a télnek. És kimondod azt az egy dolgot, ami <b>készen van</b>, és amit letettél. Nem azt, ami rossz.</p></div><p class="evk-r evk-q"><span class="evk-l">A kérdés</span>mi az, ami készen van, és amit mégis magadnál tartasz, mert nem tudod, mi lesz nélküle?</p><p class="evk-r"><span class="evk-l">Mit adsz tovább</span>a gombolyag — vagyis az, ami tényleg megvan belőle.</p></details>
 <details class="kq evk"><summary><span class="evk-d">nov. 1.</span> A küszöb ünnepe <span class="evk-v">· átviszed</span></summary><p class="evk-r"><span class="evk-l">Mit kapsz</span>a gombolyagot.</p><p class="evk-r"><span class="evk-l">Az egy mozdulat</span>nevezd meg, mi halt el belőle az év során, és mondd ki, hogy letetted. Gyújts egy gyertyát, és tedd az ablakba. Reggel fújd el.</p><div class="evk-sz"><p class="evk-r"><span class="evk-l">A szertartás</span><span class="evk-opt">ha van rá idő vagy ember</span>megterítesz egy helyet az asztalnál, és üresen hagyod: egy tányér, egy pohár. A gyertya a küszöbre vagy az ablakba kerül. Kimondod a nevét annak, akit hívsz — nem beszélsz hozzá, és nem várod, hogy válaszoljon. Aztán beszélsz róla a többieknek: nem a haláláról, hanem egy szokásáról. Reggel elmosod a tányért. <i>Ha friss a veszteség, ez nem kötelező — a gyertyát meggyújtani is ünnep.</i></p></div><p class="evk-r evk-q"><span class="evk-l">A kérdés</span>mi az, aminek a helyét nem jelölted meg soha?</p><p class="evk-r"><span class="evk-l">Mit adsz tovább</span>ami megmaradt.</p></details>
 <figure class="evk-kep evk-orso">
-  <picture><source type="image/avif" srcset="/img/orso-480.avif 480w, /img/orso-800.avif 800w, /img/orso-1280.avif 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><source type="image/webp" srcset="/img/orso-480.webp 480w, /img/orso-800.webp 800w, /img/orso-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><img src="/img/orso-1280.jpg" alt="Faorsó felgombolyított fonállal egy régi fa asztalon, mellette egy üres merített papír" width="1280" height="956" loading="lazy" decoding="async"></picture>
+  <picture><source type="image/avif" srcset="img/orso-480.avif 480w, img/orso-800.avif 800w, img/orso-1280.avif 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><source type="image/webp" srcset="img/orso-480.webp 480w, img/orso-800.webp 800w, img/orso-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><img src="img/orso-1280.jpg" alt="Faorsó felgombolyított fonállal egy régi fa asztalon, mellette egy üres merített papír" width="1280" height="956" loading="lazy" decoding="async"></picture>
   <figcaption>Egy orsó és egy üres papír. Ennyi kell hozzá.</figcaption>
 </figure>
 <p class="evk-note">Ha kihagysz egyet, nem buktál meg. A következő állomáson felveszed azzal, amid van. Ennyi.</p>
@@ -361,7 +375,7 @@ a.entry:hover h3,a.entry:focus-visible h3{color:var(--plum)}
 <section class="course" id="tanfolyam" data-eyebrow="negyvenkilenc hét">
   <div class="wrap">
     <figure>
-      <picture><source type="image/avif" srcset="/img/naplemente-fak-480.avif 480w, /img/naplemente-fak-800.avif 800w, /img/naplemente-fak-1280.avif 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><source type="image/webp" srcset="/img/naplemente-fak-480.webp 480w, /img/naplemente-fak-800.webp 800w, /img/naplemente-fak-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><img src="/img/naplemente-fak-1280.jpg" alt="Lemenő nap a fák között a láp fölött" loading="lazy" width="1280" height="733" decoding="async"></picture>
+      <picture><source type="image/avif" srcset="img/naplemente-fak-480.avif 480w, img/naplemente-fak-800.avif 800w, img/naplemente-fak-1280.avif 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><source type="image/webp" srcset="img/naplemente-fak-480.webp 480w, img/naplemente-fak-800.webp 800w, img/naplemente-fak-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><img src="img/naplemente-fak-1280.jpg" alt="Lemenő nap a fák között a láp fölött" loading="lazy" width="1280" height="733" decoding="async"></picture>
       <figcaption>A láp, napnyugtakor. Saját felvétel.</figcaption>
     </figure>
     <h2>A tanfolyam</h2>
@@ -394,15 +408,15 @@ a.entry:hover h3,a.entry:focus-visible h3{color:var(--plum)}
   <div class="cetli" style="--rot:1.6deg">
     <span class="tape"></span>
     <span class="cet-line">A fegyelmed ugyanannyi volt. A naptár volt rossz.</span>
-    <a class="cet-go" href="/irasok/januar">az írásban &rarr;</a>
+    <a class="cet-go" href="irasok/januar">az írásban &rarr;</a>
   </div>
 
-  <a class="apro" href="/irasok/ukapa-full">
+  <a class="apro" href="irasok/ukapa-full">
     <span class="apro-n">1395<small>a legkorábbi adat</small></span>
     <span class="apro-t">A szó, amivel a távoli őst megnevezzük, ekkor még <b>nagyanyát</b> jelentett.</span>
   </a>
 
-  <a class="apro" href="/irasok/ket-szo">
+  <a class="apro" href="irasok/ket-szo">
     <span class="apro-n">3<small>eljárás</small></span>
     <span class="apro-t">Asszony, szépasszony, boszorkány: három külön út, ugyanarra a célra.</span>
   </a>
@@ -410,10 +424,10 @@ a.entry:hover h3,a.entry:focus-visible h3{color:var(--plum)}
   <div class="cetli" style="--rot:-1.3deg">
     <span class="tape"></span>
     <span class="cet-line">Tizenhárom évig minden este fél tizenkettőkor álltam a mosogatónál. Az volt az első perc, amikor senki nem akart tőlem semmit.</span>
-    <a class="cet-go" href="/irasok/majd-ha-lesz-idom">az írásban &rarr;</a>
+    <a class="cet-go" href="irasok/majd-ha-lesz-idom">az írásban &rarr;</a>
   </div>
 
-  <a class="apro" href="/irasok/kerdes-1885">
+  <a class="apro" href="irasok/kerdes-1885">
     <span class="apro-n">1885<small>szegedi falvak</small></span>
     <span class="apro-t">Megkérdezték az asszonyokat, ki a Nagyboldogasszony. Akik nem jártak hitoktatásra, azt mondták: <b>Szent Anna</b>.</span>
   </a>
@@ -473,7 +487,7 @@ const ARTICLES = [
    sub:"A mondatról, ami nem az időről szól.",
    body:`<p class="yes"><span>Van valami, amit már évek óta el akarsz kezdeni.</span><span>Nem azért nem kezdted el, mert nem akarod.</span><span>Nem azért, mert léha vagy vagy lusta.</span><span>Nem azért, mert nem tudod, hogyan kell.</span><span>Hanem mert előbb lenne még valami.</span><span>Valami, aminek meg kellene történnie.</span><span>És az a valami még nem történt meg.</span></p>
 <p>Erről a „valamiről” lesz szó.</p>
-<figure class="artfig"><picture><source type="image/avif" srcset="/img/mosogato-ablak-480.avif 480w, /img/mosogato-ablak-800.avif 800w, /img/mosogato-ablak-1280.avif 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><source type="image/webp" srcset="/img/mosogato-ablak-480.webp 480w, /img/mosogato-ablak-800.webp 800w, /img/mosogato-ablak-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><img src="/img/mosogato-ablak-1280.jpg" alt="Konyhai mosogató az ablak alatt, odakint esti fény a kerten" width="1280" height="956" loading="lazy" decoding="async"></picture><figcaption>A mosogató az ablak alatt.</figcaption></figure>
+<figure class="artfig"><picture><source type="image/avif" srcset="img/mosogato-ablak-480.avif 480w, img/mosogato-ablak-800.avif 800w, img/mosogato-ablak-1280.avif 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><source type="image/webp" srcset="img/mosogato-ablak-480.webp 480w, img/mosogato-ablak-800.webp 800w, img/mosogato-ablak-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><img src="img/mosogato-ablak-1280.jpg" alt="Konyhai mosogató az ablak alatt, odakint esti fény a kerten" width="1280" height="956" loading="lazy" decoding="async"></picture><figcaption>A mosogató az ablak alatt.</figcaption></figure>
 <h2>Tizenhárom év a mosogatónál</h2>
 <p>Volt egy időszak, amikor minden este fél tizenkettőkor álltam a mosogatónál.</p>
 <p>Nem azért, mert akkor volt a mosogatás ideje. Azért, mert az volt az első pillanat a napban, amikor senki nem akart tőlem semmit.</p>
@@ -514,7 +528,7 @@ const ARTICLES = [
   {id:"kikelet", tag:"ÚESz · 1559", title:"Kikelet",
    teaser:"Három perc: egy szó, amiben benne van egy égtáj.",
    sub:"Egy szó, amiben benne van egy égtáj — és senki nem veszi észre.",
-   body:`<figure class="artfig"><picture><source type="image/avif" srcset="/img/ablak-napkelte-480.avif 480w, /img/ablak-napkelte-800.avif 800w, /img/ablak-napkelte-1280.avif 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><source type="image/webp" srcset="/img/ablak-napkelte-480.webp 480w, /img/ablak-napkelte-800.webp 800w, /img/ablak-napkelte-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><img src="/img/ablak-napkelte-1280.jpg" alt="Napkelte egy nagy ablakon át, a párkányon egy kibújt hajtás" width="1280" height="969" loading="lazy" decoding="async"></picture><figcaption>Napkelte, kelet felől.</figcaption></figure>
+   body:`<figure class="artfig"><picture><source type="image/avif" srcset="img/ablak-napkelte-480.avif 480w, img/ablak-napkelte-800.avif 800w, img/ablak-napkelte-1280.avif 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><source type="image/webp" srcset="img/ablak-napkelte-480.webp 480w, img/ablak-napkelte-800.webp 800w, img/ablak-napkelte-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><img src="img/ablak-napkelte-1280.jpg" alt="Napkelte egy nagy ablakon át, a párkányon egy kibújt hajtás" width="1280" height="969" loading="lazy" decoding="async"></picture><figcaption>Napkelte, kelet felől.</figcaption></figure>
 <p class="yes"><span>Van egy szó, amit évente egyszer kimondasz.</span><span>Mindig ugyanakkor.</span><span>Mindig ugyanúgy: szépen.</span><span>Nagymamás szó.</span><span>Ünnepi szó.</span><span>Soha nem gondoltál rá, mit jelent.</span><span>Most fogsz.</span></p>
 <p>Három perc az egész.</p>
 <h2>Mondd ki lassan</h2>
@@ -550,7 +564,7 @@ const ARTICLES = [
   {id:"jobb-anya", tag:"1562 → 1791", title:"A jobb anyából lett a boszorkány",
    teaser:"Egy magyar szó útja 1562-től 1791-ig, és ami közben történt a nőkkel.",
    sub:"Egy magyar szó útja 1562-től 1791-ig — és ami közben történt a nőkkel.",
-   body:`<figure class="artfig"><picture><source type="image/avif" srcset="/img/tukor-480.avif 480w, /img/tukor-800.avif 800w, /img/tukor-1280.avif 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><source type="image/webp" srcset="/img/tukor-480.webp 480w, /img/tukor-800.webp 800w, /img/tukor-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><img src="/img/tukor-1280.jpg" alt="Falnak támasztott nagy tükör egy világos szobában, benne nincs senki" width="1280" height="945" loading="lazy" decoding="async"></picture><figcaption>A tükör üres.</figcaption></figure>
+   body:`<figure class="artfig"><picture><source type="image/avif" srcset="img/tukor-480.avif 480w, img/tukor-800.avif 800w, img/tukor-1280.avif 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><source type="image/webp" srcset="img/tukor-480.webp 480w, img/tukor-800.webp 800w, img/tukor-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><img src="img/tukor-1280.jpg" alt="Falnak támasztott nagy tükör egy világos szobában, benne nincs senki" width="1280" height="945" loading="lazy" decoding="async"></picture><figcaption>A tükör üres.</figcaption></figure>
 <h2>Figyelj csak egy percre</h2>
 <p>Ha azt mondom: <strong>banya</strong> — mi jut eszedbe?</p>
 <p class="yes"><span>Görnyedt hát.</span><span>Savanyú száj.</span><span>Valaki, akit jobb elkerülni.</span><span>Egy arc a buszról.</span><span>Az anyós.</span><span>A szomszéd a harmadikról.</span><span>És az, hogy sérteni lehet vele.</span></p>
@@ -597,7 +611,7 @@ const ARTICLES = [
   {id:"boldog", tag:"ÚESz · Néprajzi Lexikon", title:"Negyven évig azt hittem, hogy ez a szó annyit tesz: jókedvű",
    teaser:"A boldog, és ami a tábla alatt van.",
    sub:"A boldog szóról, és arról, hogy miért nem azt jelenti, amit gondolsz.",
-   body:`<figure class="artfig"><picture><source type="image/avif" srcset="/img/mesz-alatt-480.avif 480w, /img/mesz-alatt-800.avif 800w, /img/mesz-alatt-1280.avif 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><source type="image/webp" srcset="/img/mesz-alatt-480.webp 480w, /img/mesz-alatt-800.webp 800w, /img/mesz-alatt-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><img src="/img/mesz-alatt-1280.jpg" alt="Fal, amelyről lemállott a fehér mész, alatta meleg agyagréteg" width="1280" height="978" loading="lazy" decoding="async"></picture><figcaption>Ami a meszelés alatt van.</figcaption></figure>
+   body:`<figure class="artfig"><picture><source type="image/avif" srcset="img/mesz-alatt-480.avif 480w, img/mesz-alatt-800.avif 800w, img/mesz-alatt-1280.avif 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><source type="image/webp" srcset="img/mesz-alatt-480.webp 480w, img/mesz-alatt-800.webp 800w, img/mesz-alatt-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><img src="img/mesz-alatt-1280.jpg" alt="Fal, amelyről lemállott a fehér mész, alatta meleg agyagréteg" width="1280" height="978" loading="lazy" decoding="async"></picture><figcaption>Ami a meszelés alatt van.</figcaption></figure>
 <h2>Mondd ki, mielőtt továbbolvasod</h2>
 <p class="pull">Boldog.</p>
 <p>Mondtad már ma. Vagy írtad valakinek.</p>
@@ -642,7 +656,7 @@ const ARTICLES = [
   {id:"soos-peter", tag:"Timaffy 1992 · Pócs 2017", title:"A férfi neve Soós Péter. A nőé: boszorkány.",
    teaser:"Száznyolcvan oldal kisalföldi népmonda, és egyetlen nőnek sincs neve.",
    sub:"",
-   body:`<figure class="artfig"><picture><source type="image/avif" srcset="/img/a-nev-helye-480.avif 480w, /img/a-nev-helye-800.avif 800w, /img/a-nev-helye-1280.avif 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><source type="image/webp" srcset="/img/a-nev-helye-480.webp 480w, /img/a-nev-helye-800.webp 800w, /img/a-nev-helye-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><img src="/img/a-nev-helye-1280.jpg" alt="Lila kötésű könyv egy asztalon, mellette egy üres papírcsík" width="1280" height="956" loading="lazy" decoding="async"></picture><figcaption>A név helye.</figcaption></figure>
+   body:`<figure class="artfig"><picture><source type="image/avif" srcset="img/a-nev-helye-480.avif 480w, img/a-nev-helye-800.avif 800w, img/a-nev-helye-1280.avif 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><source type="image/webp" srcset="img/a-nev-helye-480.webp 480w, img/a-nev-helye-800.webp 800w, img/a-nev-helye-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><img src="img/a-nev-helye-1280.jpg" alt="Lila kötésű könyv egy asztalon, mellette egy üres papírcsík" width="1280" height="956" loading="lazy" decoding="async"></picture><figcaption>A név helye.</figcaption></figure>
 <p class="yes"><span>Volt a faludban egy asszony, akihez elmentek, ha baj volt.</span><span>Tudtad, melyik ház az.</span><span>A nevére viszont nem emlékszel.</span><span>Volt a családodban egy nagyanya, akiről azt mondták, tudott valamit.</span><span>Azt is mondták, hogy jobb, ha nem beszélünk róla.</span><span>Hallottad a szót, hogy boszorkány.</span><span>És soha nem kérdezted meg, hogy hívták.</span></p>
 <p>Van egy lila kötésű könyvem 1992-ből. A címe <em>Táltosok, tudósok, boszorkányok</em>, az alcíme <em>Kisalföldi népmondák</em>, és dr. Timaffy László gyűjtötte. Az én vidékemről. Száznyolcvan oldal.</p>
 <p>Ezen a könyvön nőttem fel. Kislányként újra meg újra elolvastam, sírtam rajta, évekig ez volt a kedvencem. Úgy ismerem a történeteit, ahogy csak gyerekkori könyvet lehet ismerni.</p>
@@ -832,7 +846,7 @@ ARTICLES.push(
 {id:"ukapa-full", tag:"1395 → 1807", title:"Az ükapa kétszáz éves. Az ükanya hatszáz.",
  teaser:"A szó, amivel a távoli őst megnevezzük, 1395-ben nagyanyát jelentett.",
  sub:"Egy szóról, ami nem tűnt el, csak kitágult — és közben elcsúszott a közepe.",
- body:`<figure class="artfig"><picture><source type="image/avif" srcset="/img/nyolc-ko-480.avif 480w, /img/nyolc-ko-800.avif 800w, /img/nyolc-ko-1194.avif 1194w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><source type="image/webp" srcset="/img/nyolc-ko-480.webp 480w, /img/nyolc-ko-800.webp 800w, /img/nyolc-ko-1194.webp 1194w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><img src="/img/nyolc-ko-1194.jpg" alt="Nyolc kő egy sorban, fa asztalon, ablakfényben" width="1194" height="848" loading="lazy" decoding="async"></picture><figcaption>Nyolcan vannak.</figcaption></figure>
+ body:`<figure class="artfig"><picture><source type="image/avif" srcset="img/nyolc-ko-480.avif 480w, img/nyolc-ko-800.avif 800w, img/nyolc-ko-1194.avif 1194w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><source type="image/webp" srcset="img/nyolc-ko-480.webp 480w, img/nyolc-ko-800.webp 800w, img/nyolc-ko-1194.webp 1194w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><img src="img/nyolc-ko-1194.jpg" alt="Nyolc kő egy sorban, fa asztalon, ablakfényben" width="1194" height="848" loading="lazy" decoding="async"></picture><figcaption>Nyolcan vannak.</figcaption></figure>
 <p class="yes"><span>Mondtad már valakire, hogy ükapám.</span><span>Nem gondolkodtál rajta, mit jelent.</span><span>Azt hitted, hogy férfit jelöl, és az ükanya a párja.</span><span>A szó elején ott egy <em>ük-</em>, aminek külön nem tudsz jelentést adni.</span><span>Azt sem tudnád megmondani, pontosan hányadik nemzedék.</span><span>Soha nem néztél utána, mert miért is néztél volna.</span><span>És most mindjárt kiderül, hogy fordítva van.</span></p>
 <h2>A szó, ami elöl áll</h2>
 <p>Az <em>ük</em> nem kötőelem és nem nyomatékosító előtag. Önálló szó volt, és a legelső írásos adata <strong>1395-ből</strong> való, a Besztercei Szójegyzékből. Ott <em>yk</em> alakban áll.</p>
@@ -876,7 +890,7 @@ ARTICLES.push(
 {id:"lattad-szoltal", tag:"Harmadik szint", title:"Láttad. Szóltál. Utána te lettél a probléma.",
  teaser:"Ami ilyenkor elvész, az nem az igazad. Az, hogy bízol a szemedben.",
  sub:"Arról, ami a szólás után jön, és amire senki nem készít fel.",
- body:`<figure class="artfig"><picture><source type="image/avif" srcset="/img/nadas-szel-480.avif 480w, /img/nadas-szel-800.avif 800w, /img/nadas-szel-1280.avif 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><source type="image/webp" srcset="/img/nadas-szel-480.webp 480w, /img/nadas-szel-800.webp 800w, /img/nadas-szel-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><img src="/img/nadas-szel-1280.jpg" alt="Nádas a szélben, középen egyetlen egyenesen álló szál" width="1280" height="956" loading="lazy" decoding="async"></picture><figcaption>Nádas a szélben. Saját felvétel.</figcaption></figure>
+ body:`<figure class="artfig"><picture><source type="image/avif" srcset="img/nadas-szel-480.avif 480w, img/nadas-szel-800.avif 800w, img/nadas-szel-1280.avif 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><source type="image/webp" srcset="img/nadas-szel-480.webp 480w, img/nadas-szel-800.webp 800w, img/nadas-szel-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><img src="img/nadas-szel-1280.jpg" alt="Nádas a szélben, középen egyetlen egyenesen álló szál" width="1280" height="956" loading="lazy" decoding="async"></picture><figcaption>Nádas a szélben. Saját felvétel.</figcaption></figure>
 <p>Láttál valamit, amiről tudtad, hogy nem helyes.</p>
 <p>Először nem a másikat kérdezted meg. Magadat.</p>
 <p>Azt, hogy nem vagy-e túlérzékeny.</p>
@@ -920,7 +934,7 @@ ARTICLES.push(
 {id:"ket-szo", tag:"ÓMS · basïrqan · Máttaráhkká", title:"Két szó lecsúszott. A harmadikat ránk írták.",
  teaser:"Asszony, szépasszony, boszorkány: három külön eljárás, ugyanarra a célra.",
  sub:"Asszony, szépasszony, boszorkány: mit jelentettek, mielőtt azt jelentették, amit ma.",
- body:`<figure class="artfig"><picture><source type="image/avif" srcset="/img/harom-ko-480.avif 480w, /img/harom-ko-800.avif 800w, /img/harom-ko-1280.avif 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><source type="image/webp" srcset="/img/harom-ko-480.webp 480w, /img/harom-ko-800.webp 800w, /img/harom-ko-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><img src="/img/harom-ko-1280.jpg" alt="Három kő egy asztalon, a harmadikon fehér kendő" width="1280" height="835" loading="lazy" decoding="async"></picture><figcaption>A harmadikat letakarták.</figcaption></figure>
+ body:`<figure class="artfig"><picture><source type="image/avif" srcset="img/harom-ko-480.avif 480w, img/harom-ko-800.avif 800w, img/harom-ko-1280.avif 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><source type="image/webp" srcset="img/harom-ko-480.webp 480w, img/harom-ko-800.webp 800w, img/harom-ko-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><img src="img/harom-ko-1280.jpg" alt="Három kő egy asztalon, a harmadikon fehér kendő" width="1280" height="835" loading="lazy" decoding="async"></picture><figcaption>A harmadikat letakarták.</figcaption></figure>
 <h2>Mondd ki őket</h2>
 <p class="yes"><span>Az <strong>asszony</strong>: feleség.</span><span>A <strong>szépasszony</strong>: valami rossz a néphitben.</span><span>A <strong>boszorkány</strong>: aki rontást csinál.</span><span>Mindhármat érted.</span><span>Mindhármat használtad már.</span><span>Egyik sem szorul magyarázatra.</span><span>És egyikről sem gondoltad, hogy valaha mást jelentett.</span></p>
 <p>Pedig mind a három mást jelentett. És a harmadiknál kiderült valami, amire én sem számítottam, amikor utánanéztem.</p>
@@ -962,7 +976,7 @@ ARTICLES.push(
 {id:"kerdes-1885", tag:"Kálmány 1885 · Pócs 2017", title:"Egy kérdés, amire 1885 óta nincs válasz",
  teaser:"Megkérdezték a szegedi falvakban, ki a Nagyboldogasszony. És azt is, miért éppen kedd.",
  sub:"Egy szegedi gyűjtésről — és arról, hogy mit nem szabad hozzátenni.",
- body:`<figure class="artfig"><picture><source type="image/avif" srcset="/img/ko-korok-480.avif 480w, /img/ko-korok-800.avif 800w, /img/ko-korok-1280.avif 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><source type="image/webp" srcset="/img/ko-korok-480.webp 480w, /img/ko-korok-800.webp 800w, /img/ko-korok-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><img src="/img/ko-korok-1280.jpg" alt="Kő a vízben, körülötte szétfutó gyűrűk" width="1280" height="765" loading="lazy" decoding="async"></picture><figcaption>Egy kő. A többi kör.</figcaption></figure>
+ body:`<figure class="artfig"><picture><source type="image/avif" srcset="img/ko-korok-480.avif 480w, img/ko-korok-800.avif 800w, img/ko-korok-1280.avif 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><source type="image/webp" srcset="img/ko-korok-480.webp 480w, img/ko-korok-800.webp 800w, img/ko-korok-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><img src="img/ko-korok-1280.jpg" alt="Kő a vízben, körülötte szétfutó gyűrűk" width="1280" height="765" loading="lazy" decoding="async"></picture><figcaption>Egy kő. A többi kör.</figcaption></figure>
 <p>Hallottad már a <strong>Nagyboldogasszony</strong> szót, és valószínűleg augusztus tizenötödike jutott az eszedbe. Azt is tudod, hogy van <strong>Kisasszony</strong> napja, szeptember nyolcadikán. És ha megkérdeznének, azt mondanád, hogy mindkettő Máriáról szól, csak más eseményről.</p>
 <p>A nép mást válaszolt, és ezt valaki le is írta.</p>
 <h2>Amit 1885-ben feljegyeztek</h2>
@@ -1009,7 +1023,7 @@ ARTICLES.push(
 {id:"najduk", tag:"Jankó 1900 · Ethnographia", title:"A nő, aki dobolt. És az anyja, aki tartotta a tüzet.",
  teaser:"Saját sátra volt, és minden hónap 9-én, 19-én és 29-én táncolt. Az anyja melegítette a dobot.",
  sub:"Egy 1900-as feljegyzésről, amiben minden benne van, amit mondani szeretnék.",
- body:`<figure class="artfig"><picture><source type="image/avif" srcset="/img/boroka-tuz-480.avif 480w, /img/boroka-tuz-800.avif 800w, /img/boroka-tuz-1280.avif 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><source type="image/webp" srcset="/img/boroka-tuz-480.webp 480w, /img/boroka-tuz-800.webp 800w, /img/boroka-tuz-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><img src="/img/boroka-tuz-1280.jpg" alt="Parázs kőből rakott tűzhelyen, mellette borókaág és agyagcsésze" width="1280" height="755" loading="lazy" decoding="async"></picture><figcaption>Amit az anyja csinált.</figcaption></figure>
+ body:`<figure class="artfig"><picture><source type="image/avif" srcset="img/boroka-tuz-480.avif 480w, img/boroka-tuz-800.avif 800w, img/boroka-tuz-1280.avif 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><source type="image/webp" srcset="img/boroka-tuz-480.webp 480w, img/boroka-tuz-800.webp 800w, img/boroka-tuz-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><img src="img/boroka-tuz-1280.jpg" alt="Parázs kőből rakott tűzhelyen, mellette borókaág és agyagcsésze" width="1280" height="755" loading="lazy" decoding="async"></picture><figcaption>Amit az anyja csinált.</figcaption></figure>
 <p>Hallottad már, hogy a régi hagyományokban a dob a férfiak dolga volt. Azt is, hogy a női vonal „lágyabb”, „csendesebb”, „belsőbb”. És ha valaha került a kezedbe olyan könyv, ami erre rá is erősített, akkor valószínűleg el is fogadtad, mert nem volt mivel szembeállítani.</p>
 <p>Van mivel. Egy néprajzkutató 1900-ban leírt valamit, és az a leírás ma is olvasható.</p>
 <h2>Ki volt az, aki leírta</h2>
@@ -1063,7 +1077,7 @@ ARTICLES.push(
  sub:"Arról, hogy mit mondanak a bírósági jegyzőkönyvek — és mit mondanak a mesék.",
  body:`<p>Ha azt hallod, hogy <strong>táltos</strong>, valószínűleg egy férfi jelenik meg előtted. Lehet, hogy lóháton. Valószínűleg küzd valakivel. A mesékből is így ismered, a filmekből is, és ha valaha olvastál róla, ott is férfi volt.</p>
 <p>És soha nem jutott eszedbe megkérdezni, hogy <strong>honnan tudjuk ezt.</strong></p>
-<figure class="artfig"><picture><source type="image/avif" srcset="/img/ures-szek-480.avif 480w, /img/ures-szek-800.avif 800w, /img/ures-szek-1280.avif 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><source type="image/webp" srcset="/img/ures-szek-480.webp 480w, /img/ures-szek-800.webp 800w, /img/ures-szek-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><img src="/img/ures-szek-1280.jpg" alt="Üres fa szék egy meszelt falú, kőpadlós szobában" width="1280" height="956" loading="lazy" decoding="async"></picture><figcaption>A szék üres. A jegyzőkönyv nem.</figcaption></figure>
+<figure class="artfig"><picture><source type="image/avif" srcset="img/ures-szek-480.avif 480w, img/ures-szek-800.avif 800w, img/ures-szek-1280.avif 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><source type="image/webp" srcset="img/ures-szek-480.webp 480w, img/ures-szek-800.webp 800w, img/ures-szek-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><img src="img/ures-szek-1280.jpg" alt="Üres fa szék egy meszelt falú, kőpadlós szobában" width="1280" height="956" loading="lazy" decoding="async"></picture><figcaption>A szék üres. A jegyzőkönyv nem.</figcaption></figure>
 <h2>Két forrás, két válasz</h2>
 <p>A táltosról kétféle anyagunk van, és a kettő nem ugyanazt mondja.</p>
 <p>Az egyik a <strong>monda</strong>. Ezeket a 19–20. században jegyezték le, többnyire emberektől, akik hallották valakitől. Ebben a táltos férfi, és az a dolga, hogy megvívjon egy másik táltossal, gyakran bika vagy ló alakjában.</p>
@@ -1102,7 +1116,7 @@ ARTICLES.push(
 {id:"elso-szint", tag:"Első szint · a víz", title:"Az első szint úgy néz ki, mint a semmi",
  teaser:"Ezért lépi át mindenki. Pedig az érzéseid nem tartanak meg, ha a tested nincs otthon sehol.",
  sub:"A finomságról, és arról, hogy miért pont ezt hagyja ki mindenki.",
- body:`<figure class="artfig"><picture><source type="image/avif" srcset="/img/viz-kovek-480.avif 480w, /img/viz-kovek-800.avif 800w, /img/viz-kovek-1280.avif 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><source type="image/webp" srcset="/img/viz-kovek-480.webp 480w, /img/viz-kovek-800.webp 800w, /img/viz-kovek-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><img src="/img/viz-kovek-1280.jpg" alt="Patakvíz folyik át a köveken" width="1280" height="783" loading="lazy" decoding="async"></picture><figcaption>Mindenhez alkalmazkodik. Önmaga nem.</figcaption></figure>
+ body:`<figure class="artfig"><picture><source type="image/avif" srcset="img/viz-kovek-480.avif 480w, img/viz-kovek-800.avif 800w, img/viz-kovek-1280.avif 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><source type="image/webp" srcset="img/viz-kovek-480.webp 480w, img/viz-kovek-800.webp 800w, img/viz-kovek-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><img src="img/viz-kovek-1280.jpg" alt="Patakvíz folyik át a köveken" width="1280" height="783" loading="lazy" decoding="async"></picture><figcaption>Mindenhez alkalmazkodik. Önmaga nem.</figcaption></figure>
 <p>Voltál már tanfolyamon. Olvastál róla könyvet, lehet, hogy többet is. Volt olyan, hogy három napig tartott az, amit ott kaptál, és tényleg más volt a járásod. Aztán elmúlt, és nem tudtad, miért. És valahol megfordult a fejedben, hogy nálad biztos valami nem működik.</p>
 <p>Működik. Csak kimaradt az első lépcső.</p>
 <h2>Egy ismerős történet</h2>
@@ -1137,7 +1151,7 @@ ARTICLES.push(
 {id:"masodik-szint", tag:"Második szint", title:"A legtöbb nő itt megáll, és nem is akar továbbmenni",
  teaser:"Nem azért áll meg, mert nem bírja. Azért, mert a második működik.",
  sub:"A második szintről, ami működik — és pont ezért csapda.",
- body:`<figure class="artfig"><picture><source type="image/avif" srcset="/img/egbolt-480.avif 480w, /img/egbolt-800.avif 800w, /img/egbolt-1280.avif 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><source type="image/webp" srcset="/img/egbolt-480.webp 480w, /img/egbolt-800.webp 800w, /img/egbolt-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><img src="/img/egbolt-1280.jpg" alt="Halványkék égbolt egy oszló felhőcsíkkal, jobbra lent egy csupasz ág" width="1280" height="889" loading="lazy" decoding="async"></picture><figcaption>Az égbolt nem tartja vissza a levegőt.</figcaption></figure>
+ body:`<figure class="artfig"><picture><source type="image/avif" srcset="img/egbolt-480.avif 480w, img/egbolt-800.avif 800w, img/egbolt-1280.avif 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><source type="image/webp" srcset="img/egbolt-480.webp 480w, img/egbolt-800.webp 800w, img/egbolt-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><img src="img/egbolt-1280.jpg" alt="Halványkék égbolt egy oszló felhőcsíkkal, jobbra lent egy csupasz ág" width="1280" height="889" loading="lazy" decoding="async"></picture><figcaption>Az égbolt nem tartja vissza a levegőt.</figcaption></figure>
 <p>Volt már olyan, hogy beléptél egy szobába, és egy perc alatt más lett a levegő. Vagy hogy reggel feszes voltál, és a nap végén mindenki morgott a házban. És olyan is volt, hogy nyugodt voltál, és minden ment magától. Egy idő után pedig már számítottál rá, és néha használtad is.</p>
 <p>Erről szeretnék írni, mert ez igaz — és mert itt szokott megállni a legtöbb nő.</p>
 <h2>Egy ismerős történet</h2>
@@ -1171,7 +1185,7 @@ ARTICLES.push(
 {id:"szabadsag", tag:"Harmadik szint", title:"Nem elvették a szabadságodat. Átadtad.",
  teaser:"Abban a pillanatban, hogy a saját állapotod valaki mástól függ, elvesztetted.",
  sub:"A harmadik szintről: amikor az érzés és a logika összeáll.",
- body:`<figure class="artfig"><picture><source type="image/avif" srcset="/img/kulcs-belul-480.avif 480w, /img/kulcs-belul-800.avif 800w, /img/kulcs-belul-1280.avif 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><source type="image/webp" srcset="/img/kulcs-belul-480.webp 480w, /img/kulcs-belul-800.webp 800w, /img/kulcs-belul-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><img src="/img/kulcs-belul-1280.jpg" alt="Nyitott ajtó a kertre, a küszöb melletti padon egy kulcs" width="1280" height="860" loading="lazy" decoding="async"></picture><figcaption>A kulcs belül van.</figcaption></figure>
+ body:`<figure class="artfig"><picture><source type="image/avif" srcset="img/kulcs-belul-480.avif 480w, img/kulcs-belul-800.avif 800w, img/kulcs-belul-1280.avif 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><source type="image/webp" srcset="img/kulcs-belul-480.webp 480w, img/kulcs-belul-800.webp 800w, img/kulcs-belul-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><img src="img/kulcs-belul-1280.jpg" alt="Nyitott ajtó a kertre, a küszöb melletti padon egy kulcs" width="1280" height="860" loading="lazy" decoding="async"></picture><figcaption>A kulcs belül van.</figcaption></figure>
 <p>Volt már olyan napod, ami tökéletes volt délután négyig. Aztán jött egy üzenet, vagy egy hangsúly valakinek a hangjában, és elvitte az egészet. Vártál már egy mondatra, ami nem jött meg. És volt már, hogy valaki nagyon kedves volt hozzád, és attól lett jó napod.</p>
 <p>Mind a négy ugyanaz a dolog, és nem a másik emberről szól.</p>
 <h2>Egy ismerős történet</h2>
@@ -1210,7 +1224,7 @@ ARTICLES.push(
  sub:"A testről — nem mint szerszámról, hanem mint lakhelyről.",
  body:`<p>Volt már olyan, hogy valaki megkérdezte, hogy vagy, és azt mondtad, jól, pedig három napja fájt valami. Volt, hogy addig tologattad az orvost, amíg el nem múlt magától. Volt, hogy a tested szólt, te pedig azt mondtad neki, hogy majd hétvégén. És volt már olyan is, hogy valaki mástól azonnal elvitted volna ugyanezt a panaszt a doktorhoz.</p>
 <p>Ez nem hanyagság. Ez egy szerep: <strong>a nő, aki ráér utolsónak.</strong></p>
-<figure class="artfig"><picture><source type="image/avif" srcset="/img/kenyerteszta-480.avif 480w, /img/kenyerteszta-800.avif 800w, /img/kenyerteszta-1280.avif 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><source type="image/webp" srcset="/img/kenyerteszta-480.webp 480w, /img/kenyerteszta-800.webp 800w, /img/kenyerteszta-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><img src="/img/kenyerteszta-1280.jpg" alt="Kelő kenyértészta cseréptálban, lenvászon kendő alatt, lisztes fa asztalon" width="1280" height="956" loading="lazy" decoding="async"></picture><figcaption>A tészta szaga.</figcaption></figure>
+<figure class="artfig"><picture><source type="image/avif" srcset="img/kenyerteszta-480.avif 480w, img/kenyerteszta-800.avif 800w, img/kenyerteszta-1280.avif 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><source type="image/webp" srcset="img/kenyerteszta-480.webp 480w, img/kenyerteszta-800.webp 800w, img/kenyerteszta-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><img src="img/kenyerteszta-1280.jpg" alt="Kelő kenyértészta cseréptálban, lenvászon kendő alatt, lisztes fa asztalon" width="1280" height="956" loading="lazy" decoding="async"></picture><figcaption>A tészta szaga.</figcaption></figure>
 <h2>Egy ismerős történet</h2>
 <p>Van egy nő, aki úgy él a testében, mint egy céges autóban. Átviszi a napon, és ha elromlik, elviszi szerelőbe.</p>
 <p>Egy tavaszi délutánon kenyeret dagaszt, és észreveszi a tészta szagát. Nem különösen szellemi pillanat, csak egy szag.</p>
@@ -1240,7 +1254,7 @@ ARTICLES.push(
 {id:"magyarazod", tag:"A nem", title:"Amíg magyarázod, addig tárgyalsz",
  teaser:"Az indokolt nem nem döntés. Ajánlat.",
  sub:"A nemről, amihez nem jár indoklás.",
- body:`<figure class="artfig"><picture><source type="image/avif" srcset="/img/csukott-ajto-480.avif 480w, /img/csukott-ajto-800.avif 800w, /img/csukott-ajto-1280.avif 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><source type="image/webp" srcset="/img/csukott-ajto-480.webp 480w, /img/csukott-ajto-800.webp 800w, /img/csukott-ajto-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><img src="/img/csukott-ajto-1280.jpg" alt="Csukott faajtó világos falban, rajta egy ék alakú napfény" width="1280" height="870" loading="lazy" decoding="async"></picture><figcaption>Belülről nyílik.</figcaption></figure>
+ body:`<figure class="artfig"><picture><source type="image/avif" srcset="img/csukott-ajto-480.avif 480w, img/csukott-ajto-800.avif 800w, img/csukott-ajto-1280.avif 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><source type="image/webp" srcset="img/csukott-ajto-480.webp 480w, img/csukott-ajto-800.webp 800w, img/csukott-ajto-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><img src="img/csukott-ajto-1280.jpg" alt="Csukott faajtó világos falban, rajta egy ék alakú napfény" width="1280" height="870" loading="lazy" decoding="async"></picture><figcaption>Belülről nyílik.</figcaption></figure>
 <p>Volt már olyan, hogy nemet mondtál, és utána három mondatban megmagyaráztad, miért. Volt, hogy a magyarázatra kaptál egy ellenérvet, és az érv jó volt. Volt, hogy a végén mégis igent mondtál. És volt, hogy utána két napig magadra haragudtál, nem arra, aki kérte.</p>
 <p>Ez nem gyöngeség. Ez egy eljárási hiba, és egyetlen mondaton dől el.</p>
 <h2>Egy ismerős történet</h2>
@@ -1274,7 +1288,7 @@ ARTICLES.push(
 {id:"villamharito", tag:"A szerep", title:"Mindenki bátrabban viharzik, ha van villámhárító",
  teaser:"A villámhárító nem állítja meg a vihart. Utat ad neki.",
  sub:"A segítés csapdájáról — arról, ami tényleg jó, és ezért nem lehet letenni.",
- body:`<figure class="artfig"><picture><source type="image/avif" srcset="/img/vihar-fa-480.avif 480w, /img/vihar-fa-800.avif 800w, /img/vihar-fa-1280.avif 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><source type="image/webp" srcset="/img/vihar-fa-480.webp 480w, /img/vihar-fa-800.webp 800w, /img/vihar-fa-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><img src="/img/vihar-fa-1280.jpg" alt="Magányos fa búzatáblában, viharos ég, a távolban villám csap le" width="1280" height="783" loading="lazy" decoding="async"></picture><figcaption>A vihar akkor is lemegy, ha nem rajtad.</figcaption></figure>
+ body:`<figure class="artfig"><picture><source type="image/avif" srcset="img/vihar-fa-480.avif 480w, img/vihar-fa-800.avif 800w, img/vihar-fa-1280.avif 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><source type="image/webp" srcset="img/vihar-fa-480.webp 480w, img/vihar-fa-800.webp 800w, img/vihar-fa-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><img src="img/vihar-fa-1280.jpg" alt="Magányos fa búzatáblában, viharos ég, a távolban villám csap le" width="1280" height="783" loading="lazy" decoding="async"></picture><figcaption>A vihar akkor is lemegy, ha nem rajtad.</figcaption></figure>
 <p>Téged hívnak elsőként, ha baj van. Te tudod, kinek mi a gondja a családban, még azt is, amit nem neked mondtak el. Neked szokták elmondani azt, amit másnak nem. Te vagy az, aki még akkor is felveszi a telefont, amikor nem alkalmas. És amikor neked van gondod, azt nem mondod el, mert mindenkinek sok van a nyakán.</p>
 <p>Ez a négy dolog együtt egy szerep, és van neve: <strong>a család érzelmi villámhárítója.</strong></p>
 <h2>Egy ismerős történet</h2>
@@ -1845,7 +1859,7 @@ Object.assign(TESTS, {
     var e = byId[id];
     if(!e) return "";
     if(e.live) return '<a href="'+hrefFor(id)+'\">'+(label||"Elolvasom")+'</a>';
-    return '<a class="nolink" href="/#cikkek" aria-disabled="true">Hamarosan</a>';
+    return '<a class="nolink" href="#cikkek" aria-disabled="true">Hamarosan</a>';
   }
 
   var HINTS = {
@@ -1888,7 +1902,7 @@ Object.assign(TESTS, {
       var links = p.a.map(function(id){
         var e = byId[id];
         if(!e) return "";
-        return e.live ? '<a href="'+hrefFor(id)+'\">'+e.title+'</a>' : '<a class="nolink" href="/#cikkek">'+e.title+' — hamarosan</a>';
+        return e.live ? '<a href="'+hrefFor(id)+'\">'+e.title+'</a>' : '<a class="nolink" href="#cikkek">'+e.title+' — hamarosan</a>';
       }).join("");
       h += '<li><div><span class="n">'+p.n+'</span><span class="y">'+p.y+'</span></div><p class="d">'+p.d+'</p>'+links+'</li>';
     });
@@ -1935,9 +1949,10 @@ Object.assign(TESTS, {
 
 
   var SECT = {start:1,cikkek:1,evkor:1,kerdesek:1,tanfolyam:1,"mi-ez":1,home:1,maroom:1,article:1};
-  function hrefFor(id){ return SECT[id] ? "/#"+id : "/irasok/"+id; }
+  var B = (window.__BASE__||"/");
+  function hrefFor(id){ return SECT[id] ? B+"#"+id : B+"irasok/"+id; }
   function currentId(){
-    var m = location.pathname.match(/^\/irasok\/([a-z0-9-]+)\/?$/i);
+    var m = location.pathname.match(/irasok\/([a-z0-9-]+)\/?$/i);
     if(m) return m[1];
     return (location.hash||"").replace(/^#/,"");
   }
@@ -1947,7 +1962,7 @@ Object.assign(TESTS, {
     var a = null;
     for(var i=0;i<ARTICLES.length;i++){ if(ARTICLES[i].id===id){ a = ARTICLES[i]; break; } }
     if(a){
-      art.innerHTML = '<a class="back" href="/#cikkek">← Vissza az írásokhoz</a>'
+      art.innerHTML = '<a class="back" href="#cikkek">← Vissza az írásokhoz</a>'
         + '<span class="tag">'+a.tag+'</span><h1>'+a.title+'</h1>'
         + (a.sub ? '<p class="sub">'+a.sub+'</p>' : '')
         + a.body
@@ -1967,10 +1982,12 @@ Object.assign(TESTS, {
 
   document.addEventListener("click", function(e){
     if(e.defaultPrevented || e.button!==0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    var a = e.target && e.target.closest ? e.target.closest('a[href^="/"]') : null;
+    var a = e.target && e.target.closest ? e.target.closest('a[href^="/"], a[href^="irasok/"], a[href^="#"]') : null;
     if(!a || a.target || a.hasAttribute("download")) return;
     var href = a.getAttribute("href");
     if(!href || href.indexOf("//")===0) return;
+    if(href.charAt(0)==="#"){ href = (window.__BASE__||"/") + href; }
+    else if(href.charAt(0)!=="/"){ href = (window.__BASE__||"/") + href; }
     e.preventDefault();
     if(href !== location.pathname + location.hash){ history.pushState(null, "", href); }
     render();
@@ -2052,7 +2069,7 @@ body{
   background:#102e28;
   background-image:
     radial-gradient(130% 90% at 50% 0%, rgba(40,120,104,.30) 0%, rgba(10,36,31,.92) 70%),
-    url(/bg/p-szel.jpg);
+    url(bg/p-szel.jpg);
   background-size:cover; background-position:center top; background-attachment:fixed;
 }
 .ma-card,.proof,.qa,.tst,.rel,.door,.soon li{
@@ -2117,26 +2134,26 @@ blockquote .t::after{
 #article p,#article li{color:#f3f1e7}
 </style>
 <style>
-@font-face{font-family:'Spectral';font-style:normal;font-weight:300;font-display:swap;src:url('/f/spectral-latin-ext-300-normal.woff2') format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'Spectral';font-style:normal;font-weight:300;font-display:swap;src:url('/f/spectral-latin-300-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'Spectral';font-style:normal;font-weight:400;font-display:swap;src:url('/f/spectral-latin-ext-400-normal.woff2') format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'Spectral';font-style:normal;font-weight:400;font-display:swap;src:url('/f/spectral-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'Spectral';font-style:normal;font-weight:600;font-display:swap;src:url('/f/spectral-latin-ext-600-normal.woff2') format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'Spectral';font-style:normal;font-weight:600;font-display:swap;src:url('/f/spectral-latin-600-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'Spectral';font-style:italic;font-weight:400;font-display:swap;src:url('/f/spectral-latin-ext-400-italic.woff2') format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'Spectral';font-style:italic;font-weight:400;font-display:swap;src:url('/f/spectral-latin-400-italic.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:300;font-display:swap;src:url('/f/cormorant-garamond-latin-ext-300-normal.woff2') format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:300;font-display:swap;src:url('/f/cormorant-garamond-latin-300-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:400;font-display:swap;src:url('/f/cormorant-garamond-latin-ext-400-normal.woff2') format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:400;font-display:swap;src:url('/f/cormorant-garamond-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:300;font-display:swap;src:url('/f/cormorant-garamond-latin-ext-300-italic.woff2') format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:300;font-display:swap;src:url('/f/cormorant-garamond-latin-300-italic.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'Great Vibes';font-style:normal;font-weight:400;font-display:swap;src:url('/f/great-vibes-latin-ext-400-normal.woff2') format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'Great Vibes';font-style:normal;font-weight:400;font-display:swap;src:url('/f/great-vibes-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url('/f/ibm-plex-mono-latin-ext-400-normal.woff2') format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url('/f/ibm-plex-mono-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url('/f/ibm-plex-mono-latin-ext-500-normal.woff2') format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url('/f/ibm-plex-mono-latin-500-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Spectral';font-style:normal;font-weight:300;font-display:swap;src:url('f/spectral-latin-ext-300-normal.woff2') format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Spectral';font-style:normal;font-weight:300;font-display:swap;src:url('f/spectral-latin-300-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Spectral';font-style:normal;font-weight:400;font-display:swap;src:url('f/spectral-latin-ext-400-normal.woff2') format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Spectral';font-style:normal;font-weight:400;font-display:swap;src:url('f/spectral-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Spectral';font-style:normal;font-weight:600;font-display:swap;src:url('f/spectral-latin-ext-600-normal.woff2') format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Spectral';font-style:normal;font-weight:600;font-display:swap;src:url('f/spectral-latin-600-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Spectral';font-style:italic;font-weight:400;font-display:swap;src:url('f/spectral-latin-ext-400-italic.woff2') format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Spectral';font-style:italic;font-weight:400;font-display:swap;src:url('f/spectral-latin-400-italic.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:300;font-display:swap;src:url('f/cormorant-garamond-latin-ext-300-normal.woff2') format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:300;font-display:swap;src:url('f/cormorant-garamond-latin-300-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:400;font-display:swap;src:url('f/cormorant-garamond-latin-ext-400-normal.woff2') format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:400;font-display:swap;src:url('f/cormorant-garamond-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:300;font-display:swap;src:url('f/cormorant-garamond-latin-ext-300-italic.woff2') format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:300;font-display:swap;src:url('f/cormorant-garamond-latin-300-italic.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Great Vibes';font-style:normal;font-weight:400;font-display:swap;src:url('f/great-vibes-latin-ext-400-normal.woff2') format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Great Vibes';font-style:normal;font-weight:400;font-display:swap;src:url('f/great-vibes-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url('f/ibm-plex-mono-latin-ext-400-normal.woff2') format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url('f/ibm-plex-mono-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url('f/ibm-plex-mono-latin-ext-500-normal.woff2') format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url('f/ibm-plex-mono-latin-500-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 
 :root{
   --display:"Spectral",Georgia,serif;
@@ -2179,7 +2196,7 @@ body{
   background:#0b1f1a;
   background-image:
     linear-gradient(180deg, rgba(9,30,25,.78) 0%, rgba(9,30,25,.86) 100%),
-    url(/bg/p-fak.jpg);
+    url(bg/p-fak.jpg);
   background-size:cover; background-position:center; background-attachment:fixed;
 }
 /* a cikk: krém papírlap */
@@ -2215,10 +2232,10 @@ body{
 .rel,.qa,.tst{margin-top:22px}
 </style>
 <style>
-@font-face{font-family:'Bodoni Moda';font-weight:400;font-display:swap;src:url('/f/bodoni-moda-latin-ext-400-normal.woff2') format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'Bodoni Moda';font-weight:400;font-display:swap;src:url('/f/bodoni-moda-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'Bodoni Moda';font-weight:500;font-display:swap;src:url('/f/bodoni-moda-latin-ext-500-normal.woff2') format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'Bodoni Moda';font-weight:500;font-display:swap;src:url('/f/bodoni-moda-latin-500-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Bodoni Moda';font-weight:400;font-display:swap;src:url('f/bodoni-moda-latin-ext-400-normal.woff2') format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Bodoni Moda';font-weight:400;font-display:swap;src:url('f/bodoni-moda-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Bodoni Moda';font-weight:500;font-display:swap;src:url('f/bodoni-moda-latin-ext-500-normal.woff2') format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Bodoni Moda';font-weight:500;font-display:swap;src:url('f/bodoni-moda-latin-500-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 
 :root{--title:"Bodoni Moda","Spectral",Georgia,serif}
 h1,h2,h3,.art-title,.ma-t,.tst-name,.qa .q{font-family:var(--title)!important;font-weight:400!important}
@@ -2254,7 +2271,7 @@ body{
   background:#0b1f1a;
   background-image:
     linear-gradient(180deg, rgba(8,27,22,.82) 0%, rgba(8,27,22,.90) 100%),
-    url("/bg/p-hatter.jpg")!important;
+    url("bg/p-hatter.jpg")!important;
   background-size:cover; background-position:center; background-attachment:fixed;
 }
 
@@ -2277,11 +2294,11 @@ body{
     var(--bg);
   background-size:cover; background-position:center;
 }
-.hero{--bg:url("/bg/p-nad.jpg")}
-.about{--bg:url("/bg/p-szel.jpg")}
-.list-head{--bg:url("/bg/p-viz.jpg")}
-.course{--bg:url("/bg/p-fak.jpg"); border-top:none!important}
-.maroom .ma-card{--bg:url("/bg/p-ko.jpg"); background:none!important}
+.hero{--bg:url("bg/p-nad.jpg")}
+.about{--bg:url("bg/p-szel.jpg")}
+.list-head{--bg:url("bg/p-viz.jpg")}
+.course{--bg:url("bg/p-fak.jpg"); border-top:none!important}
+.maroom .ma-card{--bg:url("bg/p-ko.jpg"); background:none!important}
 .course .wrap{max-width:none;padding:0!important}
 
 /* --- a tábla fejléce: apró arany felirat, középre zárt cím, arany vonalka --- */
@@ -2393,8 +2410,8 @@ a.entry:hover h3, a.entry:focus-visible h3{color:var(--plum)!important}
 /* =========================================================
    APRÓSÁGOK — kis infó-kártyák és kézírásos cetlik
    ========================================================= */
-@font-face{font-family:'Dancing Script';font-weight:400;font-display:swap;src:url('/f/dancing-script-latin-ext-400-normal.woff2') format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'Dancing Script';font-weight:400;font-display:swap;src:url('/f/dancing-script-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Dancing Script';font-weight:400;font-display:swap;src:url('f/dancing-script-latin-ext-400-normal.woff2') format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Dancing Script';font-weight:400;font-display:swap;src:url('f/dancing-script-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 
 .aprok{max-width:min(40rem,calc(100% - 28px));margin:26px auto 26px;padding:0}
 .aprok-fej{text-align:center;font:500 .62rem/1 var(--mono);letter-spacing:.26em;
@@ -2564,7 +2581,7 @@ a.entry:hover h3, a.entry:focus-visible h3{color:var(--plum)!important}
   --rule:rgba(242,239,233,.20);
 }
 body{background:#1C2A1E!important;
-  background-image:linear-gradient(180deg,rgba(28,42,30,.80) 0%,rgba(21,32,23,.90) 100%),url("/bg/p-hatter.jpg")!important;
+  background-image:linear-gradient(180deg,rgba(28,42,30,.80) 0%,rgba(21,32,23,.90) 100%),url("bg/p-hatter.jpg")!important;
   background-size:cover;background-position:center;background-attachment:fixed}
 
 .hero::before,.about::before,.course::before,.maroom .ma-card::before{
@@ -2595,7 +2612,7 @@ body{background:#1C2A1E!important;
 <style>#article .yes:first-letter,#article .sub + p.yes:first-letter{color:inherit!important;float:none!important;font-size:inherit!important;padding:0!important}</style>
 <style>.band figcaption{position:absolute;left:0;right:0;bottom:0;margin:0;padding:34px 18px 14px;text-align:center;color:rgba(242,239,233,.92);font:400 .64rem/1.4 var(--mono);letter-spacing:.18em;text-transform:uppercase;background:linear-gradient(180deg,rgba(21,32,23,0) 0%,rgba(21,32,23,.78) 60%)}</style>
 <style>
-.kerdesek{--bg:url("/bg/p-ko.jpg")}
+.kerdesek{--bg:url("bg/p-ko.jpg")}
 .kerdesek .k-lead{text-align:center;color:var(--muted);font-size:.98rem;margin:0 0 6px}
 .kerdesek .k-cim{font-family:var(--mono)!important;font-size:.64rem!important;letter-spacing:.26em;
   text-transform:uppercase;color:var(--brass);text-align:center;margin:30px 0 12px;font-weight:500!important}
@@ -2631,7 +2648,7 @@ body{background:#1C2A1E!important;
 </style>
 
 <style>
-.evkor{--bg:url("/bg/p-nad.jpg")}
+.evkor{--bg:url("bg/p-nad.jpg")}
 .evkor{position:relative;isolation:isolate;border-radius:22px;overflow:hidden;
   border:1px solid rgba(242,239,233,.14);box-shadow:0 22px 48px rgba(0,0,0,.40);
   max-width:min(40rem,calc(100% - 28px));margin:16px auto!important;
