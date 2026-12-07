@@ -437,14 +437,14 @@ a.entry:hover h3,a.entry:focus-visible h3{color:var(--plum)}
     <p>Minden lecke egy dologgal foglalkozik, és mindegyik mellett ott van, honnan való: melyik kötetből, melyik évből, melyik oldalról. Van benne holdfázis is, mert a régi feljegyzésekben ott van — megfigyelésként, nem előírásként. Ez logikus misztika, nem misztikus logika: a legvalószínűbb, levezethető alapoktól indul, és visz egyre beljebb.</p>
     <p>Megmutatja, mi van leírva, és utána te döntöd el, mit kezdesz vele. Visszavisz önmagadhoz: a saját energiáidhoz, abba a jelenlétbe, amiben itt és most élsz. <strong>Hogy az erődnek ne csak a tudatában, hanem a birtokában is légy.</strong></p>
     <p class="startdate"><strong>Elérhető 2026. december 21-től</strong> — amikor belépsz, aznap érkezik az első lecke, utána minden héten egy.</p>
-<form class="signup" name="jelentkezes" method="POST" data-netlify="true" netlify-honeypot="bot-field">
-  <input type="hidden" name="form-name" value="jelentkezes">
-  <p class="hp" hidden><label>Hagyd üresen: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+<form class="signup" id="ikana-signup" novalidate>
+  <p class="hp" hidden aria-hidden="true"><label>Hagyd üresen: <input name="website" tabindex="-1" autocomplete="off"></label></p>
   <label for="su-email">Ha szeretnél szólást kapni, amikor megnyílik:</label>
   <div class="row">
     <input id="su-email" type="email" name="email" required autocomplete="email" inputmode="email" placeholder="az e-mail-címed">
-    <button type="submit">Kérem</button>
+    <button type="submit" id="su-btn">Kérem</button>
   </div>
+  <p class="su-msg" id="su-msg" role="status" hidden></p>
   <p class="fine">Csak ehhez az egy dologhoz írok, és bármikor leiratkozhatsz. A címedet nem adom tovább senkinek.</p>
 </form>
   </div>
@@ -2811,6 +2811,10 @@ body{background:#1C2A1E!important;
 .signup button{padding:13px 22px;font:600 .95rem/1.3 var(--display);color:#0c241f;background:var(--brass);border:0;border-radius:7px;cursor:pointer}
 .signup button:hover{filter:brightness(1.07)}
 .signup .fine{margin:12px 0 0;font-size:.86rem;color:var(--muted);line-height:1.5}
+.signup .su-msg{margin:12px 0 0;padding:11px 13px;border-radius:8px;font:400 .92rem/1.55 var(--display)}
+.signup .su-msg.ok{background:rgba(47,107,89,.22);border:1px solid rgba(120,190,160,.4);color:#dff0e4}
+.signup .su-msg.bad{background:rgba(150,60,45,.2);border:1px solid rgba(210,120,100,.42);color:#f6ded8}
+.signup button[disabled]{opacity:.6;cursor:default}
 .signup .hp{position:absolute;left:-9999px}
 </style>
 <style>
@@ -2889,5 +2893,64 @@ figcaption{color:#55604f!important}
 
 #ki-irja h3{font:600 1.08rem/1.35 var(--serif);margin:30px 0 12px;text-align:left}
 </style>
+<script>
+/* Ikana feliratkozas - sajat Google Apps Script vegpont, kulso szolgaltato nelkul. */
+(function(){
+  var VEGPONT = ""; /* IDE JON az Apps Script webapp cime (https://script.google.com/macros/s/.../exec) */
+  var POSTAFIOK = "farkascsilla44@gmail.com";
+
+  var f = document.getElementById("ikana-signup");
+  if (!f) return;
+  var mezo = document.getElementById("su-email");
+  var gomb = document.getElementById("su-btn");
+  var uzi  = document.getElementById("su-msg");
+
+  function mutat(szoveg, jo){
+    uzi.textContent = szoveg;
+    uzi.className = "su-msg " + (jo ? "ok" : "bad");
+    uzi.hidden = false;
+  }
+
+  f.addEventListener("submit", function(e){
+    e.preventDefault();
+    var cim = (mezo.value || "").trim();
+    var csapda = f.querySelector('input[name="website"]');
+    if (csapda && csapda.value) return;            /* robot */
+    if (!cim || cim.indexOf("@") < 1 || cim.indexOf(".") < 0){
+      mutat("Ez a cím nem tűnik teljesnek. Nézd meg még egyszer.", false);
+      mezo.focus();
+      return;
+    }
+
+    /* Ha meg nincs vegpont, a level a sajat levelezojebol megy - nem nyelodik el a cim. */
+    if (!VEGPONT){
+      var targy = encodeURIComponent("Ikana - szolast kerek");
+      var torzs = encodeURIComponent("Szeretnek szolast kapni, amikor megnyilik.\n\nE-mail: " + cim);
+      window.location.href = "mailto:" + POSTAFIOK + "?subject=" + targy + "&body=" + torzs;
+      mutat("Megnyitottam a levelezodet egy kesz uzenettel - csak kuldd el, es feljegyzem.", true);
+      return;
+    }
+
+    gomb.disabled = true;
+    var regiFelirat = gomb.textContent;
+    gomb.textContent = "Megy...";
+
+    fetch(VEGPONT, {
+      method: "POST",
+      mode: "no-cors",
+      headers: {"Content-Type": "text/plain;charset=utf-8"},
+      body: JSON.stringify({email: cim, honnan: location.pathname})
+    }).then(function(){
+      f.reset();
+      mutat("Megvan. Küldtem egy levelet az évkörrel — nézd meg a postafiókod, és ha nem látod, a spam mappát is.", true);
+    })["catch"](function(){
+      mutat("Most nem sikerült elküldeni. Próbáld meg kicsit később, vagy írj a " + POSTAFIOK + " címre.", false);
+    })["finally"](function(){
+      gomb.disabled = false;
+      gomb.textContent = regiFelirat;
+    });
+  });
+})();
+</script>
 </body>
 </html>
