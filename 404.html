@@ -365,6 +365,16 @@ a.entry:hover h3,a.entry:focus-visible h3{color:var(--plum)}
   <figcaption>Egy orsó és egy üres papír. Ennyi kell hozzá.</figcaption>
 </figure>
 <p class="evk-note">Ha kihagysz egyet, nem buktál meg. A következő állomáson felveszed azzal, amid van. Ennyi.</p>
+<form class="signup evk-signup" novalidate>
+  <p class="hp" hidden aria-hidden="true"><label>Hagyd üresen: <input name="website" tabindex="-1" autocomplete="off"></label></p>
+  <label for="su-email-evk">Elküldjem e-mailben, és szóljak minden ünnep előtt?</label>
+  <div class="row">
+    <input id="su-email-evk" type="email" name="email" required autocomplete="email" inputmode="email" placeholder="az e-mail-címed">
+    <button type="submit">Kérem</button>
+  </div>
+  <p class="su-msg" role="status" hidden></p>
+  <p class="fine">Egy héttel minden ünnep előtt írok: mi jön, mit szerezz be hozzá, és hogyan hangolódj rá. Mást nem küldök, és bármikor leiratkozhatsz.</p>
+</form>
 </section>
 <section class="wrap kerdesek" id="kerdesek" data-eyebrow="amit kérdezni szoktak">
 <h2>Kérdések</h2>
@@ -2811,6 +2821,7 @@ body{background:#1C2A1E!important;
 .signup button{padding:13px 22px;font:600 .95rem/1.3 var(--display);color:#0c241f;background:var(--brass);border:0;border-radius:7px;cursor:pointer}
 .signup button:hover{filter:brightness(1.07)}
 .signup .fine{margin:12px 0 0;font-size:.86rem;color:var(--muted);line-height:1.5}
+.evk-signup{margin:26px 0 0!important;background:#1a2a1e!important;border-color:rgba(184,139,74,.3)!important}
 .signup .su-msg{margin:12px 0 0;padding:11px 13px;border-radius:8px;font:400 .92rem/1.55 var(--display)}
 .signup .su-msg.ok{background:rgba(47,107,89,.22);border:1px solid rgba(120,190,160,.4);color:#dff0e4}
 .signup .su-msg.bad{background:rgba(150,60,45,.2);border:1px solid rgba(210,120,100,.42);color:#f6ded8}
@@ -2899,55 +2910,58 @@ figcaption{color:#55604f!important}
   var VEGPONT = "https://script.google.com/macros/s/AKfycbyUKaBqoY3ad0jJvbXqzLD4u6g8q5OBq6rI7dZHPuVaM7DULssiFGqq9AQs3g8P_weT/exec";
   var POSTAFIOK = "farkascsilla44@gmail.com";
 
-  var f = document.getElementById("ikana-signup");
-  if (!f) return;
-  var mezo = document.getElementById("su-email");
-  var gomb = document.getElementById("su-btn");
-  var uzi  = document.getElementById("su-msg");
+  var urlapok = document.querySelectorAll("form.signup");
+  if (!urlapok.length) return;
 
-  function mutat(szoveg, jo){
-    uzi.textContent = szoveg;
-    uzi.className = "su-msg " + (jo ? "ok" : "bad");
-    uzi.hidden = false;
-  }
+  Array.prototype.forEach.call(urlapok, function(f){
+    var mezo = f.querySelector('input[type="email"]');
+    var gomb = f.querySelector('button[type="submit"]');
+    var uzi  = f.querySelector(".su-msg");
+    if (!mezo || !gomb || !uzi) return;
 
-  f.addEventListener("submit", function(e){
-    e.preventDefault();
-    var cim = (mezo.value || "").trim();
-    var csapda = f.querySelector('input[name="website"]');
-    if (csapda && csapda.value) return;            /* robot */
-    if (!cim || cim.indexOf("@") < 1 || cim.indexOf(".") < 0){
-      mutat("Ez a cím nem tűnik teljesnek. Nézd meg még egyszer.", false);
-      mezo.focus();
-      return;
+    function mutat(szoveg, jo){
+      uzi.textContent = szoveg;
+      uzi.className = "su-msg " + (jo ? "ok" : "bad");
+      uzi.hidden = false;
     }
 
-    /* Ha meg nincs vegpont, a level a sajat levelezojebol megy - nem nyelodik el a cim. */
-    if (!VEGPONT){
-      var targy = encodeURIComponent("Ikana - szolast kerek");
-      var torzs = encodeURIComponent("Szeretnek szolast kapni, amikor megnyilik.\n\nE-mail: " + cim);
-      window.location.href = "mailto:" + POSTAFIOK + "?subject=" + targy + "&body=" + torzs;
-      mutat("Megnyitottam a levelezodet egy kesz uzenettel - csak kuldd el, es feljegyzem.", true);
-      return;
-    }
+    f.addEventListener("submit", function(e){
+      e.preventDefault();
+      var cim = (mezo.value || "").trim();
+      var csapda = f.querySelector('input[name="website"]');
+      if (csapda && csapda.value) return;            /* robot */
+      if (!cim || cim.indexOf("@") < 1 || cim.indexOf(".") < 0){
+        mutat("Ez a cím nem tűnik teljesnek. Nézd meg még egyszer.", false);
+        mezo.focus();
+        return;
+      }
 
-    gomb.disabled = true;
-    var regiFelirat = gomb.textContent;
-    gomb.textContent = "Megy...";
+      if (!VEGPONT){
+        var targy = encodeURIComponent("Ikana - szolast kerek");
+        var torzs = encodeURIComponent("Szeretnek szolast kapni.\n\nE-mail: " + cim);
+        window.location.href = "mailto:" + POSTAFIOK + "?subject=" + targy + "&body=" + torzs;
+        mutat("Megnyitottam a leveleződet egy kész üzenettel — csak küldd el.", true);
+        return;
+      }
 
-    fetch(VEGPONT, {
-      method: "POST",
-      mode: "no-cors",
-      headers: {"Content-Type": "text/plain;charset=utf-8"},
-      body: JSON.stringify({email: cim, honnan: location.pathname})
-    }).then(function(){
-      f.reset();
-      mutat("Megvan. Küldtem egy levelet az évkörrel — nézd meg a postafiókod, és ha nem látod, a spam mappát is.", true);
-    })["catch"](function(){
-      mutat("Most nem sikerült elküldeni. Próbáld meg kicsit később, vagy írj a " + POSTAFIOK + " címre.", false);
-    })["finally"](function(){
-      gomb.disabled = false;
-      gomb.textContent = regiFelirat;
+      gomb.disabled = true;
+      var regiFelirat = gomb.textContent;
+      gomb.textContent = "Megy...";
+
+      fetch(VEGPONT, {
+        method: "POST",
+        mode: "no-cors",
+        headers: {"Content-Type": "text/plain;charset=utf-8"},
+        body: JSON.stringify({email: cim, honnan: location.pathname + location.hash})
+      }).then(function(){
+        f.reset();
+        mutat("Megvan. Küldtem egy levelet az évkörrel — nézd meg a postafiókod, és ha nem látod, a spam mappát is.", true);
+      })["catch"](function(){
+        mutat("Most nem sikerült elküldeni. Próbáld meg kicsit később, vagy írj a " + POSTAFIOK + " címre.", false);
+      })["finally"](function(){
+        gomb.disabled = false;
+        gomb.textContent = regiFelirat;
+      });
     });
   });
 })();

@@ -54,30 +54,36 @@ function kuldEvkor(cim) {
 
   var szoveg =
     'Szia,\n\n' +
-    'itt van az évkör, a nyolc ünneppel. Mindegyik alatt ott van, honnan való: ' +
-    'melyik kötetből, melyik fejezetből. Ahol nem néprajzi gyűjtés, hanem a saját ' +
-    'rendszerem, azt is kiírtam.\n\n' +
+    'jó, hogy megérkeztél. Itt az évkör, a nyolc ünneppel. Mindegyik alatt ott van, ' +
+    'honnan való: melyik kötetből, melyik fejezetből. Ahol nem néprajzi gyűjtés, hanem ' +
+    'a saját rendszerem, azt is kiírtam.\n\n' +
     EVKOR_LINK + '\n\n' +
-    'Egy dolgot érdemes tudni róla: nem nyolc témáról szól. Egy dolgot viszel át ' +
-    'mind a nyolcon, és a következő télen más lesz, mint amikor elkezdted.\n\n' +
-    'Minden ünnep napján küldök egy rövid üzenetet, hogy aznap mi a dolgod vele. ' +
-    'Semmi mást nem küldök, és bármikor leiratkozhatsz.\n\n' +
+    'Nem kell egyszerre mindent megértened belőle. A nyolc állomás nem nyolc téma: ' +
+    'egy dolgot viszel át mind a nyolcon, és a következő télen már máshol tartasz vele, ' +
+    'mint most.\n\n' +
+    'Minden ünnep előtt egy héttel küldök egy levelet: mi jön, mit szerezz be hozzá, ' +
+    'és hogyan hangolódj rá addig. Hogy legyen időd készülni, és ne az ünnep reggelén ' +
+    'kelljen gyertya után szaladnod.\n\n' +
+    'Mást nem küldök, és bármikor leiratkozhatsz.\n\n' +
     'Farkas Csilla\n';
 
   var html =
     '<div style="font:16px/1.65 Georgia,serif;color:#1f2920;max-width:34rem">' +
     '<p>Szia,</p>' +
-    '<p>itt van az évkör, a nyolc ünneppel. Mindegyik alatt ott van, honnan való: ' +
-    'melyik kötetből, melyik fejezetből. Ahol nem néprajzi gyűjtés, hanem a saját ' +
-    'rendszerem, azt is kiírtam.</p>' +
+    '<p>jó, hogy megérkeztél. Itt az évkör, a nyolc ünneppel. Mindegyik alatt ott van, ' +
+    'honnan való: melyik kötetből, melyik fejezetből. Ahol nem néprajzi gyűjtés, hanem ' +
+    'a saját rendszerem, azt is kiírtam.</p>' +
     '<p style="margin:26px 0"><a href="' + EVKOR_LINK + '" ' +
     'style="display:inline-block;padding:13px 22px;background:#2f6b59;color:#f6f3ec;' +
     'text-decoration:none;border-radius:7px;font:600 15px/1.3 Georgia,serif">' +
     'Az évkör megnyitása</a></p>' +
-    '<p>Egy dolgot érdemes tudni róla: nem nyolc témáról szól. <b>Egy dolgot</b> viszel ' +
-    'át mind a nyolcon, és a következő télen más lesz, mint amikor elkezdted.</p>' +
-    '<p>Minden ünnep napján küldök egy rövid üzenetet, hogy aznap mi a dolgod vele. ' +
-    'Semmi mást nem küldök, és bármikor leiratkozhatsz.</p>' +
+    '<p>Nem kell egyszerre mindent megértened belőle. A nyolc állomás nem nyolc téma: ' +
+    '<b>egy dolgot</b> viszel át mind a nyolcon, és a következő télen már máshol tartasz ' +
+    'vele, mint most.</p>' +
+    '<p><b>Minden ünnep előtt egy héttel küldök egy levelet:</b> mi jön, mit szerezz be ' +
+    'hozzá, és hogyan hangolódj rá addig. Hogy legyen időd készülni, és ne az ünnep ' +
+    'reggelén kelljen gyertya után szaladnod.</p>' +
+    '<p style="color:#55604f;font-size:15px">Mást nem küldök, és bármikor leiratkozhatsz.</p>' +
     '<p style="margin-top:26px">Farkas Csilla</p>' +
     '</div>';
 
@@ -89,7 +95,6 @@ function kuldEvkor(cim) {
     name: FELADO_NEV
   });
 }
-
 
 function valasz(obj) {
   return ContentService
