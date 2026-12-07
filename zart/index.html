@@ -57,6 +57,18 @@ button[disabled]{opacity:.6;cursor:default}
 /* --- lecke --- */
 #lecke{margin:26px 0 0}
 #lecke h2{font:400 1.45rem/1.3 var(--serif);margin:0 0 4px}
+.bevez .nyit+.nyit{margin-top:10px}
+.bevez .bevezgomb{display:block;width:100%;text-align:left;padding:15px 18px}
+.bevez .sorszam{display:block;font:600 .64rem/1 var(--mono);letter-spacing:.16em;
+  text-transform:uppercase;color:rgba(12,36,31,.62)}
+.bevez .cim{display:block;margin:6px 0 0;font:500 1.05rem/1.3 var(--serif)}
+.bevez .datum{display:block;margin:4px 0 0;font:400 .78rem/1.5 var(--mono);color:rgba(12,36,31,.72)}
+.nyit.zarva{opacity:.4;cursor:default}
+.nyit.zarva .datum .jel{display:inline-block;margin:6px 0 0}
+.nyit.zarva:hover{background:none}
+#lecke table{width:100%;border-collapse:collapse;margin:18px 0;font-size:.92rem}
+#lecke th,#lecke td{border-bottom:1px solid rgba(255,255,255,.12);padding:7px 9px;text-align:left;vertical-align:top}
+#lecke th{font:400 .78rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 #lecke .ige{font:400 .8rem/1 var(--mono);letter-spacing:.1em;color:var(--muted);margin:0 0 24px}
 #lecke p{margin:0 0 16px}
 #lecke blockquote{margin:22px 0;padding:0 0 0 16px;border-left:2px solid rgba(184,139,74,.45);
@@ -93,10 +105,30 @@ button[disabled]{opacity:.6;cursor:default}
   </div>
 
   <div class="bevez" id="bevez" hidden>
-    <button type="button" class="nyit bevezgomb">
+    <button type="button" class="nyit bevezgomb" data-fajl="f00.json" data-cim="A két kör">
       <span class="sorszam">Mielőtt belekezdesz</span>
-      <span class="cim">A holdkör — a négy fázis</span>
+      <span class="cim">A két kör — a nap és a hold</span>
       <span class="datum">mire épül, és hogyan áll össze a kettő</span>
+    </button>
+    <button type="button" class="nyit bevezgomb" data-fajl="k02.json" data-cim="A rend">
+      <span class="sorszam">A rend</span>
+      <span class="cim">A színek, az erők és a lánc</span>
+      <span class="datum">amire az egész kör épül</span>
+    </button>
+    <button type="button" class="nyit bevezgomb" data-fajl="k01.json" data-cim="A napi három">
+      <span class="sorszam">Minden nap</span>
+      <span class="cim">A napi három</span>
+      <span class="datum">a közép gyakorlata — összesen három perc</span>
+    </button>
+    <button type="button" class="nyit bevezgomb" data-fajl="k03.json" data-cim="A havi kör">
+      <span class="sorszam">A hónap rendje</span>
+      <span class="cim">A havi kör — az öt szakasz</span>
+      <span class="datum">melyik napon mi van soron, és mi nincs</span>
+    </button>
+    <button type="button" class="nyit bevezgomb" data-fajl="g-havi.json" data-cim="A havi három">
+      <span class="sorszam">Minden hónapban</span>
+      <span class="cim">A havi három nap</span>
+      <span class="datum">kilencedike, tizenkilencedike, huszonkilencedike</span>
     </button>
   </div>
   <ul class="hetek" id="hetek" hidden></ul>
@@ -112,55 +144,55 @@ button[disabled]{opacity:.6;cursor:default}
 <script>
 /* A hetek jegyzeke. A tartalom titkositva all a kulon fajlokban. */
 var HETEK = [
-  { szam: 1, datum: "2026. december 21–27.", fazis: "telihold", ige: "rálátsz", fajl: "f03.json", unnep: "Téli napforduló", unnepige: "kiválasztod", unnepfajl: "h01.json" },
-  { szam: 2, datum: "2026. december 28. – 2027. január 3.", fazis: "fogyó", ige: "elengedsz", fajl: "f04.json" },
-  { szam: 3, datum: "2027. január 4–10.", fazis: "újhold", ige: "elhallgatsz", fajl: "f01.json" },
-  { szam: 4, datum: "2027. január 11–17.", fazis: "növő", ige: "hozzáadsz", fajl: "f02.json" },
-  { szam: 5, datum: "2027. január 18–24.", fazis: "telihold", ige: "rálátsz", fajl: "f03.json" },
-  { szam: 6, datum: "2027. január 25–31.", fazis: "fogyó", ige: "elengedsz", fajl: "f04.json" },
-  { szam: 7, datum: "2027. február 1–7.", fazis: "fogyó", ige: "elengedsz", fajl: "f04.json", unnep: "A törvény ünnepe", unnepige: "megnevezed", unnepfajl: "h02.json" },
-  { szam: 8, datum: "2027. február 8–14.", fazis: "növő", ige: "hozzáadsz", fajl: "f02.json" },
-  { szam: 9, datum: "2027. február 15–21.", fazis: "növő", ige: "hozzáadsz", fajl: "f02.json" },
-  { szam: 10, datum: "2027. február 22–28.", fazis: "fogyó", ige: "elengedsz", fajl: "f04.json" },
-  { szam: 11, datum: "2027. március 1–7.", fazis: "fogyó", ige: "elengedsz", fajl: "f04.json" },
-  { szam: 12, datum: "2027. március 8–14.", fazis: "növő", ige: "hozzáadsz", fajl: "f02.json" },
-  { szam: 13, datum: "2027. március 15–21.", fazis: "növő", ige: "hozzáadsz", fajl: "f02.json", unnep: "Tavaszi napéjegyenlőség", unnepige: "helyet adsz", unnepfajl: "h03.json" },
-  { szam: 14, datum: "2027. március 22–28.", fazis: "fogyó", ige: "elengedsz", fajl: "f04.json" },
-  { szam: 15, datum: "2027. március 29. – április 4.", fazis: "fogyó", ige: "elengedsz", fajl: "f04.json" },
-  { szam: 16, datum: "2027. április 5–11.", fazis: "növő", ige: "hozzáadsz", fajl: "f02.json" },
-  { szam: 17, datum: "2027. április 12–18.", fazis: "növő", ige: "hozzáadsz", fajl: "f02.json" },
-  { szam: 18, datum: "2027. április 19–25.", fazis: "fogyó", ige: "elengedsz", fajl: "f04.json" },
-  { szam: 19, datum: "2027. április 26. – május 2.", fazis: "fogyó", ige: "elengedsz", fajl: "f04.json", unnep: "Az életfa ünnepe", unnepige: "életet adsz", unnepfajl: "h04.json" },
-  { szam: 20, datum: "2027. május 3–9.", fazis: "újhold", ige: "elhallgatsz", fajl: "f01.json" },
-  { szam: 21, datum: "2027. május 10–16.", fazis: "növő", ige: "hozzáadsz", fajl: "f02.json" },
-  { szam: 22, datum: "2027. május 17–23.", fazis: "telihold", ige: "rálátsz", fajl: "f03.json" },
-  { szam: 23, datum: "2027. május 24–30.", fazis: "fogyó", ige: "elengedsz", fajl: "f04.json" },
-  { szam: 24, datum: "2027. május 31. – június 6.", fazis: "újhold", ige: "elhallgatsz", fajl: "f01.json" },
-  { szam: 25, datum: "2027. június 7–13.", fazis: "növő", ige: "hozzáadsz", fajl: "f02.json" },
-  { szam: 26, datum: "2027. június 14–20.", fazis: "telihold", ige: "rálátsz", fajl: "f03.json" },
-  { szam: 27, datum: "2027. június 21–27.", fazis: "fogyó", ige: "elengedsz", fajl: "f04.json", unnep: "Nyári napforduló", unnepige: "kiállsz", unnepfajl: "h05.json" },
-  { szam: 28, datum: "2027. június 28. – július 4.", fazis: "fogyó", ige: "elengedsz", fajl: "f04.json" },
-  { szam: 29, datum: "2027. július 5–11.", fazis: "növő", ige: "hozzáadsz", fajl: "f02.json" },
-  { szam: 30, datum: "2027. július 12–18.", fazis: "növő", ige: "hozzáadsz", fajl: "f02.json" },
-  { szam: 31, datum: "2027. július 19–25.", fazis: "fogyó", ige: "elengedsz", fajl: "f04.json" },
-  { szam: 32, datum: "2027. július 26. – augusztus 1.", fazis: "fogyó", ige: "elengedsz", fajl: "f04.json" },
-  { szam: 33, datum: "2027. augusztus 2–8.", fazis: "növő", ige: "hozzáadsz", fajl: "f02.json" },
-  { szam: 34, datum: "2027. augusztus 9–15.", fazis: "növő", ige: "hozzáadsz", fajl: "f02.json", unnep: "Nagyboldogasszony", unnepige: "begyűjtöd", unnepfajl: "h06.json" },
-  { szam: 35, datum: "2027. augusztus 16–22.", fazis: "fogyó", ige: "elengedsz", fajl: "f04.json" },
-  { szam: 36, datum: "2027. augusztus 23–29.", fazis: "fogyó", ige: "elengedsz", fajl: "f04.json" },
-  { szam: 37, datum: "2027. augusztus 30. – szeptember 5.", fazis: "növő", ige: "hozzáadsz", fajl: "f02.json" },
-  { szam: 38, datum: "2027. szeptember 6–12.", fazis: "növő", ige: "hozzáadsz", fajl: "f02.json" },
-  { szam: 39, datum: "2027. szeptember 13–19.", fazis: "telihold", ige: "rálátsz", fajl: "f03.json" },
-  { szam: 40, datum: "2027. szeptember 20–26.", fazis: "fogyó", ige: "elengedsz", fajl: "f04.json", unnep: "Őszi napéjegyenlőség", unnepige: "számot adsz", unnepfajl: "h07.json" },
-  { szam: 41, datum: "2027. szeptember 27. – október 3.", fazis: "újhold", ige: "elhallgatsz", fajl: "f01.json" },
-  { szam: 42, datum: "2027. október 4–10.", fazis: "növő", ige: "hozzáadsz", fajl: "f02.json" },
-  { szam: 43, datum: "2027. október 11–17.", fazis: "telihold", ige: "rálátsz", fajl: "f03.json" },
-  { szam: 44, datum: "2027. október 18–24.", fazis: "fogyó", ige: "elengedsz", fajl: "f04.json" },
-  { szam: 45, datum: "2027. október 25–31.", fazis: "újhold", ige: "elhallgatsz", fajl: "f01.json" },
-  { szam: 46, datum: "2027. november 1–7.", fazis: "növő", ige: "hozzáadsz", fajl: "f02.json", unnep: "A küszöb ünnepe", unnepige: "átviszed", unnepfajl: "h08.json" },
-  { szam: 47, datum: "2027. november 8–14.", fazis: "növő", ige: "hozzáadsz", fajl: "f02.json" },
-  { szam: 48, datum: "2027. november 15–21.", fazis: "fogyó", ige: "elengedsz", fajl: "f04.json" },
-  { szam: 49, datum: "2027. november 22–28.", fazis: "fogyó", ige: "elengedsz", fajl: "f04.json" }
+  { szam: 1, datum: "2026. december 21–27.", szin: "fekete", fazis: "telihold", ige: "rálátsz", ero: "Közép", unnep: "Téli napforduló", unnepige: "továbbadod: egy név, leírva", unnepfajl: "h01.json" },
+  { szam: 2, datum: "2026. december 28. – 2027. január 3.", szin: "fekete", fazis: "fogyó", ige: "elengedsz", ero: "Tűz", fajl: "g-het02.json" },
+  { szam: 3, datum: "2027. január 4–10.", szin: "fekete", fazis: "holdsötét", ige: "elhallgatsz", ero: "Víz", fajl: "w03.json" },
+  { szam: 4, datum: "2027. január 11–17.", szin: "fekete", fazis: "növő", ige: "hozzáadsz", ero: "Föld", fajl: "w04.json" },
+  { szam: 5, datum: "2027. január 18–24.", szin: "fekete", fazis: "telihold", ige: "rálátsz", ero: "Közép", fajl: "w05.json" },
+  { szam: 6, datum: "2027. január 25–31.", szin: "fekete", fazis: "fogyó", ige: "elengedsz", ero: "Tűz", fajl: "w06.json" },
+  { szam: 7, datum: "2027. február 1–7.", szin: "fekete", fazis: "holdsötét", ige: "elhallgatsz", ero: "Víz", unnep: "Február 2.", unnepige: "továbbadod: a mag", unnepfajl: "h02.json" },
+  { szam: 8, datum: "2027. február 8–14.", szin: "fekete", fazis: "növő", ige: "hozzáadsz", ero: "Föld", fajl: "w08.json" },
+  { szam: 9, datum: "2027. február 15–21.", szin: "fekete", fazis: "telihold", ige: "rálátsz", ero: "Közép", fajl: "w09.json" },
+  { szam: 10, datum: "2027. február 22–28.", szin: "fekete", fazis: "fogyó", ige: "elengedsz", ero: "Tűz", fajl: "w10.json" },
+  { szam: 11, datum: "2027. március 1–7.", szin: "fekete", fazis: "holdsötét", ige: "elhallgatsz", ero: "Víz", fajl: "w11.json" },
+  { szam: 12, datum: "2027. március 8–14.", szin: "fekete", fazis: "növő", ige: "hozzáadsz", ero: "Föld", fajl: "w12.json" },
+  { szam: 13, datum: "2027. március 15–21.", szin: "zöld", fazis: "növő", ige: "hozzáadsz", ero: "Föld", unnep: "Tavaszi napéjegyenlőség", unnepige: "továbbadod: a hely", unnepfajl: "h03.json" },
+  { szam: 14, datum: "2027. március 22–28.", szin: "zöld", fazis: "fogyó", ige: "elengedsz", ero: "Tűz", fajl: "w14.json" },
+  { szam: 15, datum: "2027. március 29. – április 4.", szin: "zöld", fazis: "fogyó", ige: "elengedsz", ero: "Tűz", fajl: "w15.json" },
+  { szam: 16, datum: "2027. április 5–11.", szin: "zöld", fazis: "újhold", ige: "kimondod", ero: "Levegő", fajl: "w16.json" },
+  { szam: 17, datum: "2027. április 12–18.", szin: "zöld", fazis: "növő", ige: "hozzáadsz", ero: "Föld", fajl: "w17.json" },
+  { szam: 18, datum: "2027. április 19–25.", szin: "zöld", fazis: "telihold", ige: "rálátsz", ero: "Közép", fajl: "w18.json" },
+  { szam: 19, datum: "2027. április 26. – május 2.", szin: "zöld", fazis: "fogyó", ige: "elengedsz", ero: "Tűz", unnep: "Május 1.", unnepige: "továbbadod: egy tanú", unnepfajl: "h04.json" },
+  { szam: 20, datum: "2027. május 3–9.", szin: "zöld", fazis: "újhold", ige: "kimondod", ero: "Levegő", fajl: "w20.json" },
+  { szam: 21, datum: "2027. május 10–16.", szin: "zöld", fazis: "növő", ige: "hozzáadsz", ero: "Föld", fajl: "w21.json" },
+  { szam: 22, datum: "2027. május 17–23.", szin: "zöld", fazis: "telihold", ige: "rálátsz", ero: "Közép", fajl: "w22.json" },
+  { szam: 23, datum: "2027. május 24–30.", szin: "zöld", fazis: "fogyó", ige: "elengedsz", ero: "Tűz", fajl: "w23.json" },
+  { szam: 24, datum: "2027. május 31. – június 6.", szin: "zöld", fazis: "holdsötét", ige: "elhallgatsz", ero: "Víz", fajl: "w24.json" },
+  { szam: 25, datum: "2027. június 7–13.", szin: "zöld", fazis: "növő", ige: "hozzáadsz", ero: "Föld", fajl: "w25.json" },
+  { szam: 26, datum: "2027. június 14–20.", szin: "zöld", fazis: "telihold", ige: "rálátsz", ero: "Közép", fajl: "w26.json" },
+  { szam: 27, datum: "2027. június 21–27.", szin: "piros", fazis: "fogyó", ige: "elengedsz", ero: "Tűz", unnep: "Nyári napforduló", unnepige: "továbbadod: erő", unnepfajl: "h05.json" },
+  { szam: 28, datum: "2027. június 28. – július 4.", szin: "piros", fazis: "holdsötét", ige: "elhallgatsz", ero: "Víz", fajl: "g-het28.json" },
+  { szam: 29, datum: "2027. július 5–11.", szin: "piros", fazis: "növő", ige: "hozzáadsz", ero: "Föld", fajl: "w29.json" },
+  { szam: 30, datum: "2027. július 12–18.", szin: "piros", fazis: "telihold", ige: "rálátsz", ero: "Közép", fajl: "g-het30.json" },
+  { szam: 31, datum: "2027. július 19–25.", szin: "piros", fazis: "fogyó", ige: "elengedsz", ero: "Tűz", fajl: "w31.json" },
+  { szam: 32, datum: "2027. július 26. – augusztus 1.", szin: "piros", fazis: "holdsötét", ige: "elhallgatsz", ero: "Víz", fajl: "w32.json" },
+  { szam: 33, datum: "2027. augusztus 2–8.", szin: "piros", fazis: "növő", ige: "hozzáadsz", ero: "Föld", fajl: "w33.json" },
+  { szam: 34, datum: "2027. augusztus 9–15.", szin: "piros", fazis: "növő", ige: "hozzáadsz", ero: "Föld", unnep: "Nagyboldogasszony", unnepige: "továbbadod: a vonal", unnepfajl: "h06.json" },
+  { szam: 35, datum: "2027. augusztus 16–22.", szin: "piros", fazis: "fogyó", ige: "elengedsz", ero: "Tűz", fajl: "w35.json" },
+  { szam: 36, datum: "2027. augusztus 23–29.", szin: "piros", fazis: "fogyó", ige: "elengedsz", ero: "Tűz", fajl: "w36.json" },
+  { szam: 37, datum: "2027. augusztus 30. – szeptember 5.", szin: "piros", fazis: "újhold", ige: "kimondod", ero: "Levegő", fajl: "w37.json" },
+  { szam: 38, datum: "2027. szeptember 6–12.", szin: "piros", fazis: "növő", ige: "hozzáadsz", ero: "Föld", fajl: "w38.json" },
+  { szam: 39, datum: "2027. szeptember 13–19.", szin: "piros", fazis: "telihold", ige: "rálátsz", ero: "Közép", fajl: "w39.json" },
+  { szam: 40, datum: "2027. szeptember 20–26.", szin: "fehér", fazis: "fogyó", ige: "elengedsz", ero: "Tűz", unnep: "Őszi napéjegyenlőség", unnepige: "továbbadod: a gombolyag", unnepfajl: "h07.json" },
+  { szam: 41, datum: "2027. szeptember 27. – október 3.", szin: "fehér", fazis: "újhold", ige: "kimondod", ero: "Levegő", fajl: "w41.json" },
+  { szam: 42, datum: "2027. október 4–10.", szin: "fehér", fazis: "növő", ige: "hozzáadsz", ero: "Föld", fajl: "w42.json" },
+  { szam: 43, datum: "2027. október 11–17.", szin: "fehér", fazis: "telihold", ige: "rálátsz", ero: "Közép", fajl: "w43.json" },
+  { szam: 44, datum: "2027. október 18–24.", szin: "fehér", fazis: "fogyó", ige: "elengedsz", ero: "Tűz", fajl: "w44.json" },
+  { szam: 45, datum: "2027. október 25–31.", szin: "fehér", fazis: "holdsötét", ige: "elhallgatsz", ero: "Víz", fajl: "w45.json" },
+  { szam: 46, datum: "2027. november 1–7.", szin: "fehér", fazis: "növő", ige: "hozzáadsz", ero: "Föld", unnep: "November 1.", unnepige: "továbbadod: ami megmaradt", unnepfajl: "h08.json" },
+  { szam: 47, datum: "2027. november 8–14.", szin: "fehér", fazis: "telihold", ige: "rálátsz", ero: "Közép", fajl: "g-het47.json" },
+  { szam: 48, datum: "2027. november 15–21.", szin: "fehér", fazis: "fogyó", ige: "elengedsz", ero: "Tűz", fajl: "w48.json" },
+  { szam: 49, datum: "2027. november 22–28.", szin: "fehér", fazis: "holdsötét", ige: "elhallgatsz", ero: "Víz", fajl: "w49.json" },
 ];
 
 (function(){
@@ -214,21 +246,27 @@ var HETEK = [
       var li = document.createElement("li");
       var b  = document.createElement("button");
       b.type = "button"; b.className = "nyit";
-      var cim = h.unnep ? h.unnep : (h.fazis.charAt(0).toUpperCase() + h.fazis.slice(1));
+      var cim = h.unnep ? h.unnep
+                 : (h.szin.charAt(0).toUpperCase() + h.szin.slice(1)) + " · " + h.fazis + " · " + h.ero;
       var ige = h.unnep ? h.unnepige : h.ige;
       b.innerHTML = '<span class="sorszam">' + h.szam + '. hét</span>' +
                     '<span class="cim">' + cim + (h.unnep ? ' <em class="jel">ünnep</em>' : '') + '</span>' +
                     '<span class="datum">' + h.datum + ' · ' + ige + '</span>';
-      b.addEventListener("click", function(){ leckeKi(h); });
+      var vane = !!(h.unnepfajl || h.fajl);
+      if (vane) { b.addEventListener("click", function(){ leckeKi(h); }); }
+      else { b.disabled = true; b.className = "nyit zarva";
+             b.querySelector(".datum").innerHTML += ' · <em class="jel">még nem nyílt meg</em>'; }
       li.appendChild(b);
       lista.appendChild(li);
     });
     lista.hidden = false;
     var bv = document.getElementById("bevez");
     bv.hidden = false;
-    bv.querySelector("button").onclick = function(){
-      leckeKi({ szam: 0, datum: "a holdkör", fajl: "f00.json" });
-    };
+    Array.prototype.forEach.call(bv.querySelectorAll("button"), function(g){
+      g.onclick = function(){
+        leckeKi({ szam: 0, datum: g.getAttribute("data-cim"), fajl: g.getAttribute("data-fajl") });
+      };
+    });
   }
 
   var HANGNEV = { "h01.json":"dec21", "h02.json":"febr02", "h03.json":"marc20",
@@ -262,10 +300,10 @@ var HETEK = [
       var resz = [];
       if (h.unnepfajl) {
         resz.push(await nyit(h.unnepfajl, KULCS));
-        resz.push('<hr class="valt"><p class="fejlec">Ezen a héten a hold: ' +
-                  h.fazis + ' — ' + h.ige + '</p>');
+        if (h.fajl) { resz.push('<hr class="valt"><p class="fejlec">Ezen a héten a hold: ' +
+                  h.fazis + ' — ' + h.ero + ' — ' + h.ige + '</p>'); }
       }
-      resz.push(await nyit(h.fajl, KULCS));
+      if (h.fajl) { resz.push(await nyit(h.fajl, KULCS)); }
       lecke.innerHTML = fej + resz.join("\n");
       hangotRak(lecke, h);
       lista.hidden = true; document.getElementById("bevez").hidden = true;
@@ -293,7 +331,7 @@ var HETEK = [
     mutat("Ez pár másodperc — szándékosan lassú, hogy ne lehessen próbálgatni.", "var");
 
     try {
-      await nyit(HETEK[0].fajl, jelszo);   /* próba az első héttel */
+      await nyit("f00.json", jelszo);   /* próba a bevezetővel */
       KULCS = jelszo;
       try { sessionStorage.setItem("ikana-kulcs", jelszo); } catch (e) {}
       kapu.hidden = true;
