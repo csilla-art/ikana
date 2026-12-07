@@ -73,6 +73,7 @@ button[disabled]{opacity:.6;cursor:default}
   #lecke hr.valt{border:0;border-top:1px solid rgba(0,0,0,.12);margin:2.6rem 0 1.6rem}
   .bevez{margin:0 0 1.4rem}
   .bevez .bevezgomb{width:100%}
+  .leckehang{width:100%;margin:.9rem 0 1.4rem;height:40px}
 </style>
 </head>
 <body>
@@ -230,6 +231,31 @@ var HETEK = [
     };
   }
 
+  var HANGNEV = { "h01.json":"dec21", "h02.json":"febr02", "h03.json":"marc20",
+                  "h04.json":"maj01", "h05.json":"jun21", "h06.json":"aug15",
+                  "h07.json":"szept22", "h08.json":"nov01" };
+  function reszNev(cim){
+    var c = cim.toLowerCase();
+    if (c.indexOf("lépés") > -1)  return "alepesmedit";
+    if (c.indexOf("szobai") > -1) return "aszobaimedi";
+    if (c.indexOf("vezetett") > -1) return "avezetettme";
+    if (c.indexOf("videó") > -1)  return "avideoszove";
+    return null;
+  }
+  function hangotRak(doboz, h){
+    var elonev = HANGNEV[h.unnepfajl];
+    if (!elonev) return;
+    Array.prototype.forEach.call(doboz.querySelectorAll("h2"), function(f){
+      var r = reszNev(f.textContent || "");
+      if (!r) return;
+      var a = document.createElement("audio");
+      a.controls = true; a.preload = "none"; a.className = "leckehang";
+      a.src = "../hang/" + elonev + "-" + r + ".mp3";
+      a.addEventListener("error", function(){ a.remove(); });
+      f.insertAdjacentElement("afterend", a);
+    });
+  }
+
   async function leckeKi(h){
     try {
       var fej = h.szam ? ('<p class="fejlec">' + h.szam + '. hét · ' + h.datum + '</p>') : '';
@@ -241,6 +267,7 @@ var HETEK = [
       }
       resz.push(await nyit(h.fajl, KULCS));
       lecke.innerHTML = fej + resz.join("\n");
+      hangotRak(lecke, h);
       lista.hidden = true; document.getElementById("bevez").hidden = true;
       lecke.hidden = false; vissza.hidden = false;
       window.scrollTo(0, 0);

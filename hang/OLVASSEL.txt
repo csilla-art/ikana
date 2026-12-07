@@ -1,0 +1,16 @@
+Ide kerulnek a kesz hangfajlok, ebben a nevformaban:
+
+  dec21-alepesmedit.mp3     dec21-aszobaimedi.mp3     dec21-avideoszove.mp3
+  febr02-alepesmedit.mp3    febr02-aszobaimedi.mp3    febr02-avideoszove.mp3
+  marc20-alepesmedit.mp3    marc20-aszobaimedi.mp3    marc20-avideoszove.mp3
+  maj01-avezetettme.mp3     maj01-avideoszove.mp3
+  jun21-avezetettme.mp3     jun21-avideoszove.mp3
+  aug15-avezetettme.mp3     aug15-avideoszove.mp3
+  szept22-avezetettme.mp3   szept22-avideoszove.mp3
+  nov01-avezetettme.mp3     nov01-avideoszove.mp3
+
+A felmondando szovegek a szoveg/ mappaban allnak, a szunetek mar ki vannak
+merve bennuk (<break time="..."/>).
+
+Amelyik mp3 meg nincs meg, annak a lejatszoja egyszeruen nem jelenik meg a
+leckeben - a szoveg attol teljes marad.

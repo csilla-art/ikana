@@ -66,9 +66,8 @@ def atalakit(utvonal):
         if not t:
             continue
         puszta = re.sub(r'<[^>]+>', '', t)
-        if puszta in latott:
+        if re.fullmatch(r'(Page \d+ of \d+|\d+)', puszta.strip()):
             continue
-        latott.add(puszta)
         if b.get("pont"):
             ki.append('<li><p>%s</p></li>' % t)
         else:
