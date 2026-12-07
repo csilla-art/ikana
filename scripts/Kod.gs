@@ -115,36 +115,36 @@ function proba() {
 
 var UNNEPEK = [
   { kuldHo:12, kuldNap:14, ho:12, nap:21, nev:'Téli napforduló', ige:'kiválasztod',
-    keszulj: 'Egy darab papír, és egy hely, ahol egy év múlva biztosan megtalálod. Ennyi kell hozzá. Ha szeretnél tüzet vagy gyertyát is napnyugtakor, az szerezd be addig.',
-    gondold: 'Ezen a héten egy dolgon érdemes gondolkodnod: mi az az egy, amit jövő télig viszel. Olyan legyen, ami egy évig tart, és amiről most nem tudod, sikerül-e.' },
+    keszulj: 'Egy darab papír, és egy hely, ahol egy év múlva biztosan megtalálod. Ennyi kell hozzá. Ha szeretnél tüzet vagy gyertyát is napnyugtakor, azt szerezd be addig.',
+    rahangolodas: 'Ez az év legsötétebb hete. Ne küzdj ellene. Ha korán elálmosodsz, aludj. Ha lassabb vagy, legyél lassabb. És amíg ez tart, figyeld, mi az, ami mégis mozdul benned — mert amit ilyenkor akarsz, az rendszerint igaz. Hagyd, hogy magától jöjjön fel. Nem kell eldöntened semmit a hét alatt.' },
 
   { kuldHo:1, kuldNap:26, ho:2, nap:2, nev:'A törvény ünnepe', ige:'megnevezed',
     keszulj: 'Egy gyertya, amit erre az egy célra teszel el — olyan, ami majd akkor ég, amikor baj van. Mellé egy mag és egy cserép föld.',
-    gondold: 'Addig figyeld meg, milyen szabályok szerint éltek a házadban, amiket soha nem mondott ki senki. Ne írd le még. Csak vedd észre őket.' },
+    rahangolodas: 'Ezen a héten arra figyelj, mikor feszülsz meg a saját házadban. Nem kell tudnod, miért. Csak vedd észre, hol szorul össze valami benned, és ha emlék jön hozzá, engedd oda. Azok a szabályok ott vannak, és maguktól elő fognak jönni.' },
 
   { kuldHo:3, kuldNap:13, ho:3, nap:20, nev:'Tavaszi napéjegyenlőség', ige:'helyet adsz',
     keszulj: 'Valami a tavalyi eltett készletből, ami itt elfogy. Egy cserép és valami, amit elvethetsz. Egy cetli.',
-    gondold: 'Azon gondolkodj, mi az, ami jó az életedben, de nem fér el a mellett, amit elkezdtél. Nem a rosszat keressük.' },
+    rahangolodas: 'Most kezd hosszabb lenni a nappal, és a tested tudja ezt rólad. Figyeld, mire támad kedved ilyenkor — és arra is, mi fáraszt el azonnal. A kettő együtt mutatja meg, mi az, ami jó az életedben, de már nem fér el.' },
 
   { kuldHo:4, kuldNap:24, ho:5, nap:1, nev:'Életfa ünnep', ige:'kimondod',
     keszulj: 'Egy ág vagy kis fa, szalag és virág hozzá. Ha ez sok, egy ág is elég.',
-    gondold: 'Válaszd ki az egy embert, akinek elmondod, mit csinálsz. Egy mondat lesz, és nem kérsz tőle semmit. Addig csak döntsd el, ki az.' },
+    rahangolodas: 'Ezen a héten figyeld meg, kinek a jelenlétében lélegzel könnyebben. Ne gondold túl, és ne azt keresd, ki érdemli meg. Akinél megkönnyebbülsz, az lesz az.' },
 
   { kuldHo:6, kuldNap:14, ho:6, nap:21, nev:'Ispiláng', ige:'megállsz',
     keszulj: 'Ehhez nem kell beszerezned semmit. Egyvalamit viszont csinálj meg: szabadítsd fel a napot. Ez az egyetlen ünnep, amin nem dolgozunk magunkon.',
-    gondold: 'Addig gyűjtsd össze magadban, mi az, ami az év első felében már megvan. Ne javíts rajta semmit, csak vedd számba.' },
+    rahangolodas: 'Ez az év leghosszabb napjának a hete, és a legtöbb fény, amit egész évben kapsz. Engedd meg magadnak, hogy jólessen. Ha öröm jön, ne tedd félre későbbre, és ne keress hozzá indokot.' },
 
   { kuldHo:8, kuldNap:8, ho:8, nap:15, nev:'Ikana ünnepe', ige:'hátranézel',
     keszulj: 'Zsineg vagy szalag a csokorhoz. És ha van még kit megkérdezned a családban, ezen a héten kérdezd meg — három asszony neve kell visszafelé.',
-    gondold: 'Ha nem tudod a neveket, az is válasz, és ki fogod mondani. De amíg van kit megkérdezni, érdemes megkérdezni.' },
+    rahangolodas: 'Ezen a héten engedd, hogy eszedbe jussanak. Ami jön, jöjjön: a jó is, a nehéz is, és az is, amiről azt hitted, régen elintézted. Nem kell rendezned őket, és nem kell megbocsátanod senkinek. Elég, hogy ott vannak, és te tudsz róluk.' },
 
   { kuldHo:9, kuldNap:15, ho:9, nap:22, nev:'Őszi napéjegyenlőség', ige:'elszámolsz',
-    keszulj: 'Keresd elő a decemberi papírt. Ennyi az egész. Ha szeretnél eltenni valamit télire — befőtt, lekvár, egy üveg szárított tea —, ahhoz szerezd be, ami kell.',
-    gondold: 'Ne olvasd el még a papírt. Hagyd az ünnepre. Addig arra gondolj, mi az, ami készen van, és amit mégis magadnál tartasz.' },
+    keszulj: 'Keresd elő a decemberi papírt, de ne olvasd el. Hagyd az ünnepre. Ha szeretnél eltenni valamit télire — befőtt, lekvár, egy üveg szárított tea —, ahhoz szerezd be, ami kell.',
+    rahangolodas: 'Ezen a napon egyforma hosszú a nappal és az éjszaka, és ez jó hét arra, hogy ne húzz le magadban semmit. Figyeld, mi az, amire büszke vagy, és soha nem mondtad ki hangosan. Hagyd, hogy feljöjjön, és ne tegyél mellé rögtön egy de-t.' },
 
   { kuldHo:10, kuldNap:25, ho:11, nap:1, nev:'A küszöb ünnepe', ige:'átviszed',
     keszulj: 'Egy gyertya. Egy tányér és egy pohár, amit üresen teszel az asztalra.',
-    gondold: 'Gondold végig, kinek a nevét mondod ki. És ne a haláláról gondolkodj, hanem egy szokásáról — azt fogod elmondani a többieknek.' }
+    rahangolodas: 'Ezen a héten ne tereld el magad, ha meglátogat egy emlék. Hagyd, hogy ott legyen, ameddig akar. Ha pedig friss a veszteség, és ez most sok, akkor ennyi is elég ebből a hétből — egy gyertyát meggyújtani önmagában is ünnep.' }
 ];
 
 
@@ -194,7 +194,7 @@ function kuldUnnep(cim, u) {
     '<h2 style="font:400 24px/1.3 Georgia,serif;margin:6px 0 4px">' + u.nev + '</h2>' +
     '<p style="color:#55604f;margin:0 0 24px">' + datum + ' · ' + u.ige + '</p>' +
     '<p><b>Mit szerezz be:</b> ' + u.keszulj + '</p>' +
-    '<p><b>Mire figyelj addig:</b> ' + u.gondold + '</p>' +
+    '<p><b>Hogyan hangolódj rá:</b> ' + u.rahangolodas + '</p>' +
     '<p style="color:#55604f;font-size:15px;margin-top:22px">Az ünnep napján az egész öt percbe belefér, és az kell hozzá, ami akkor már a házban van. ' +
     'A bővebb változat — a szertartás — az évkörben van leírva, ha van rá időd vagy embered.</p>' +
     '<p style="margin:24px 0"><a href="' + EVKOR_LINK + '" style="color:#2f6b59">Az évkör megnyitása</a></p>' +
@@ -205,7 +205,7 @@ function kuldUnnep(cim, u) {
   var szoveg =
     'Egy hét múlva: ' + u.nev + ' (' + datum + ') · ' + u.ige + '\n\n' +
     'Mit szerezz be: ' + u.keszulj + '\n\n' +
-    'Mire figyelj addig: ' + u.gondold + '\n\n' +
+    'Hogyan hangolódj rá: ' + u.rahangolodas + '\n\n' +
     'Az ünnep napján az egész öt percbe belefér. A bővebb változat az évkörben: ' + EVKOR_LINK + '\n\n' +
     'Ha kihagysz egyet, nem buktál meg. A következő állomáson felveszed azzal, amid van.\n\n' +
     'Farkas Csilla\n';
