@@ -1,0 +1,12 @@
+# Ikana tananyagok: nev | doksi slug | lap id | cel fajl | allapot
+Dec. 21.          | ed809185-c6b9-4b44-a5ec-dbaa4f0f10e0 | 7390dfe4-e282 | h01.json | KESZ
+Febr. 2.          | 25ca3c2d-d435-4809-a1f1-64c807a19a21 | 1263bc87-354b | h02.json | KESZ
+Marc. 20.         | e6c8ab86-d570-42a4-926c-8ce22f2fbb19 | 094dd3a9-fb8c | h03.json | KESZ
+Maj. 1.           | e1275d53-ace4-493c-8ca8-d62559b5a4b3 | 8ed4810a-91c7 | h04.json | var
+Jun. 21.          | 90084e78-78ce-4aec-b749-104eef03443a | 7ff98dec-e578 | h05.json | var
+Aug. 15.          | b9c17274-5676-4bc5-a714-64ecede89a4b | 36d0b704-7553 | h06.json | var
+Szept. 22.        | 57f7b276-059b-408b-974e-b8ec1976f32d | 39091708-2107 | h07.json | var
+Nov. 1.           | 460caf99-b0fb-4f25-8083-aae60a8b8860 | 2f4d0bfb-4fde | h08.json | var
+Holdkor/4 fazis   | 34687522-a1de-45df-88a3-bfc420741619 | 7c7c17c8-3b8d | f00.json | var
+# Jelszo: /tmp/jelszo.txt   Menet: export(html) -> base64 atvitel -> bajtra ellenorzes
+# -> scripts/leckekeszit.py be.html ki.html -> scripts/titkosit.py ki.html "$(cat /tmp/jelszo.txt)" > zart/hNN.json
