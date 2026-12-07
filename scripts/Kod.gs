@@ -58,13 +58,18 @@ function kuldEvkor(cim) {
     'honnan való: melyik kötetből, melyik fejezetből. Ahol nem néprajzi gyűjtés, hanem ' +
     'a saját rendszerem, azt is kiírtam.\n\n' +
     EVKOR_LINK + '\n\n' +
-    'Nem kell egyszerre mindent megértened belőle. A nyolc állomás nem nyolc téma: ' +
-    'egy dolgot viszel át mind a nyolcon, és a következő télen már máshol tartasz vele, ' +
-    'mint most.\n\n' +
+    'Mielőtt belenézel, egyvalamit hadd mondjak el. Ez egy csendesebb, szelídebb út. ' +
+    'Nem kell megtagadnod semmit, amit eddig csináltál, és nem kell választanod: ' +
+    'ha mást is jársz, és ezt is viszed mellette, az rendben van.\n\n' +
+    'Senki nem mondhatja meg neked, mire van szükséged. Arra figyelj, mi az, ami ' +
+    'megtart — és mi az, ami a sajátod lesz belőle.\n\n' +
+    'Nem kell egyszerre mindent megértened. A nyolc állomás nem nyolc téma: egy dolgot ' +
+    'viszel át mind a nyolcon, és a következő télen már máshol tartasz vele, mint most.\n\n' +
     'Minden ünnep előtt egy héttel küldök egy levelet: mi jön, mit szerezz be hozzá, ' +
     'és hogyan hangolódj rá addig. Hogy legyen időd készülni, és ne az ünnep reggelén ' +
     'kelljen gyertya után szaladnod.\n\n' +
     'Mást nem küldök, és bármikor leiratkozhatsz.\n\n' +
+    'Jó utat benne,\n' +
     'Farkas Csilla\n';
 
   var html =
@@ -77,14 +82,19 @@ function kuldEvkor(cim) {
     'style="display:inline-block;padding:13px 22px;background:#2f6b59;color:#f6f3ec;' +
     'text-decoration:none;border-radius:7px;font:600 15px/1.3 Georgia,serif">' +
     'Az évkör megnyitása</a></p>' +
-    '<p>Nem kell egyszerre mindent megértened belőle. A nyolc állomás nem nyolc téma: ' +
+    '<p>Mielőtt belenézel, egyvalamit hadd mondjak el. <b>Ez egy csendesebb, szelídebb út.</b> ' +
+    'Nem kell megtagadnod semmit, amit eddig csináltál, és nem kell választanod: ' +
+    'ha mást is jársz, és ezt is viszed mellette, az rendben van.</p>' +
+    '<p><b>Senki nem mondhatja meg neked, mire van szükséged.</b> Arra figyelj, mi az, ' +
+    'ami megtart — és mi az, ami a sajátod lesz belőle.</p>' +
+    '<p>Nem kell egyszerre mindent megértened. A nyolc állomás nem nyolc téma: ' +
     '<b>egy dolgot</b> viszel át mind a nyolcon, és a következő télen már máshol tartasz ' +
     'vele, mint most.</p>' +
     '<p><b>Minden ünnep előtt egy héttel küldök egy levelet:</b> mi jön, mit szerezz be ' +
     'hozzá, és hogyan hangolódj rá addig. Hogy legyen időd készülni, és ne az ünnep ' +
     'reggelén kelljen gyertya után szaladnod.</p>' +
     '<p style="color:#55604f;font-size:15px">Mást nem küldök, és bármikor leiratkozhatsz.</p>' +
-    '<p style="margin-top:26px">Farkas Csilla</p>' +
+    '<p style="margin-top:26px">Jó utat benne,<br>Farkas Csilla</p>' +
     '</div>';
 
   MailApp.sendEmail({
