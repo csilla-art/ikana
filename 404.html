@@ -152,6 +152,7 @@ a{color:inherit}
     <span>És soha nem kérdezted meg, hogy hívták.</span>
   </p>
   <p class="turn"><strong>Ezekről az elveszett nevekről szólnak ezek az írások.</strong> Mindegyik megmondja, mi van leírva, és hol lehet megnézni.</p>
+  <p class="turn turn2">Minden tétel mellett ott az évszám és az oldalszám — <strong>hogy ne kelljen elhinned nekem semmit.</strong> Ahol nem néprajzi gyűjtés áll mögötte, hanem a saját rendszerem, azt is kiírom.</p>
 </section>
 
 <section class="wrap about" id="mi-ez" data-eyebrow="amin áll">
@@ -365,6 +366,7 @@ a.entry:hover h3,a.entry:focus-visible h3{color:var(--plum)}
   <figcaption>Egy orsó és egy üres papír. Ennyi kell hozzá.</figcaption>
 </figure>
 <p class="evk-note">Ha kihagysz egyet, nem buktál meg. A következő állomáson felveszed azzal, amid van. Ennyi.</p>
+<p class="evk-megoszt">Ha ismersz valakit, akinek ez kellene, <button type="button" class="megoszt-gomb" data-cim="Az évkör — nyolc ünnep, forrásokkal">küldd tovább</button>.</p>
 <form class="signup evk-signup" novalidate>
   <p class="hp" hidden aria-hidden="true"><label>Hagyd üresen: <input name="website" tabindex="-1" autocomplete="off"></label></p>
   <label for="su-email-evk">Elküldjem e-mailben, és szóljak minden ünnep előtt?</label>
@@ -408,7 +410,7 @@ a.entry:hover h3,a.entry:focus-visible h3{color:var(--plum)}
 <details class="kq"><summary>Mi az, hogy negyvenkilenc lecke?</summary><p>Negyvenkilenc hét, hetente egy lecke, és mindegyikhez tartozik egy gyakorlat, amit abban a hétben meg lehet csinálni. Úgy van felépítve, mint egy létra: a fokain haladva jutsz egyre beljebb a saját belső utadon. Tanítás gyakorlat nélkül elszáll.</p></details>
 <details class="kq"><summary>Mikor indul? Lemaradok, ha most nem kezdem el?</summary><p>A tanfolyam 2026. december 21-én nyílik meg, és onnantól bármikor elkezdheted. Nincsenek csoportok és nincs kényszerített tempó: amikor jelentkezel, akkor kezdődik neked, és onnan számolódik a negyvenkilenc hét. Mindenki a saját útján halad, így nem lehet lemaradni róla.</p></details>
 <details class="kq"><summary>Hogyan jutok hozzá a leckékhez?</summary><p>Regisztrálsz, és onnantól hetente érkezik egy levél a következő lecke linkjével. Nem kell semmit letöltened és nem kell semmilyen alkalmazás.</p></details>
-<details class="kq"><summary>Fizetnem kell, mielőtt bármit látnék?</summary><p>Nem. Egy ingyenes, hét napos kis kurzussal indul az egész. Azt végigcsinálod, és utána döntöd el, hogy kéred-e a többit.</p></details>
+<details class="kq"><summary>Fizetnem kell, mielőtt bármit látnék?</summary><p>Nem. Az évkör ingyenes, és azonnal megkapod: a nyolc ünnep, mindegyik mellett a forrással. Utána minden ünnep előtt egy héttel írok egy levelet — mi jön, mit szerezz be hozzá, és hogyan hangolódj rá. Ebből pontosan látod, hogyan dolgozom, és utána döntöd el, kéred-e a többit.</p></details>
 <details class="kq"><summary>Mi van benne?</summary><p>A huszonnyolc napos kör, az évkör, gyógynövények, kövek, és végig történetek. Vezetett meditációk is tartoznak hozzá, nem csak írott leckék.</p></details>
 <details class="kq"><summary>Kell hinnem valamiben, hogy elvégezzem?</summary><p>Nem. Nem lesz fogadalom, nem lesz beavatás, és nem lesz semmi, amit alá kell írnod. A hagyomány istenéről és rendjéről szó lesz, de téged semmi nem kötelez.</p></details>
 <details class="kq"><summary>Mi van, ha egy héten nem érek rá?</summary><p>Akkor az a lecke megvár. Nem fogsz lemaradni semmiről, és nem lesz csoport, aki elhúz melletted.</p></details>
@@ -446,16 +448,16 @@ a.entry:hover h3,a.entry:focus-visible h3{color:var(--plum)}
     </ul>
     <p>Minden lecke egy dologgal foglalkozik, és mindegyik mellett ott van, honnan való: melyik kötetből, melyik évből, melyik oldalról. Van benne holdfázis is, mert a régi feljegyzésekben ott van — megfigyelésként, nem előírásként. Ez logikus misztika, nem misztikus logika: a legvalószínűbb, levezethető alapoktól indul, és visz egyre beljebb.</p>
     <p>Megmutatja, mi van leírva, és utána te döntöd el, mit kezdesz vele. Visszavisz önmagadhoz: a saját energiáidhoz, abba a jelenlétbe, amiben itt és most élsz. <strong>Hogy az erődnek ne csak a tudatában, hanem a birtokában is légy.</strong></p>
-    <p class="startdate"><strong>Elérhető 2026. december 21-től</strong> — amikor belépsz, aznap érkezik az első lecke, utána minden héten egy.</p>
+    <p class="startdate"><strong>Elérhető 2026. december 21-től</strong><span id="nyitas-hatra"></span> — amikor belépsz, aznap érkezik az első lecke, utána minden héten egy.</p>
 <form class="signup" id="ikana-signup" novalidate>
   <p class="hp" hidden aria-hidden="true"><label>Hagyd üresen: <input name="website" tabindex="-1" autocomplete="off"></label></p>
-  <label for="su-email">Ha szeretnél szólást kapni, amikor megnyílik:</label>
+  <label for="su-email">Kérem az évkört, és szólj, amikor megnyílik:</label>
   <div class="row">
     <input id="su-email" type="email" name="email" required autocomplete="email" inputmode="email" placeholder="az e-mail-címed">
     <button type="submit" id="su-btn">Kérem</button>
   </div>
   <p class="su-msg" id="su-msg" role="status" hidden></p>
-  <p class="fine">Csak ehhez az egy dologhoz írok, és bármikor leiratkozhatsz. A címedet nem adom tovább senkinek.</p>
+  <p class="fine">Az évkört azonnal küldöm. Utána egy héttel minden ünnep előtt írok, és szólok, amikor a tanfolyam megnyílik. Mást nem küldök, és bármikor leiratkozhatsz.</p>
 </form>
   </div>
 </section>
@@ -2821,7 +2823,13 @@ body{background:#1C2A1E!important;
 .signup button{padding:13px 22px;font:600 .95rem/1.3 var(--display);color:#0c241f;background:var(--brass);border:0;border-radius:7px;cursor:pointer}
 .signup button:hover{filter:brightness(1.07)}
 .signup .fine{margin:12px 0 0;font-size:.86rem;color:var(--muted);line-height:1.5}
-.evk-signup{margin:26px 0 0!important;background:#1a2a1e!important;border-color:rgba(184,139,74,.3)!important}
+.turn2{margin-top:14px!important}
+#nyitas-hatra{font-family:var(--mono);font-size:.82rem;color:var(--brass);font-weight:400}
+.evk-megoszt{margin:24px 0 0;text-align:center;color:var(--muted);font-size:.92rem;line-height:1.6}
+.megoszt-gomb{font:inherit;color:var(--brass);background:none;border:0;border-bottom:1px solid rgba(184,139,74,.5);
+  padding:0 0 1px;cursor:pointer}
+.megoszt-gomb:hover{color:#d9b06a}
+.evk-signup{margin:18px 0 0!important;background:#1a2a1e!important;border-color:rgba(184,139,74,.3)!important}
 .signup .su-msg{margin:12px 0 0;padding:11px 13px;border-radius:8px;font:400 .92rem/1.55 var(--display)}
 .signup .su-msg.ok{background:rgba(47,107,89,.22);border:1px solid rgba(120,190,160,.4);color:#dff0e4}
 .signup .su-msg.bad{background:rgba(150,60,45,.2);border:1px solid rgba(210,120,100,.42);color:#f6ded8}
@@ -2964,6 +2972,47 @@ figcaption{color:#55604f!important}
       });
     });
   });
+})();
+</script>
+
+<script>
+/* Megosztas es visszaszamlalo */
+(function(){
+  /* Kuldd tovabb */
+  var gombok = document.querySelectorAll(".megoszt-gomb");
+  Array.prototype.forEach.call(gombok, function(g){
+    g.addEventListener("click", function(){
+      var cim = location.origin + location.pathname + "#evkor";
+      var szoveg = g.getAttribute("data-cim") || document.title;
+      var eredeti = g.textContent;
+      if (navigator.share) {
+        navigator.share({title: szoveg, url: cim})["catch"](function(){});
+        return;
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(cim).then(function(){
+          g.textContent = "a link a vágólapon";
+          setTimeout(function(){ g.textContent = eredeti; }, 2600);
+        })["catch"](function(){
+          window.prompt("Másold ki a linket:", cim);
+        });
+      } else {
+        window.prompt("Másold ki a linket:", cim);
+      }
+    });
+  });
+
+  /* Hany nap a nyitasig */
+  var h = document.getElementById("nyitas-hatra");
+  if (h) {
+    var nyitas = new Date(2026, 11, 21);
+    var ma = new Date();
+    ma = new Date(ma.getFullYear(), ma.getMonth(), ma.getDate());
+    var nap = Math.round((nyitas - ma) / 86400000);
+    if (nap > 1)       h.textContent = " \u00b7 m\u00e9g " + nap + " nap";
+    else if (nap === 1) h.textContent = " \u00b7 holnap";
+    else if (nap === 0) h.textContent = " \u00b7 ma";
+  }
 })();
 </script>
 </body>
