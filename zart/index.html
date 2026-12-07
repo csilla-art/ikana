@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ikana — a tanfolyam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --ink:#F2EFE9; --muted:#9CA89B; --brass:#B88B4A; --plum:#8FC9B4;
+  --rule:rgba(242,239,233,.20); --card:rgba(28,42,30,.55); --lap:#111e14;
+  --serif:"Spectral",Georgia,serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--lap);color:var(--ink);
+  font:400 1rem/1.7 var(--serif);
+  -webkit-text-size-adjust:100%}
+.wrap{max-width:38rem;margin:0 auto;padding:46px 22px 70px}
+h1{font:400 1.7rem/1.25 var(--serif);margin:0 0 6px}
+.alcim{font:500 .68rem/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;
+  color:var(--brass);margin:0 0 26px}
+
+/* --- zar --- */
+.zar{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:24px 22px}
+.zar p{margin:0 0 16px;color:var(--muted);font-size:.95rem}
+.zar label{display:block;font:500 .7rem/1.4 var(--mono);letter-spacing:.14em;
+  text-transform:uppercase;color:var(--muted);margin:0 0 9px}
+.sor{display:flex;gap:10px;flex-wrap:wrap}
+input[type=password]{flex:1 1 14rem;min-width:0;padding:13px 14px;
+  font:400 1rem/1.3 var(--serif);color:var(--ink);background:rgba(0,0,0,.26);
+  border:1px solid var(--rule);border-radius:7px}
+button{padding:13px 22px;font:600 .95rem/1.3 var(--serif);color:#0c241f;
+  background:var(--brass);border:0;border-radius:7px;cursor:pointer}
+button:hover{filter:brightness(1.07)}
+button[disabled]{opacity:.6;cursor:default}
+.uzi{margin:14px 0 0;padding:11px 13px;border-radius:8px;font-size:.92rem}
+.uzi.bad{background:rgba(150,60,45,.2);border:1px solid rgba(210,120,100,.42);color:#f6ded8}
+.uzi.var{background:rgba(47,107,89,.18);border:1px solid rgba(120,190,160,.32);color:#dff0e4}
+
+/* --- hetek --- */
+.hetek{margin:30px 0 0;padding:0;list-style:none}
+.hetek li{border-top:1px solid var(--rule);padding:14px 0}
+.hetek li:last-child{border-bottom:1px solid var(--rule)}
+.hetek .sorszam{font:500 .68rem/1 var(--mono);letter-spacing:.14em;color:var(--brass)}
+.hetek .cim{display:block;margin:5px 0 0;font-size:1.02rem}
+.hetek .nyit{background:none;border:0;padding:0;color:var(--ink);font:inherit;
+  cursor:pointer;text-align:left;width:100%}
+.hetek .nyit:hover .cim{color:var(--plum)}
+.hetek .meg{color:var(--muted);font-size:.86rem}
+.hetek .datum{display:block;margin:4px 0 0;font:400 .76rem/1.5 var(--mono);color:var(--muted)}
+
+/* --- lecke --- */
+#lecke{margin:26px 0 0}
+#lecke h2{font:400 1.45rem/1.3 var(--serif);margin:0 0 4px}
+#lecke .ige{font:400 .8rem/1 var(--mono);letter-spacing:.1em;color:var(--muted);margin:0 0 24px}
+#lecke p{margin:0 0 16px}
+#lecke blockquote{margin:22px 0;padding:0 0 0 16px;border-left:2px solid rgba(184,139,74,.45);
+  color:var(--muted);font-style:italic}
+.vissza{margin:30px 0 0}
+.vissza button{background:none;border:1px solid var(--rule);color:var(--brass);
+  padding:10px 16px;font:400 .9rem/1.3 var(--serif)}
+.lab{margin:40px 0 0;padding:18px 0 0;border-top:1px solid var(--rule);
+  color:var(--muted);font-size:.84rem;line-height:1.6}
+.lab a{color:var(--brass)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>A tanfolyam</h1>
+  <p class="alcim">Ikana · első kör</p>
+
+  <div id="kapu" class="zar">
+    <p>Ez a rész azoké, akik a körben vannak. A jelszót e-mailben kaptad meg.</p>
+    <label for="jelszo">A kör jelszava</label>
+    <div class="sor">
+      <input id="jelszo" type="password" autocomplete="current-password" placeholder="írd be ide">
+      <button id="belep" type="button">Belépek</button>
+    </div>
+    <p class="uzi" id="uzi" hidden></p>
+  </div>
+
+  <ul class="hetek" id="hetek" hidden></ul>
+  <div id="lecke" hidden></div>
+  <div class="vissza" id="vissza" hidden><button type="button">← vissza a hetekhez</button></div>
+
+  <p class="lab">
+    Ha elakadtál, írj: <a href="mailto:farkascsilla44@gmail.com">farkascsilla44@gmail.com</a><br>
+    <a href="../">Vissza az Ikana oldalára</a>
+  </p>
+</div>
+
+<script>
+/* A hetek jegyzeke. A tartalom titkositva all a kulon fajlokban. */
+var HETEK = [
+  { szam: 1, cim: "Téli napforduló", ige: "kiválasztod", datum: "2026. december 21–27.", fajl: "h01.json" }
+];
+
+(function(){
+  var kapu  = document.getElementById("kapu");
+  var mezo  = document.getElementById("jelszo");
+  var gomb  = document.getElementById("belep");
+  var uzi   = document.getElementById("uzi");
+  var lista = document.getElementById("hetek");
+  var lecke = document.getElementById("lecke");
+  var vissza= document.getElementById("vissza");
+  var KULCS = null;
+
+  function mutat(szoveg, allapot){
+    uzi.textContent = szoveg;
+    uzi.className = "uzi " + allapot;
+    uzi.hidden = false;
+  }
+
+  function b64(s){
+    var bin = atob(s), t = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) t[i] = bin.charCodeAt(i);
+    return t;
+  }
+
+  async function kulcsot(jelszo, so, ism){
+    var alap = await crypto.subtle.importKey(
+      "raw", new TextEncoder().encode(jelszo), "PBKDF2", false, ["deriveKey"]);
+    return crypto.subtle.deriveKey(
+      { name:"PBKDF2", salt: so, iterations: ism, hash:"SHA-256" },
+      alap, { name:"AES-GCM", length:256 }, false, ["decrypt"]);
+  }
+
+  async function nyit(fajl, jelszo){
+    var r = await fetch(fajl, {cache:"no-store"});
+    if (!r.ok) throw new Error("nincs meg a lecke");
+    var d = await r.json();
+    var k = await kulcsot(jelszo, b64(d.so), d.ism);
+    var sima = await crypto.subtle.decrypt(
+      { name:"AES-GCM", iv: b64(d.iv) }, k, b64(d.adat));
+    return new TextDecoder().decode(sima);
+  }
+
+  function hetekKi(){
+    lista.innerHTML = "";
+    HETEK.forEach(function(h){
+      var li = document.createElement("li");
+      var b  = document.createElement("button");
+      b.type = "button"; b.className = "nyit";
+      b.innerHTML = '<span class="sorszam">' + h.szam + '. hét</span>' +
+                    '<span class="cim">' + h.cim + '</span>' +
+                    '<span class="datum">' + h.datum + ' · ' + h.ige + '</span>';
+      b.addEventListener("click", function(){ leckeKi(h); });
+      li.appendChild(b);
+      lista.appendChild(li);
+    });
+    lista.hidden = false;
+  }
+
+  async function leckeKi(h){
+    try {
+      lecke.innerHTML = await nyit(h.fajl, KULCS);
+      lista.hidden = true; lecke.hidden = false; vissza.hidden = false;
+      window.scrollTo(0, 0);
+    } catch (e) {
+      lecke.innerHTML = '<p class="uzi bad">Ezt a leckét most nem sikerült megnyitni.</p>';
+      lecke.hidden = false;
+    }
+  }
+
+  vissza.querySelector("button").addEventListener("click", function(){
+    lecke.hidden = true; vissza.hidden = true; lista.hidden = false;
+    window.scrollTo(0, 0);
+  });
+
+  async function belep(){
+    var jelszo = (mezo.value || "").trim();
+    if (!jelszo) { mutat("Írd be a jelszót.", "bad"); mezo.focus(); return; }
+
+    gomb.disabled = true;
+    var regi = gomb.textContent;
+    gomb.textContent = "Nyitom...";
+    mutat("Ez pár másodperc — szándékosan lassú, hogy ne lehessen próbálgatni.", "var");
+
+    try {
+      await nyit(HETEK[0].fajl, jelszo);   /* próba az első héttel */
+      KULCS = jelszo;
+      try { sessionStorage.setItem("ikana-kulcs", jelszo); } catch (e) {}
+      kapu.hidden = true;
+      hetekKi();
+    } catch (e) {
+      mutat("Ez a jelszó nem nyitja. Nézd meg a levélben még egyszer.", "bad");
+      mezo.select();
+    } finally {
+      gomb.disabled = false;
+      gomb.textContent = regi;
+    }
+  }
+
+  gomb.addEventListener("click", belep);
+  mezo.addEventListener("keydown", function(e){ if (e.key === "Enter") belep(); });
+
+  /* Ha ebben a bongeszo-munkamenetben mar belepett, ne kerdezzuk ujra. */
+  (async function(){
+    var mentett = null;
+    try { mentett = sessionStorage.getItem("ikana-kulcs"); } catch (e) {}
+    if (!mentett) return;
+    try {
+      await nyit(HETEK[0].fajl, mentett);
+      KULCS = mentett; kapu.hidden = true; hetekKi();
+    } catch (e) {
+      try { sessionStorage.removeItem("ikana-kulcs"); } catch (e2) {}
+    }
+  })();
+})();
+</script>
+</body>
+</html>
