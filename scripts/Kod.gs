@@ -104,44 +104,62 @@ function proba() {
 }
 
 
+
+
 /* ============================================================
-   ÜNNEPI ÜZENETEK — ezek maguktól mennek ki
-   Napi egyszer lefut, megnézi a dátumot, és ha ünnep van,
-   kiküldi az aznapi üzenetet mindenkinek a listán.
+   ÜNNEPRE KÉSZÍTŐ LEVELEK
+   Egy héttel az ünnep előtt megy ki, magától.
+   Nem azt mondja meg, mit csinálj aznap, hanem hogy mi jön
+   és mit szerezz be hozzá, amíg van rá egy heted.
    ============================================================ */
 
 var UNNEPEK = [
-  { ho:12, nap:21, nev:'Téli napforduló',          ige:'kiválasztod',
-    mit:'Írj fel egy papírra EGY dolgot. Olyat, ami egy évig tart, és amiről most nem tudod, sikerül-e. Tedd el oda, ahol egy év múlva megtalálod.' },
-  { ho:2,  nap:2,  nev:'A törvény ünnepe',         ige:'megnevezed',
-    mit:'Írj le három szabályt, ami szerint a házadban éltek, és amit soha nem mondott ki senki. Mindegyik mellé írd oda, kitől van. Húzd alá azt az egyet, amelyik az utadban áll.' },
-  { ho:3,  nap:20, nev:'Tavaszi napéjegyenlőség',  ige:'helyet adsz',
-    mit:'Nevezz meg egy dolgot, amit abbahagysz, hogy a tiédnek helye legyen. Ne azt, ami rossz — azt, ami jó, de nem fér el.' },
-  { ho:5,  nap:1,  nev:'Életfa ünnep',             ige:'kimondod',
-    mit:'Mondd meg egy embernek, hogy mit csinálsz. Egy mondat elég. Ne kérj tőle semmit, és ne magyarázd meg.' },
-  { ho:6,  nap:21, nev:'Ispiláng',                 ige:'megállsz',
-    mit:'Ma ne dolgozz rajta. Ülj le valahova, ahol látod az eget, és nézd meg, mennyi van meg belőle. Ne javíts rajta semmit.' },
-  { ho:8,  nap:15, nev:'Ikana ünnepe',             ige:'hátranézel',
-    mit:'Nevezz meg három asszonyt visszafelé — anyádat, az ő anyját, annak az anyját. Ha nem tudod a nevüket, azt mondd: nem tudom a nevét. Az is mondás.' },
-  { ho:9,  nap:22, nev:'Őszi napéjegyenlőség',     ige:'elszámolsz',
-    mit:'Vedd elő a decemberi papírt, és olvasd el. Írd alá egy mondatban, hol áll. Három válasz lehet, és mind a három rendben van: megvan; nem jött össze; vagy közben kiderült, hogy nem is azt akartad.' },
-  { ho:11, nap:1,  nev:'A küszöb ünnepe',          ige:'átviszed',
-    mit:'Nevezd meg, mi halt el belőle az év során, és mondd ki, hogy letetted. Gyújts egy gyertyát, és tedd az ablakba. Reggel fújd el.' }
+  { kuldHo:12, kuldNap:14, ho:12, nap:21, nev:'Téli napforduló', ige:'kiválasztod',
+    keszulj: 'Egy darab papír, és egy hely, ahol egy év múlva biztosan megtalálod. Ennyi kell hozzá. Ha szeretnél tüzet vagy gyertyát is napnyugtakor, az szerezd be addig.',
+    gondold: 'Ezen a héten egy dolgon érdemes gondolkodnod: mi az az egy, amit jövő télig viszel. Olyan legyen, ami egy évig tart, és amiről most nem tudod, sikerül-e.' },
+
+  { kuldHo:1, kuldNap:26, ho:2, nap:2, nev:'A törvény ünnepe', ige:'megnevezed',
+    keszulj: 'Egy gyertya, amit erre az egy célra teszel el — olyan, ami majd akkor ég, amikor baj van. Mellé egy mag és egy cserép föld.',
+    gondold: 'Addig figyeld meg, milyen szabályok szerint éltek a házadban, amiket soha nem mondott ki senki. Ne írd le még. Csak vedd észre őket.' },
+
+  { kuldHo:3, kuldNap:13, ho:3, nap:20, nev:'Tavaszi napéjegyenlőség', ige:'helyet adsz',
+    keszulj: 'Valami a tavalyi eltett készletből, ami itt elfogy. Egy cserép és valami, amit elvethetsz. Egy cetli.',
+    gondold: 'Azon gondolkodj, mi az, ami jó az életedben, de nem fér el a mellett, amit elkezdtél. Nem a rosszat keressük.' },
+
+  { kuldHo:4, kuldNap:24, ho:5, nap:1, nev:'Életfa ünnep', ige:'kimondod',
+    keszulj: 'Egy ág vagy kis fa, szalag és virág hozzá. Ha ez sok, egy ág is elég.',
+    gondold: 'Válaszd ki az egy embert, akinek elmondod, mit csinálsz. Egy mondat lesz, és nem kérsz tőle semmit. Addig csak döntsd el, ki az.' },
+
+  { kuldHo:6, kuldNap:14, ho:6, nap:21, nev:'Ispiláng', ige:'megállsz',
+    keszulj: 'Ehhez nem kell beszerezned semmit. Egyvalamit viszont csinálj meg: szabadítsd fel a napot. Ez az egyetlen ünnep, amin nem dolgozunk magunkon.',
+    gondold: 'Addig gyűjtsd össze magadban, mi az, ami az év első felében már megvan. Ne javíts rajta semmit, csak vedd számba.' },
+
+  { kuldHo:8, kuldNap:8, ho:8, nap:15, nev:'Ikana ünnepe', ige:'hátranézel',
+    keszulj: 'Zsineg vagy szalag a csokorhoz. És ha van még kit megkérdezned a családban, ezen a héten kérdezd meg — három asszony neve kell visszafelé.',
+    gondold: 'Ha nem tudod a neveket, az is válasz, és ki fogod mondani. De amíg van kit megkérdezni, érdemes megkérdezni.' },
+
+  { kuldHo:9, kuldNap:15, ho:9, nap:22, nev:'Őszi napéjegyenlőség', ige:'elszámolsz',
+    keszulj: 'Keresd elő a decemberi papírt. Ennyi az egész. Ha szeretnél eltenni valamit télire — befőtt, lekvár, egy üveg szárított tea —, ahhoz szerezd be, ami kell.',
+    gondold: 'Ne olvasd el még a papírt. Hagyd az ünnepre. Addig arra gondolj, mi az, ami készen van, és amit mégis magadnál tartasz.' },
+
+  { kuldHo:10, kuldNap:25, ho:11, nap:1, nev:'A küszöb ünnepe', ige:'átviszed',
+    keszulj: 'Egy gyertya. Egy tányér és egy pohár, amit üresen teszel az asztalra.',
+    gondold: 'Gondold végig, kinek a nevét mondod ki. És ne a haláláról gondolkodj, hanem egy szokásáról — azt fogod elmondani a többieknek.' }
 ];
 
 
-/** Ezt kell napi időzítőre tenni. Magától eldönti, van-e ma dolga. */
+/** Napi időzítőn fut. Magától eldönti, van-e ma dolga. */
 function unnepiKorlevel() {
   var ma = new Date();
   var mai = null;
 
   for (var i = 0; i < UNNEPEK.length; i++) {
-    if (UNNEPEK[i].ho === ma.getMonth() + 1 && UNNEPEK[i].nap === ma.getDate()) {
+    if (UNNEPEK[i].kuldHo === ma.getMonth() + 1 && UNNEPEK[i].kuldNap === ma.getDate()) {
       mai = UNNEPEK[i];
       break;
     }
   }
-  if (!mai) return;                       // ma nincs ünnep, nem csinál semmit
+  if (!mai) return;
 
   var lap = SpreadsheetApp.openById(TABLAZAT_ID).getSheets()[0];
   var sorok = lap.getLastRow();
@@ -168,24 +186,34 @@ function unnepiKorlevel() {
 
 
 function kuldUnnep(cim, u) {
+  var datum = u.ho + '. ' + u.nap + '.';
+
   var html =
     '<div style="font:16px/1.65 Georgia,serif;color:#1f2920;max-width:34rem">' +
-    '<p style="font:500 12px/1 monospace;letter-spacing:.2em;text-transform:uppercase;color:#8a6a2f">Ma ünnep van</p>' +
+    '<p style="font:500 12px/1 monospace;letter-spacing:.2em;text-transform:uppercase;color:#8a6a2f">Egy hét múlva</p>' +
     '<h2 style="font:400 24px/1.3 Georgia,serif;margin:6px 0 4px">' + u.nev + '</h2>' +
-    '<p style="color:#55604f;margin:0 0 22px">· ' + u.ige + '</p>' +
-    '<p><b>Az egy mozdulat:</b> ' + u.mit + '</p>' +
-    '<p style="color:#55604f;font-size:15px">Öt percbe belefér, egyedül is megy, és az kell hozzá, ami már a házban van. ' +
-    'A bővebb változat — a szertartás — az évkörben van leírva.</p>' +
-    '<p style="margin:24px 0"><a href="' + EVKOR_LINK + '" ' +
-    'style="color:#2f6b59">Az évkör megnyitása</a></p>' +
+    '<p style="color:#55604f;margin:0 0 24px">' + datum + ' · ' + u.ige + '</p>' +
+    '<p><b>Mit szerezz be:</b> ' + u.keszulj + '</p>' +
+    '<p><b>Mire figyelj addig:</b> ' + u.gondold + '</p>' +
+    '<p style="color:#55604f;font-size:15px;margin-top:22px">Az ünnep napján az egész öt percbe belefér, és az kell hozzá, ami akkor már a házban van. ' +
+    'A bővebb változat — a szertartás — az évkörben van leírva, ha van rá időd vagy embered.</p>' +
+    '<p style="margin:24px 0"><a href="' + EVKOR_LINK + '" style="color:#2f6b59">Az évkör megnyitása</a></p>' +
+    '<p style="color:#55604f;font-size:15px">Ha kihagysz egyet, nem buktál meg. A következő állomáson felveszed azzal, amid van.</p>' +
     '<p style="margin-top:26px">Farkas Csilla</p>' +
     '</div>';
 
+  var szoveg =
+    'Egy hét múlva: ' + u.nev + ' (' + datum + ') · ' + u.ige + '\n\n' +
+    'Mit szerezz be: ' + u.keszulj + '\n\n' +
+    'Mire figyelj addig: ' + u.gondold + '\n\n' +
+    'Az ünnep napján az egész öt percbe belefér. A bővebb változat az évkörben: ' + EVKOR_LINK + '\n\n' +
+    'Ha kihagysz egyet, nem buktál meg. A következő állomáson felveszed azzal, amid van.\n\n' +
+    'Farkas Csilla\n';
+
   MailApp.sendEmail({
     to: cim,
-    subject: u.nev + ' — ' + u.ige,
-    body: 'Ma ünnep van: ' + u.nev + ' · ' + u.ige + '\n\nAz egy mozdulat: ' + u.mit +
-          '\n\nA bővebb változat az évkörben: ' + EVKOR_LINK + '\n\nFarkas Csilla',
+    subject: 'Egy hét múlva: ' + u.nev,
+    body: szoveg,
     htmlBody: html,
     name: FELADO_NEV
   });
@@ -206,5 +234,5 @@ function idozitoBeallitas() {
     .everyDays(1)
     .inTimezone('Europe/Budapest')
     .create();
-  console.log('Kész. Minden reggel 7 körül megnézi, van-e ünnep.');
+  console.log('Kész. Minden reggel 7 körül megnézi, kell-e levelet küldeni.');
 }
