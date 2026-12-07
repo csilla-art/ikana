@@ -15,21 +15,29 @@ annak a forrásban is csak értelmetlen karakterek állnak.
 
 import base64
 import hashlib
+import unicodedata
 import json
 import os
 import sys
 
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
-ISMETLES = 310_000          # PBKDF2-kör; lassú szándékosan, hogy ne lehessen próbálgatni
+ISMETLES = 600_000          # PBKDF2-kör; lassú szándékosan, hogy ne lehessen próbálgatni
 SO_HOSSZ = 16
 IV_HOSSZ = 12
+
+
+def egysegesit(jelszo: str) -> str:
+    """Ekezet es kis-nagybetu ne szamitson: aki telefonrol ir, ne akadjon el."""
+    bontva = unicodedata.normalize("NFD", jelszo)
+    ekezet_nelkul = "".join(c for c in bontva if not unicodedata.combining(c))
+    return ekezet_nelkul.lower().strip()
 
 
 def titkosit(szoveg: str, jelszo: str) -> dict:
     so = os.urandom(SO_HOSSZ)
     iv = os.urandom(IV_HOSSZ)
-    kulcs = hashlib.pbkdf2_hmac("sha256", jelszo.encode("utf-8"), so, ISMETLES, 32)
+    kulcs = hashlib.pbkdf2_hmac("sha256", egysegesit(jelszo).encode("utf-8"), so, ISMETLES, 32)
     titok = AESGCM(kulcs).encrypt(iv, szoveg.encode("utf-8"), None)
     return {
         "v": 1,

@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /zart/
+
+Sitemap: https://csilla-art.github.io/ikana/

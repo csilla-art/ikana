@@ -123,9 +123,14 @@ var HETEK = [
     return t;
   }
 
+  /* Ekezet es kis-nagybetu ne szamitson. */
+  function egysegesit(j){
+    return j.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+  }
+
   async function kulcsot(jelszo, so, ism){
     var alap = await crypto.subtle.importKey(
-      "raw", new TextEncoder().encode(jelszo), "PBKDF2", false, ["deriveKey"]);
+      "raw", new TextEncoder().encode(egysegesit(jelszo)), "PBKDF2", false, ["deriveKey"]);
     return crypto.subtle.deriveKey(
       { name:"PBKDF2", salt: so, iterations: ism, hash:"SHA-256" },
       alap, { name:"AES-GCM", length:256 }, false, ["decrypt"]);
