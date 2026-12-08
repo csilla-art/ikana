@@ -223,25 +223,25 @@ button[disabled]{opacity:.55;cursor:default}
 <script>
 /* A hetek jegyzeke. A tartalom titkositva all a kulon fajlokban. */
 var HETEK = [
-  { szam: 1, datum: "2026. december 21–27.", szin: "fekete", fazis: "telihold", ige: "rálátsz", ero: "Közép", unnep: "Téli napforduló", unnepige: "továbbadod: egy név, leírva", unnepfajl: "h01.json" },
+  { szam: 1, datum: "2026. december 21–27.", szin: "fekete", fazis: "telihold", ige: "rálátsz", ero: "Közép", unnep: "Téli napforduló", unnepige: "továbbadod: egy név, leírva", unnepfajl: "h01.json", fajl: "w01.json" },
   { szam: 2, datum: "2026. december 28. – 2027. január 3.", szin: "fekete", fazis: "fogyó", ige: "elengedsz", ero: "Tűz", fajl: "g-het02.json" },
   { szam: 3, datum: "2027. január 4–10.", szin: "fekete", fazis: "holdsötét", ige: "elhallgatsz", ero: "Víz", fajl: "w03.json" },
   { szam: 4, datum: "2027. január 11–17.", szin: "fekete", fazis: "növő", ige: "hozzáadsz", ero: "Föld", fajl: "w04.json", fordul: "kedden fordul növőre" },
   { szam: 5, datum: "2027. január 18–24.", szin: "fekete", fazis: "telihold", ige: "rálátsz", ero: "Közép", fajl: "w05.json", fordul: "kedden fordul teliholdra" },
   { szam: 6, datum: "2027. január 25–31.", szin: "fekete", fazis: "fogyó", ige: "elengedsz", ero: "Tűz", fajl: "w06.json", fordul: "kedden fordul fogyóra" },
-  { szam: 7, datum: "2027. február 1–7.", szin: "fekete", fazis: "holdsötét", ige: "elhallgatsz", ero: "Víz", unnep: "Február 2.", unnepige: "továbbadod: a mag", unnepfajl: "h02.json", fordul: "szerdán fordul holdsötétre" },
+  { szam: 7, datum: "2027. február 1–7.", szin: "fekete", fazis: "holdsötét", ige: "elhallgatsz", ero: "Víz", unnep: "Február 2.", unnepige: "továbbadod: a mag", unnepfajl: "h02.json", fajl: "w07.json", fordul: "szerdán fordul holdsötétre" },
   { szam: 8, datum: "2027. február 8–14.", szin: "fekete", fazis: "növő", ige: "hozzáadsz", ero: "Föld", fajl: "w08.json", fordul: "szerdán fordul növőre" },
   { szam: 9, datum: "2027. február 15–21.", szin: "fekete", fazis: "telihold", ige: "rálátsz", ero: "Közép", fajl: "w09.json", fordul: "csütörtökön fordul teliholdra" },
   { szam: 10, datum: "2027. február 22–28.", szin: "fekete", fazis: "fogyó", ige: "elengedsz", ero: "Tűz", fajl: "w10.json", fordul: "csütörtökön fordul fogyóra" },
   { szam: 11, datum: "2027. március 1–7.", szin: "fekete", fazis: "fogyó", ige: "elengedsz", ero: "Tűz", fajl: "w11.json", fordul: "pénteken fordul holdsötétre" },
   { szam: 12, datum: "2027. március 8–14.", szin: "fekete", fazis: "holdsötét", ige: "elhallgatsz", ero: "Víz", fajl: "w12.json", fordul: "pénteken fordul növőre" },
-  { szam: 13, datum: "2027. március 15–21.", szin: "zöld", fazis: "növő", ige: "hozzáadsz", ero: "Föld", unnep: "Tavaszi napéjegyenlőség", unnepige: "továbbadod: a hely", unnepfajl: "h03.json", fordul: "szombaton fordul teliholdra" },
+  { szam: 13, datum: "2027. március 15–21.", szin: "zöld", fazis: "növő", ige: "hozzáadsz", ero: "Föld", unnep: "Tavaszi napéjegyenlőség", unnepige: "továbbadod: a hely", unnepfajl: "h03.json", fajl: "w13.json", fordul: "szombaton fordul teliholdra" },
   { szam: 14, datum: "2027. március 22–28.", szin: "zöld", fazis: "telihold", ige: "rálátsz", ero: "Közép", fajl: "w14.json", fordul: "szombaton fordul fogyóra" },
   { szam: 15, datum: "2027. március 29. – április 4.", szin: "zöld", fazis: "fogyó", ige: "elengedsz", ero: "Tűz", fajl: "w15.json", fordul: "szombaton fordul holdsötétre" },
   { szam: 16, datum: "2027. április 5–11.", szin: "zöld", fazis: "újhold", ige: "kimondod", ero: "Levegő", fajl: "w16.json", fordul: "vasárnap fordul növőre" },
   { szam: 17, datum: "2027. április 12–18.", szin: "zöld", fazis: "növő", ige: "hozzáadsz", ero: "Föld", fajl: "w17.json", fordul: "vasárnap fordul teliholdra" },
   { szam: 18, datum: "2027. április 19–25.", szin: "zöld", fazis: "telihold", ige: "rálátsz", ero: "Közép", fajl: "w18.json", fordul: "vasárnap fordul fogyóra" },
-  { szam: 19, datum: "2027. április 26. – május 2.", szin: "zöld", fazis: "fogyó", ige: "elengedsz", ero: "Tűz", unnep: "Május 1.", unnepige: "továbbadod: egy tanú", unnepfajl: "h04.json" },
+  { szam: 19, datum: "2027. április 26. – május 2.", szin: "zöld", fazis: "fogyó", ige: "elengedsz", ero: "Tűz", unnep: "Május 1.", unnepige: "továbbadod: egy tanú", unnepfajl: "h04.json", fajl: "w19.json" },
   { szam: 20, datum: "2027. május 3–9.", szin: "zöld", fazis: "újhold", ige: "kimondod", ero: "Levegő", fajl: "w20.json" },
   { szam: 21, datum: "2027. május 10–16.", szin: "zöld", fazis: "növő", ige: "hozzáadsz", ero: "Föld", fajl: "w21.json" },
   { szam: 22, datum: "2027. május 17–23.", szin: "zöld", fazis: "telihold", ige: "rálátsz", ero: "Közép", fajl: "w22.json", fordul: "kedden fordul teliholdra" },
@@ -249,26 +249,26 @@ var HETEK = [
   { szam: 24, datum: "2027. május 31. – június 6.", szin: "zöld", fazis: "holdsötét", ige: "elhallgatsz", ero: "Víz", fajl: "w24.json", fordul: "kedden fordul holdsötétre" },
   { szam: 25, datum: "2027. június 7–13.", szin: "zöld", fazis: "növő", ige: "hozzáadsz", ero: "Föld", fajl: "w25.json", fordul: "szerdán fordul növőre" },
   { szam: 26, datum: "2027. június 14–20.", szin: "zöld", fazis: "telihold", ige: "rálátsz", ero: "Közép", fajl: "w26.json", fordul: "szerdán fordul teliholdra" },
-  { szam: 27, datum: "2027. június 21–27.", szin: "piros", fazis: "fogyó", ige: "elengedsz", ero: "Tűz", unnep: "Nyári napforduló", unnepige: "továbbadod: erő", unnepfajl: "h05.json", fordul: "szerdán fordul fogyóra" },
+  { szam: 27, datum: "2027. június 21–27.", szin: "piros", fazis: "fogyó", ige: "elengedsz", ero: "Tűz", unnep: "Nyári napforduló", unnepige: "továbbadod: erő", unnepfajl: "h05.json", fajl: "w27.json", fordul: "szerdán fordul fogyóra" },
   { szam: 28, datum: "2027. június 28. – július 4.", szin: "piros", fazis: "holdsötét", ige: "elhallgatsz", ero: "Víz", fajl: "g-het28.json", fordul: "csütörtökön fordul holdsötétre" },
   { szam: 29, datum: "2027. július 5–11.", szin: "piros", fazis: "növő", ige: "hozzáadsz", ero: "Föld", fajl: "w29.json", fordul: "csütörtökön fordul növőre" },
   { szam: 30, datum: "2027. július 12–18.", szin: "piros", fazis: "telihold", ige: "rálátsz", ero: "Közép", fajl: "g-het30.json", fordul: "csütörtökön fordul teliholdra" },
   { szam: 31, datum: "2027. július 19–25.", szin: "piros", fazis: "fogyó", ige: "elengedsz", ero: "Tűz", fajl: "w31.json", fordul: "pénteken fordul fogyóra" },
   { szam: 32, datum: "2027. július 26. – augusztus 1.", szin: "piros", fazis: "fogyó", ige: "elengedsz", ero: "Tűz", fajl: "w32.json", fordul: "pénteken fordul holdsötétre" },
   { szam: 33, datum: "2027. augusztus 2–8.", szin: "piros", fazis: "holdsötét", ige: "elhallgatsz", ero: "Víz", fajl: "w33.json", fordul: "pénteken fordul növőre" },
-  { szam: 34, datum: "2027. augusztus 9–15.", szin: "piros", fazis: "növő", ige: "hozzáadsz", ero: "Föld", unnep: "Nagyboldogasszony", unnepige: "továbbadod: a vonal", unnepfajl: "h06.json", fordul: "szombaton fordul teliholdra" },
+  { szam: 34, datum: "2027. augusztus 9–15.", szin: "piros", fazis: "növő", ige: "hozzáadsz", ero: "Föld", unnep: "Nagyboldogasszony", unnepige: "továbbadod: a vonal", unnepfajl: "h06.json", fajl: "w34.json", fordul: "szombaton fordul teliholdra" },
   { szam: 35, datum: "2027. augusztus 16–22.", szin: "piros", fazis: "telihold", ige: "rálátsz", ero: "Közép", fajl: "w35.json", fordul: "szombaton fordul fogyóra" },
   { szam: 36, datum: "2027. augusztus 23–29.", szin: "piros", fazis: "fogyó", ige: "elengedsz", ero: "Tűz", fajl: "w36.json", fordul: "szombaton fordul holdsötétre" },
   { szam: 37, datum: "2027. augusztus 30. – szeptember 5.", szin: "piros", fazis: "újhold", ige: "kimondod", ero: "Levegő", fajl: "w37.json", fordul: "szombaton fordul növőre" },
   { szam: 38, datum: "2027. szeptember 6–12.", szin: "piros", fazis: "növő", ige: "hozzáadsz", ero: "Föld", fajl: "w38.json", fordul: "vasárnap fordul teliholdra" },
   { szam: 39, datum: "2027. szeptember 13–19.", szin: "piros", fazis: "telihold", ige: "rálátsz", ero: "Közép", fajl: "w39.json", fordul: "vasárnap fordul fogyóra" },
-  { szam: 40, datum: "2027. szeptember 20–26.", szin: "fehér", fazis: "fogyó", ige: "elengedsz", ero: "Tűz", unnep: "Őszi napéjegyenlőség", unnepige: "továbbadod: a gombolyag", unnepfajl: "h07.json" },
+  { szam: 40, datum: "2027. szeptember 20–26.", szin: "fehér", fazis: "fogyó", ige: "elengedsz", ero: "Tűz", unnep: "Őszi napéjegyenlőség", unnepige: "továbbadod: a gombolyag", unnepfajl: "h07.json", fajl: "w40.json" },
   { szam: 41, datum: "2027. szeptember 27. – október 3.", szin: "fehér", fazis: "újhold", ige: "kimondod", ero: "Levegő", fajl: "w41.json" },
   { szam: 42, datum: "2027. október 4–10.", szin: "fehér", fazis: "növő", ige: "hozzáadsz", ero: "Föld", fajl: "w42.json" },
   { szam: 43, datum: "2027. október 11–17.", szin: "fehér", fazis: "telihold", ige: "rálátsz", ero: "Közép", fajl: "w43.json" },
   { szam: 44, datum: "2027. október 18–24.", szin: "fehér", fazis: "fogyó", ige: "elengedsz", ero: "Tűz", fajl: "w44.json", fordul: "kedden fordul fogyóra" },
   { szam: 45, datum: "2027. október 25–31.", szin: "fehér", fazis: "holdsötét", ige: "elhallgatsz", ero: "Víz", fajl: "w45.json", fordul: "kedden fordul holdsötétre" },
-  { szam: 46, datum: "2027. november 1–7.", szin: "fehér", fazis: "növő", ige: "hozzáadsz", ero: "Föld", unnep: "November 1.", unnepige: "továbbadod: ami megmaradt", unnepfajl: "h08.json", fordul: "kedden fordul növőre" },
+  { szam: 46, datum: "2027. november 1–7.", szin: "fehér", fazis: "növő", ige: "hozzáadsz", ero: "Föld", unnep: "November 1.", unnepige: "továbbadod: ami megmaradt", unnepfajl: "h08.json", fajl: "w46.json", fordul: "kedden fordul növőre" },
   { szam: 47, datum: "2027. november 8–14.", szin: "fehér", fazis: "telihold", ige: "rálátsz", ero: "Közép", fajl: "g-het47.json", fordul: "szerdán fordul teliholdra" },
   { szam: 48, datum: "2027. november 15–21.", szin: "fehér", fazis: "fogyó", ige: "elengedsz", ero: "Tűz", fajl: "w48.json", fordul: "szerdán fordul fogyóra" },
   { szam: 49, datum: "2027. november 22–28.", szin: "fehér", fazis: "holdsötét", ige: "elhallgatsz", ero: "Víz", fajl: "w49.json", fordul: "szerdán fordul holdsötétre" },
@@ -353,6 +353,12 @@ var HETEK = [
     var sima = await crypto.subtle.decrypt(
       { name:"AES-GCM", iv: b64(d.iv) }, k, b64(d.adat));
     return new TextDecoder().decode(sima);
+  }
+
+  /* Az unnepi heteken a holdkor-resz kulon fajlban van. Ha az meg nincs fent,
+     a napkor attol meg megnyilik: nem bukik el az egesz lecke. */
+  async function nyitHa(fajl, jelszo){
+    try { return await nyit(fajl, jelszo); } catch (e) { return ""; }
   }
 
   var FORDULAS_LAP =
@@ -501,11 +507,14 @@ var HETEK = [
         resz.push('<p class="kortabla napkor">A napkör<span>' + h.unnep + '</span></p>');
         resz.push(await nyit(h.unnepfajl, KULCS));
         if (h.fajl) {
-          resz.push('<p class="kortabla holdkor">A holdkör<span>' +
-                    (FAZISNEV[h.fazis] || h.fazis) + ' · ' + h.ige + ' · ' + h.ero + '</span></p>');
+          var hold = await nyitHa(h.fajl, KULCS);
+          if (hold) {
+            resz.push('<p class="kortabla holdkor">A holdkör<span>' +
+                      (FAZISNEV[h.fazis] || h.fazis) + ' · ' + h.ige + ' · ' + h.ero + '</span></p>');
+            resz.push(hold);
+          }
         }
-      }
-      if (h.fajl) { resz.push(await nyit(h.fajl, KULCS)); }
+      } else if (h.fajl) { resz.push(await nyit(h.fajl, KULCS)); }
       var zaro = h.fordul ? fordulasSzoveg(h.fordul) : "";
       lecke.innerHTML = fej + resz.join("\n") +
         (zaro ? '<p class="fordulzaro">' + zaro + '</p>' : '');
