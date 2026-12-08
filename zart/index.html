@@ -349,8 +349,9 @@ var HETEK = [
     var r = await fetch(fajl, {cache:"no-store"});
     if (!r.ok) throw new Error("nincs meg a lecke");
     var d = await r.json();
-    /* Munka alatt allo lecke: nyitva all, nincs benne titkositas. */
-    if (d.sima) return d.sima;
+    /* Titkositatlan leckét nem nyitunk meg: ami nincs rendesen lezarva,
+       az nem jelenik meg. Igy nyilvanos tarolobol sem olvashato ki. */
+    if (!d.adat || !d.so || !d.iv) throw new Error("ez a lecke nincs lezarva");
     var k = await kulcsot(jelszo, b64(d.so), d.ism);
     var sima = await crypto.subtle.decrypt(
       { name:"AES-GCM", iv: b64(d.iv) }, k, b64(d.adat));

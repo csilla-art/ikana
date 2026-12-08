@@ -291,6 +291,8 @@ var UNNEPEK = [
     var r = await fetch("../zart/" + fajl, {cache:"no-store"});
     if (!r.ok) throw new Error("nincs meg a lecke");
     var d = await r.json();
+    /* Titkositatlan leckét itt sem nyitunk meg. */
+    if (!d.adat || !d.so || !d.iv) throw new Error("ez a lecke nincs lezarva");
     var k = await kulcsot(jelszo, b64(d.so), d.ism);
     var sima = await crypto.subtle.decrypt(
       { name:"AES-GCM", iv: b64(d.iv) }, k, b64(d.adat));
