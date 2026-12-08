@@ -87,6 +87,14 @@ button[disabled]{opacity:.55;cursor:default}
 .bevez .datum{display:block;margin:4px 0 0;font:400 .84rem/1.5 var(--szoveg);
   font-style:italic;color:var(--halvany)}
 .nyit.zarva{opacity:.42;cursor:default}
+.bevez .blokkcim{margin:1.6rem 0 .7rem;font:400 .7rem/1 var(--szoveg);
+  letter-spacing:.2em;text-transform:uppercase;color:var(--halvany)}
+.bevez .blokkcim:first-child{margin-top:0}
+.bevez .blokkcim+.nyit{margin-top:0}
+
+#lecke .szakasznev{margin:.2rem 0 1.5rem;font:400 .78rem/1.5 var(--szoveg);
+  letter-spacing:.1em;color:var(--halvany);text-align:center}
+#lecke .formula{margin:1.2rem 0;text-align:center;font:400 1.3rem/1.4 var(--cim)}
 
 /* --- a lecke --- */
 #lecke{margin:26px 0 0}
@@ -179,6 +187,7 @@ button[disabled]{opacity:.55;cursor:default}
   </div>
 
   <div class="bevez" id="bevez" hidden>
+    <p class="blokkcim">A tanfolyam rendje</p>
     <button type="button" class="nyit bevezgomb" data-fajl="f00.json" data-cim="A két kör">
       <span class="sorszam">Mielőtt belekezdesz</span>
       <span class="cim">A két kör — a nap és a hold</span>
@@ -208,6 +217,32 @@ button[disabled]{opacity:.55;cursor:default}
       <span class="sorszam">Minden hónapban</span>
       <span class="cim">A havi három nap</span>
       <span class="datum">kilencedike, tizenkilencedike, huszonkilencedike</span>
+    </button>
+    <p class="blokkcim">Tudástár — az öt szakasz egyenként</p>
+    <button type="button" class="nyit bevezgomb" data-fajl="t-ujhold.json" data-cim="Újhold">
+      <span class="sorszam">1–3. nap</span>
+      <span class="cim">Újhold — kimondod</span>
+      <span class="datum">Levegő · Szaraszvatí</span>
+    </button>
+    <button type="button" class="nyit bevezgomb" data-fajl="t-novo.json" data-cim="Növő hold">
+      <span class="sorszam">4–11. nap</span>
+      <span class="cim">Növő hold — hozzáadsz</span>
+      <span class="datum">Föld · Lakshmí</span>
+    </button>
+    <button type="button" class="nyit bevezgomb" data-fajl="t-telihold.json" data-cim="Telihold">
+      <span class="sorszam">12–17. nap</span>
+      <span class="cim">Telihold — rálátsz</span>
+      <span class="datum">Közép · Boldogasszony</span>
+    </button>
+    <button type="button" class="nyit bevezgomb" data-fajl="t-fogyo.json" data-cim="Fogyó hold">
+      <span class="sorszam">18–25. nap</span>
+      <span class="cim">Fogyó hold — elengedsz</span>
+      <span class="datum">Tűz · Durgá</span>
+    </button>
+    <button type="button" class="nyit bevezgomb" data-fajl="t-holdsotet.json" data-cim="Holdsötét">
+      <span class="sorszam">26–29. nap</span>
+      <span class="cim">Holdsötét — elhallgatsz</span>
+      <span class="datum">Víz · Vadasszony</span>
     </button>
   </div>
   <ul class="hetek" id="hetek" hidden></ul>
