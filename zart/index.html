@@ -51,6 +51,9 @@ input[type=password]{flex:1 1 14rem;min-width:0;padding:13px 14px;
 button{padding:13px 22px;font:400 .98rem/1.3 var(--szoveg);color:#FDFBF6;
   background:var(--szin);border:0;border-radius:4px;cursor:pointer}
 button:hover{filter:brightness(1.12)}
+.holtartasz{border:0;padding:0 0 1.4rem;text-align:center;font:400 .9rem/1.6 var(--szoveg);color:#6B6256}
+.holtartasz strong{font-weight:400;color:var(--szin)}
+.nyit.most{box-shadow:inset 3px 0 0 var(--szin)}
 button[disabled]{opacity:.55;cursor:default}
 .uzi{margin:14px 0 0;padding:11px 13px;border-radius:4px;font-size:.93rem}
 .uzi.bad{background:#F6E6E1;border:1px solid #DDB5A8;color:#6B3022}
@@ -502,9 +505,42 @@ var HETEK = [
     '<p>A tíz olyan héten, ahol a hold végig egy fázisban marad, ez a sor nem jelenik meg. ' +
       'Akkor a hét maga is egyben van.</p>';
 
+  /* ----- A kor naptarhoz van kotve -----
+     A hetek hetfotol vasarnapig mennek, az elso a teli napfordulo hete.
+     Aki belep, ott kapcsolodik be, ahol a kor eppen jar. */
+  var NAP = 86400000;
+  var KOR_NYITAS = "2026-12-21";          /* az elso het hetfoje */
+  var HO = ["január","február","március","április","május","június",
+            "július","augusztus","szeptember","október","november","december"];
+
+  function korKezdet(){
+    var d = new Date(KOR_NYITAS + "T00:00:00");
+    d.setHours(0,0,0,0); return d;
+  }
+  function hetHetfoje(n){ return new Date(korKezdet().getTime() + (n-1)*7*NAP); }
+  function aktualisKorHet(){
+    var ma = new Date(); ma.setHours(0,0,0,0);
+    var h = Math.floor((ma - korKezdet()) / (7*NAP)) + 1;
+    return h < 1 ? 0 : (h > 52 ? 52 : h);
+  }
+  function datumSzoval(d){
+    return d.getFullYear() + ". " + HO[d.getMonth()] + " " + d.getDate() + ".";
+  }
+
   function hetekKi(){
     lista.innerHTML = "";
     document.body.className = "negyed-" + negyed((HETEK[0]||{}).szin).slug;
+    var MOSTI = aktualisKorHet();
+    var mind = false;
+    try { mind = localStorage.getItem("ikana-mind") === "1"; } catch (e) {}
+    (function(){
+      var fej = document.createElement("li");
+      fej.className = "holtartasz";
+      fej.innerHTML = (MOSTI < 1
+        ? '<strong>A kör a téli napfordulón nyílik meg.</strong> ' + datumSzoval(hetHetfoje(1)) + '.'
+        : '<strong>A kör ' + MOSTI + '. hetében jár.</strong> A következő hétfőn fordul.');
+      lista.appendChild(fej);
+    })();
     HETEK.forEach(function(h){
       var li = document.createElement("li");
       li.className = "n-" + negyed(h.szin).slug + (h.ero === "Közép" ? " kozep" : "");
@@ -517,9 +553,17 @@ var HETEK = [
                     '<span class="cim">' + cim + (h.unnep ? ' <em class="jel">ünnep</em>' : '') + '</span>' +
                     '<span class="datum">' + h.datum + ' · ' + ige + '</span>';
       var vane = !!(h.unnepfajl || h.fajl);
-      if (vane) { b.addEventListener("click", function(){ leckeKi(h); }); }
-      else { b.disabled = true; b.className = "nyit zarva";
-             b.querySelector(".datum").innerHTML += ' · <em class="jel">még nem nyílt meg</em>'; }
+      if (!vane) {
+        b.disabled = true; b.className = "nyit zarva";
+        b.querySelector(".datum").innerHTML += ' · <em class="jel">még nem nyílt meg</em>';
+      } else if (!mind && h.szam > MOSTI) {
+        b.disabled = true; b.className = "nyit zarva";
+        b.querySelector(".datum").innerHTML +=
+          ' · <em class="jel">megnyílik ' + datumSzoval(hetHetfoje(h.szam)) + '</em>';
+      } else {
+        b.addEventListener("click", function(){ leckeKi(h); });
+        if (h.szam === MOSTI) { b.className = "nyit most"; }
+      }
       li.appendChild(b);
       lista.appendChild(li);
     });

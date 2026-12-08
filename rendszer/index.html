@@ -332,7 +332,9 @@ var LANC = [
   var KULCS_START = "ikana-tanulokor-kezdes";
   var NAP = 86400000;
 
-  function kezdesNapja(){
+  /* Az elso het hetfoje: a belepest koveto (vagy azzal egyezo) hetfo.
+     Igy a tanitas hete ugyanaz a hetfo-vasarnap, mint a gyakorlate. */
+  function elsoHetfo(){
     var v = null;
     try { v = localStorage.getItem(KULCS_START); } catch (e) {}
     if (!v) {
@@ -340,20 +342,26 @@ var LANC = [
       try { localStorage.setItem(KULCS_START, v); } catch (e) {}
     }
     var d = new Date(v + "T00:00:00");
-    return isNaN(d.getTime()) ? new Date() : d;
+    if (isNaN(d.getTime())) d = new Date();
+    d.setHours(0,0,0,0);
+    var nap = d.getDay();              /* 0 = vasarnap */
+    var ig = (nap === 1) ? 0 : ((8 - nap) % 7);
+    return new Date(d.getTime() + ig*NAP);
+  }
+
+  /* A lecke a sajat hete CSUTORTOKJEN nyilik (hetfo + 3 nap). */
+  function nyitasNapja(n){
+    return new Date(elsoHetfo().getTime() + (n-1)*7*NAP + 3*NAP);
   }
 
   function aktualisHet(){
-    var k = kezdesNapja(), ma = new Date();
-    ma.setHours(0,0,0,0); k.setHours(0,0,0,0);
-    var h = Math.floor((ma - k) / (7*NAP)) + 1;
-    return h < 1 ? 1 : (h > 49 ? 49 : h);
+    var ma = new Date(); ma.setHours(0,0,0,0);
+    var h = 0;
+    for (var n = 1; n <= 49; n++) { if (ma >= nyitasNapja(n)) h = n; }
+    return h;
   }
 
-  function hetNapja(n){
-    var k = kezdesNapja();
-    return new Date(k.getTime() + (n-1)*7*NAP);
-  }
+  function hetNapja(n){ return nyitasNapja(n); }
 
   var HO = ["január","február","március","április","május","június",
             "július","augusztus","szeptember","október","november","december"];
@@ -375,10 +383,13 @@ var LANC = [
       fej.className = "holtartasz";
       var mind = false;
       try { mind = localStorage.getItem("ikana-mind") === "1"; } catch (e) {}
-      fej.innerHTML = (most >= 49
-        ? '<strong>A negyvenkilencedik heted.</strong> Végigmentél a körön.'
-        : '<strong>A ' + most + '. heted.</strong> A következő lecke ' +
-          datumSzoval(hetNapja(most + 1)) + '-án nyílik.') +
+      fej.innerHTML = (most < 1
+        ? '<strong>A tanítás csütörtökönként nyílik.</strong> Az első lecke ' +
+          datumSzoval(nyitasNapja(1)) + '-án.'
+        : (most >= 49
+          ? '<strong>A negyvenkilencedik heted.</strong> Végigmentél a körön.'
+          : '<strong>A ' + most + '. heted.</strong> A következő lecke ' +
+            datumSzoval(hetNapja(most + 1)) + '-án nyílik, csütörtökön.')) +
         '<br><button type="button" id="mindgomb" class="apro">' +
         (mind ? 'heti ütemben kérem' : 'mutasd mind') + '</button>';
       lista.appendChild(fej);
