@@ -134,7 +134,9 @@ button[disabled]{opacity:.55;cursor:default}
   text-transform:uppercase;color:var(--halvany)}
 #lecke ul{margin:0 0 1.1rem;padding-left:1.4rem}
 #lecke li{margin:.4rem 0}
-.leckehang{width:100%;margin:1rem 0 1.5rem;height:42px}
+.leckehang{width:100%;margin:.5rem 0 1.5rem;height:42px}
+#lecke .hangcim{text-align:center;margin:1.2rem 0 0;font:400 .8rem/1.4 var(--szoveg);
+  letter-spacing:.16em;text-transform:uppercase;color:var(--halvany)}
 
 /* keretes doboz — a heti dolog, a kérdés */
 #lecke .keretes{position:relative;background:var(--panel);border:1px solid var(--vonal);
@@ -426,18 +428,59 @@ var HETEK = [
     if (c.indexOf("videó") > -1)  return "avideoszove";
     return null;
   }
-  function hangotRak(doboz, h){
+  /* Egy mp3-at csak akkor mutatunk, ha tenyleg letezik. Ami nincs meg,
+     az nem jelenik meg, es a lecke szovege attol teljes marad. */
+  async function vane(url){
+    try { var r = await fetch(url, {method:"HEAD"}); return r.ok; }
+    catch (e) { return false; }
+  }
+
+  function hangsav(src, cim){
+    var a = document.createElement("audio");
+    a.controls = true; a.preload = "none"; a.className = "leckehang";
+    a.src = src;
+    if (cim) a.setAttribute("aria-label", cim);
+    a.addEventListener("error", function(){
+      var e = a.previousElementSibling;
+      if (e && e.className === "hangcim") e.remove();
+      a.remove();
+    });
+    return a;
+  }
+
+  async function hetiHang(doboz, h){
+    if (!h.szam) return;
+    var elo = "het" + (h.szam < 10 ? "0" : "") + h.szam;
+    /* a lecke felolvasva — a cim ala */
+    var cim = doboz.querySelector("h2");
+    if (cim && await vane("../hang/" + elo + "-alecke.mp3")) {
+      var fel = document.createElement("p");
+      fel.className = "hangcim"; fel.textContent = "Hallgasd meg a heti leckét";
+      var a = hangsav("../hang/" + elo + "-alecke.mp3", "a heti lecke felolvasva");
+      cim.insertAdjacentElement("afterend", a);
+      a.insertAdjacentElement("beforebegin", fel);
+    }
+    /* a meditaciok — a sajat cimuk ala */
+    var h3k = Array.prototype.slice.call(doboz.querySelectorAll("h3"));
+    for (var i = 0; i < h3k.length; i++) {
+      var r = reszNev(h3k[i].textContent || "");
+      if (!r) continue;
+      var u = "../hang/" + elo + "-" + r + ".mp3";
+      if (await vane(u)) h3k[i].insertAdjacentElement("afterend", hangsav(u, h3k[i].textContent));
+    }
+  }
+
+  async function hangotRak(doboz, h){
+    await hetiHang(doboz, h);
     var elonev = HANGNEV[h.unnepfajl];
     if (!elonev) return;
-    Array.prototype.forEach.call(doboz.querySelectorAll("h2"), function(f){
-      var r = reszNev(f.textContent || "");
-      if (!r) return;
-      var a = document.createElement("audio");
-      a.controls = true; a.preload = "none"; a.className = "leckehang";
-      a.src = "../hang/" + elonev + "-" + r + ".mp3";
-      a.addEventListener("error", function(){ a.remove(); });
-      f.insertAdjacentElement("afterend", a);
-    });
+    var h2k = Array.prototype.slice.call(doboz.querySelectorAll("h2"));
+    for (var j = 0; j < h2k.length; j++) {
+      var rr = reszNev(h2k[j].textContent || "");
+      if (!rr) continue;
+      var uu = "../hang/" + elonev + "-" + rr + ".mp3";
+      if (await vane(uu)) h2k[j].insertAdjacentElement("afterend", hangsav(uu, h2k[j].textContent));
+    }
   }
 
   async function leckeKi(h){
@@ -466,7 +509,7 @@ var HETEK = [
       var zaro = h.fordul ? fordulasSzoveg(h.fordul) : "";
       lecke.innerHTML = fej + resz.join("\n") +
         (zaro ? '<p class="fordulzaro">' + zaro + '</p>' : '');
-      hangotRak(lecke, h);
+      await hangotRak(lecke, h);
       lista.hidden = true; document.getElementById("bevez").hidden = true;
       lecke.hidden = false; vissza.hidden = false;
       window.scrollTo(0, 0);
