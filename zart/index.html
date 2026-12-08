@@ -434,11 +434,13 @@ var HETEK = [
       var n = negyed(h.szin);
       lecke.className = (h.szam ? ("negyed-" + n.slug) : "negyed-fekete") +
         (h.ero === "Közép" ? " kozep" : "");
-      var sav = h.szam ? holdKep(h) : '';
+      var sav = h.szam ? holdKep(h)
+                : (h.ero === "Közép"
+                     ? '<img class="holdkep" alt="" src="../img/kor/kozep.jpg">' : '');
       var fej = h.szam
         ? ('<p class="fejlec">' + h.szam + '. hét · ' + h.datum + ' · ' + (FAZISNEV[h.fazis] || h.fazis) + '</p>' +
             (h.fordul ? '<p class="fordul">a hold ezen a héten ' + h.fordul + '</p>' : '') + sav)
-        : '';
+        : sav;
       var resz = [];
       if (h.unnepfajl) {
         resz.push(await nyit(h.unnepfajl, KULCS));
