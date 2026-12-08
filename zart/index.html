@@ -19,6 +19,7 @@
 :root{
   color-scheme:light;
   --papir:#FBF7EF; --tinta:#2A2724; --halvany:#6E675E;
+  --kozep:#3C6C75;              /* a kék közép — ami mind a négy negyeden átmegy */
   --cim:"Cormorant Garamond","Spectral",Georgia,serif;
   --szoveg:"Spectral",Georgia,serif;
   /* alap: a fekete negyed */
@@ -105,6 +106,11 @@ button[disabled]{opacity:.55;cursor:default}
 #lecke p{margin:0 0 1.1rem}
 #lecke .ige{text-align:center;font:400 .8rem/1 var(--szoveg);letter-spacing:.18em;
   text-transform:uppercase;color:var(--halvany);margin:0 0 24px}
+/* a Közép hetei: a negyed színe marad, a kék csak átüt rajta */
+#lecke.kozep .ige{color:var(--kozep)}
+#lecke.kozep .ige::after{content:"";display:block;width:54px;height:1px;
+  background:var(--kozep);opacity:.5;margin:11px auto 0}
+.hetek li.kozep .sorszam{color:var(--kozep)}
 #lecke blockquote{margin:1.6rem 0;padding:16px 22px;background:var(--pala);
   border-left:6px solid var(--szin);font-style:normal;color:var(--tinta)}
 #lecke blockquote p:last-child{margin:0}
@@ -361,7 +367,7 @@ var HETEK = [
     document.body.className = "negyed-" + negyed((HETEK[0]||{}).szin).slug;
     HETEK.forEach(function(h){
       var li = document.createElement("li");
-      li.className = "n-" + negyed(h.szin).slug;
+      li.className = "n-" + negyed(h.szin).slug + (h.ero === "Közép" ? " kozep" : "");
       var b  = document.createElement("button");
       b.type = "button"; b.className = "nyit";
       var cim = h.unnep ? h.unnep
@@ -391,7 +397,9 @@ var HETEK = [
         return;
       }
       g.onclick = function(){
-        leckeKi({ szam: 0, datum: g.getAttribute("data-cim"), fajl: g.getAttribute("data-fajl") });
+        var c = g.getAttribute("data-cim") || "";
+        leckeKi({ szam: 0, datum: c, fajl: g.getAttribute("data-fajl"),
+                  ero: (c.indexOf("napi három") > -1 || c.indexOf("havi") > -1) ? "Közép" : null });
       };
     });
   }
@@ -424,7 +432,8 @@ var HETEK = [
   async function leckeKi(h){
     try {
       var n = negyed(h.szin);
-      lecke.className = h.szam ? ("negyed-" + n.slug) : "negyed-fekete";
+      lecke.className = (h.szam ? ("negyed-" + n.slug) : "negyed-fekete") +
+        (h.ero === "Közép" ? " kozep" : "");
       var sav = h.szam ? holdKep(h) : '';
       var fej = h.szam
         ? ('<p class="fejlec">' + h.szam + '. hét · ' + h.datum + ' · ' + (FAZISNEV[h.fazis] || h.fazis) + '</p>' +
