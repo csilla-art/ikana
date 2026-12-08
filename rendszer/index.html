@@ -608,8 +608,11 @@ var LANC = [
     try {
       lecke.className = "negyed-" + (h.szin || "fekete");
       document.body.className = "negyed-" + (h.szin || "fekete");
-      var fej = h.szam ? ('<p class="fejlec">' + h.szam + '. lecke</p>') : '';
-      lecke.innerHTML = fej + (await nyit(h.fajl, KULCS));
+      var tart = await nyit(h.fajl, KULCS);
+      /* ha van fejleckep, az viszi a szamot - ne irjuk ki folotte megegyszer */
+      var fej = (h.szam && tart.lastIndexOf('<figure class="fejkep"', 0) !== 0)
+                  ? ('<p class="fejlec">' + h.szam + '. lecke</p>') : '';
+      lecke.innerHTML = fej + tart;
       tesztKi(lecke);
       lista.hidden = true; document.getElementById("bevez").hidden = true;
       lecke.hidden = false; vissza.hidden = false;
