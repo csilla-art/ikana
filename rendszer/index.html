@@ -196,6 +196,27 @@ button[disabled]{opacity:.55;cursor:default}
   #lecke .keretes{padding:34px 26px}
   #lecke .keretes .sx{width:62px}
 }
+
+/* Rövid teszt a fejezetek végén. Minden a böngészőben fut, semmit nem mentünk és nem küldünk el. */
+.tst{margin:2.4rem 0 0;padding:1.5rem 1.4rem 1.4rem;background:var(--panel);border:1px solid var(--vonal);border-top:3px solid var(--szin);border-radius:4px}
+.tst .lab{display:block;text-align:left;margin:0 0 .9rem;font:500 .68rem/1 var(--szoveg);letter-spacing:.16em;text-transform:uppercase;color:var(--szin);opacity:.8}
+.tst-gy .lab{text-align:left;margin:0}
+.tst-i{margin:.8rem 0 1.4rem;color:var(--halvany);font-size:.97rem;line-height:1.7}
+.tst-q{margin:0 0 1.25rem}
+.tst-q p{margin:0 0 .55rem;font-size:1.02rem;line-height:1.55}
+.tst-b{display:flex;gap:7px}
+.tst-b button{flex:1;padding:.62rem .25rem;font:500 .8rem/1 var(--szoveg);color:var(--halvany);background:var(--papir);border:1px solid var(--vonal);border-radius:999px;cursor:pointer}
+.tst-b button:hover{border-color:var(--szin);color:var(--szin)}
+.tst-b button.on{background:var(--szin);border-color:var(--szin);color:var(--papir)}
+.tst-note{margin:1.1rem 0 0;font:400 .78rem/1.7 var(--szoveg);color:var(--halvany)}
+.tst-out{margin:1.4rem 0 0;padding:1.25rem 0 0;border-top:1px solid var(--vonal)}
+.tst-out p{margin:0 0 .75rem;font-size:1rem;line-height:1.75}
+.tst-name{font-family:var(--cim);font-size:1.34rem;line-height:1.3;margin-bottom:.9rem}
+.tst-gy{margin:1.25rem 0 0;padding:1rem 1.1rem;background:var(--papir);border-left:3px solid var(--szin);border-radius:3px}
+.tst-gt{font-size:1.06rem;font-weight:600;margin:.55rem 0 .25rem}
+.tst-gs{color:var(--halvany);margin:0;font-size:.97rem}
+.tst-again{margin:1.1rem 0 0;padding:.55rem 1rem;font:500 .72rem/1 var(--szoveg);letter-spacing:.1em;text-transform:uppercase;color:var(--szin);background:var(--papir);border:1px solid var(--vonal);border-radius:999px;cursor:pointer}
+.tst-again:hover{border-color:var(--szin)}
 </style>
 </head>
 <body>
@@ -508,12 +529,84 @@ var LANC = [
     });
   }
 
+
+  /* A teszt adatai a titkosított fejezeten BELÜL utaznak, hogy a kérdések
+     ne legyenek olvashatók az oldal forrásában. */
+  function tesztKi(gyoker){
+    var sz = gyoker.querySelector('script.tesztadat');
+    if (!sz) return;
+    var t;
+    try { t = JSON.parse(sz.textContent); } catch (e) { sz.remove(); return; }
+    if (!t || !t.q || !t.out) { sz.remove(); return; }
+
+    function esc(x){ return String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+    var h = '<section class="tst">';
+    h += '<span class="lab">Rövid teszt</span>';
+    h += '<p class="tst-i">' + esc(t.intro || "") + '</p>';
+    for (var i = 0; i < t.q.length; i++){
+      h += '<div class="tst-q"><p>' + esc(t.q[i]) + '</p><div class="tst-b" data-i="' + i + '">'
+        +  '<button type="button" data-v="0">nem</button>'
+        +  '<button type="button" data-v="1">néha</button>'
+        +  '<button type="button" data-v="2">igen</button></div></div>';
+    }
+    h += '<p class="tst-note">' + esc(t.note || "Ez nem diagnózis és nem vizsga. Hét mondat, amit te jelöltél be. Semmit nem mentünk el, és semmit nem küldünk el sehová.") + '</p>';
+    h += '<div class="tst-out" hidden></div></section>';
+
+    var doboz = document.createElement("div");
+    doboz.innerHTML = h;
+    var sec = doboz.firstChild;
+    sec.tesztAdat = t;
+    sz.parentNode.replaceChild(sec, sz);
+  }
+
+  document.addEventListener("click", function(e){
+    var btn = e.target.closest && e.target.closest(".tst-b button");
+    if (!btn) return;
+    var row = btn.parentNode, sec = btn.closest(".tst");
+    var t = sec.tesztAdat; if (!t) return;
+    Array.prototype.forEach.call(row.children, function(b){ b.classList.remove("on"); });
+    btn.classList.add("on");
+    row.dataset.v = btn.dataset.v;
+
+    var rows = sec.querySelectorAll(".tst-b"), kesz = 0, pont = 0;
+    Array.prototype.forEach.call(rows, function(r){
+      if (r.dataset.v !== undefined){ kesz++; pont += parseInt(r.dataset.v, 10); }
+    });
+    if (kesz < rows.length) return;
+
+    var sav = t.out[t.out.length - 1];
+    for (var i = 0; i < t.out.length; i++){ if (pont <= t.out[i].max){ sav = t.out[i]; break; } }
+
+    var h = '<p class="tst-name">' + sav.name + '</p>';
+    sav.body.forEach(function(x){ h += '<p>' + x + '</p>'; });
+    if (sav.gy) {
+      h += '<div class="tst-gy"><span class="lab">A gyakorlat, ami ide tartozik</span>'
+        +  '<p class="tst-gt">' + sav.gy.t + '</p><p class="tst-gs">' + sav.gy.s + '</p></div>';
+    }
+    h += '<button type="button" class="tst-again">Újra</button>';
+    var out = sec.querySelector(".tst-out");
+    out.innerHTML = h; out.hidden = false;
+    out.scrollIntoView({ behavior:"smooth", block:"nearest" });
+  });
+
+  document.addEventListener("click", function(e){
+    if (!e.target.classList || !e.target.classList.contains("tst-again")) return;
+    var sec = e.target.closest(".tst");
+    Array.prototype.forEach.call(sec.querySelectorAll(".tst-b"), function(r){
+      delete r.dataset.v;
+      Array.prototype.forEach.call(r.children, function(b){ b.classList.remove("on"); });
+    });
+    var out = sec.querySelector(".tst-out"); out.hidden = true; out.innerHTML = "";
+    sec.scrollIntoView({ behavior:"smooth", block:"start" });
+  });
+
   async function leckeKi(h){
     try {
       lecke.className = "negyed-" + (h.szin || "fekete");
       document.body.className = "negyed-" + (h.szin || "fekete");
       var fej = h.szam ? ('<p class="fejlec">' + h.szam + '. lecke</p>') : '';
       lecke.innerHTML = fej + (await nyit(h.fajl, KULCS));
+      tesztKi(lecke);
       lista.hidden = true; document.getElementById("bevez").hidden = true;
       lecke.hidden = false; vissza.hidden = false;
       window.scrollTo(0, 0);
