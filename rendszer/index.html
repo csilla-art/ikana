@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ikana — a tanfolyam</title>
+<style>
+/* ---- Ikana · krémpapír, negyed szerinti színnel ---- */
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:400;font-display:swap;src:url('../f/cormorant-garamond-latin-ext-400-normal.woff2') format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:400;font-display:swap;src:url('../f/cormorant-garamond-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Spectral';font-style:normal;font-weight:400;font-display:swap;src:url('../f/spectral-latin-ext-400-normal.woff2') format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Spectral';font-style:normal;font-weight:400;font-display:swap;src:url('../f/spectral-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Spectral';font-style:italic;font-weight:400;font-display:swap;src:url('../f/spectral-latin-ext-400-italic.woff2') format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Spectral';font-style:italic;font-weight:400;font-display:swap;src:url('../f/spectral-latin-400-italic.woff2') format('woff2')}
+@font-face{font-family:'Spectral';font-style:normal;font-weight:600;font-display:swap;src:url('../f/spectral-latin-ext-600-normal.woff2') format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Spectral';font-style:normal;font-weight:600;font-display:swap;src:url('../f/spectral-latin-600-normal.woff2') format('woff2')}
+
+:root{
+  color-scheme:light;
+  --papir:#FBF7EF; --tinta:#2A2724; --halvany:#6E675E;
+  --kozep:#3C6C75;              /* a kék közép — ami mind a négy negyeden átmegy */
+  --cim:"Cormorant Garamond","Spectral",Georgia,serif;
+  --szoveg:"Spectral",Georgia,serif;
+  /* alap: a fekete negyed */
+  --szin:#3B3733; --panel:#EDEAE4; --vonal:#CFC9BE; --pala:#EEECE4;
+}
+.negyed-fekete{ --szin:#3B3733; --panel:#EDEAE4; --vonal:#CFC9BE; --pala:#EEECE4; }
+.negyed-zold  { --szin:#4F6B48; --panel:#E9EFE4; --vonal:#BCCBB4; --pala:#EDF0E6; }
+.negyed-piros { --szin:#A9492F; --panel:#F8E7E3; --vonal:#E5C0B6; --pala:#F2EFE6; }
+.negyed-feher { --szin:#6B6256; --panel:#F6F3EA; --vonal:#BFB7A6; --pala:#F3F0E7; }
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--papir);color:var(--tinta);
+  font:400 1.02rem/1.74 var(--szoveg);-webkit-text-size-adjust:100%}
+.wrap{max-width:40rem;margin:0 auto;padding:44px 22px 70px}
+
+h1{font:400 2rem/1.2 var(--cim);margin:0 0 6px;text-align:center}
+.alcim{font:400 .78rem/1 var(--szoveg);letter-spacing:.28em;text-transform:uppercase;
+  color:var(--halvany);margin:0 0 30px;text-align:center}
+
+/* --- kapu --- */
+.zar{background:var(--panel);border:1px solid var(--vonal);padding:24px 22px;position:relative}
+.zar p{margin:0 0 16px;color:var(--halvany);font-size:.96rem}
+.zar label{display:block;font:400 .74rem/1.4 var(--szoveg);letter-spacing:.16em;
+  text-transform:uppercase;color:var(--halvany);margin:0 0 9px}
+.sor{display:flex;gap:10px;flex-wrap:wrap}
+input[type=password]{flex:1 1 14rem;min-width:0;padding:13px 14px;
+  font:400 1rem/1.3 var(--szoveg);color:var(--tinta);background:#FEFCF8;
+  border:1px solid var(--vonal);border-radius:4px}
+button{padding:13px 22px;font:400 .98rem/1.3 var(--szoveg);color:#FDFBF6;
+  background:var(--szin);border:0;border-radius:4px;cursor:pointer}
+button:hover{filter:brightness(1.12)}
+button[disabled]{opacity:.55;cursor:default}
+.uzi{margin:14px 0 0;padding:11px 13px;border-radius:4px;font-size:.93rem}
+.uzi.bad{background:#F6E6E1;border:1px solid #DDB5A8;color:#6B3022}
+.uzi.var{background:#ECEFE5;border:1px solid #C3CDB6;color:#44503C}
+
+/* --- hetek listája --- */
+.hetek{margin:30px 0 0;padding:0;list-style:none}
+.hetek li{border-top:1px solid var(--vonal);padding:15px 0}
+.hetek li:last-child{border-bottom:1px solid var(--vonal)}
+.hetek .sorszam{font:400 .72rem/1 var(--szoveg);letter-spacing:.18em;
+  text-transform:uppercase;color:var(--halvany)}
+.hetek .cim{display:block;margin:5px 0 0;font:400 1.22rem/1.3 var(--cim)}
+.hetek .nyit{background:none;border:0;padding:0;color:var(--tinta);font:inherit;
+  cursor:pointer;text-align:left;width:100%}
+.hetek .nyit:hover{filter:none}
+.hetek .datum{display:block;margin:4px 0 0;font:400 .84rem/1.5 var(--szoveg);
+  font-style:italic;color:var(--halvany)}
+.hetek li.n-fekete .sorszam{color:#3B3733}
+.hetek li.n-zold   .sorszam{color:#4F6B48}
+.hetek li.n-piros  .sorszam{color:#A9492F}
+.hetek li.n-feher  .sorszam{color:#6B6256}
+.jel{font-style:normal;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;
+  border:1px solid var(--vonal);color:var(--halvany);padding:.14rem .42rem;
+  border-radius:3px;margin-left:.4rem;vertical-align:.12em}
+
+/* --- bevezető gombok --- */
+.bevez{margin:0 0 1.4rem}
+.bevez .nyit+.nyit{margin-top:10px}
+.bevez .bevezgomb{display:block;width:100%;text-align:left;padding:15px 18px;
+  background:var(--panel);color:var(--tinta);border:1px solid var(--vonal)}
+.bevez .sorszam{display:block;font:400 .68rem/1 var(--szoveg);letter-spacing:.18em;
+  text-transform:uppercase;color:var(--halvany)}
+.bevez .cim{display:block;margin:6px 0 0;font:400 1.16rem/1.3 var(--cim)}
+.bevez .datum{display:block;margin:4px 0 0;font:400 .84rem/1.5 var(--szoveg);
+  font-style:italic;color:var(--halvany)}
+.nyit.zarva{opacity:.42;cursor:default}
+.hetek li.szakaszfej{border:0;padding:2.4rem 0 .7rem;text-align:center}
+.hetek li.szakaszfej:first-child{padding-top:.4rem}
+.hetek li.szakaszfej .rsz{display:block;font:400 .72rem/1 var(--szoveg);
+  letter-spacing:.24em;color:var(--szin)}
+.hetek li.szakaszfej .nev{display:block;margin:8px 0 0;font:400 1.45rem/1.25 var(--cim)}
+.hetek li.szakaszfej .tart{display:block;margin:5px 0 0;font:400 .8rem/1.5 var(--szoveg);
+  font-style:italic;color:var(--halvany)}
+.hetek li.zarohet .cim{font-style:italic}
+.bevez .blokkcim{margin:1.6rem 0 .7rem;font:400 .7rem/1 var(--szoveg);
+  letter-spacing:.2em;text-transform:uppercase;color:var(--halvany)}
+.bevez .blokkcim:first-child{margin-top:0}
+.bevez .blokkcim+.nyit{margin-top:0}
+.bevez details{margin:1.6rem 0 0}
+.bevez details>summary{list-style:none;cursor:pointer;padding:13px 18px;
+  background:transparent;border:1px solid var(--vonal);
+  font:400 .72rem/1 var(--szoveg);letter-spacing:.2em;text-transform:uppercase;
+  color:var(--halvany);display:flex;justify-content:space-between;align-items:center}
+.bevez details>summary::-webkit-details-marker{display:none}
+.bevez details>summary::after{content:"+";font-size:1.05rem;letter-spacing:0}
+.bevez details[open]>summary::after{content:"\2212"}
+.bevez details>.nyit:first-of-type{margin-top:10px}
+
+#lecke .szakasznev{margin:.2rem 0 1.5rem;font:400 .78rem/1.5 var(--szoveg);
+  letter-spacing:.1em;color:var(--halvany);text-align:center}
+#lecke .formula{margin:1.2rem 0;text-align:center;font:400 1.3rem/1.4 var(--cim)}
+
+/* --- a lecke --- */
+#lecke{margin:26px 0 0}
+#lecke .fejsav{display:block;width:78%;margin:4px auto 0}
+#lecke .holdkep{display:block;width:52%;max-width:330px;margin:2px auto 0;
+  mix-blend-mode:multiply}
+@media (max-width:560px){#lecke .holdkep{width:68%}}
+#lecke .agacska{display:block;height:20px;margin:16px auto;mix-blend-mode:multiply}
+#lecke .kortabla{margin:2.6rem 0 1.4rem;padding:0 0 10px;
+  border-bottom:1px solid var(--vonal);text-align:center;
+  font:400 .74rem/1.4 var(--szoveg);letter-spacing:.26em;text-transform:uppercase;
+  color:var(--szin)}
+#lecke .kortabla:first-child{margin-top:.6rem}
+#lecke .kortabla span{display:block;margin-top:7px;font-size:.84rem;letter-spacing:.04em;
+  text-transform:none;font-style:italic;color:var(--halvany)}
+/* A napkör a negyed színét viszi, mert a negyedek határa maga a nyolc ünnep.
+   A holdkör halvány — kék csak akkor lesz, ha az a hét épp a Közép hete. */
+#lecke .kortabla.holdkor{color:var(--halvany)}
+#lecke.kozep .kortabla.holdkor{color:var(--kozep)}
+#lecke .fordulzaro{margin:2rem 0 0;padding:16px 22px;background:var(--panel);
+  border-left:4px solid var(--szin);font-style:italic;font-size:.97rem}
+#lecke .fordul{text-align:center;font:400 .8rem/1.6 var(--szoveg);font-style:italic;
+  color:var(--szin);opacity:.85;margin:-.1rem 0 .3rem}
+#lecke .fejlec{text-align:center;font:400 .84rem/1.6 var(--szoveg);font-style:italic;
+  letter-spacing:.02em;text-transform:none;color:var(--halvany);opacity:1;margin:0 0 .4rem}
+#lecke h2{font:400 2.05rem/1.2 var(--cim);margin:.2rem 0 .2rem;text-align:center}
+#lecke h3{font:400 1.4rem/1.3 var(--cim);margin:2.2rem 0 .7rem}
+#lecke p{margin:0 0 1.1rem}
+#lecke .ige{text-align:center;font:400 .8rem/1 var(--szoveg);letter-spacing:.18em;
+  text-transform:uppercase;color:var(--halvany);margin:0 0 24px}
+/* a Közép hetei: a negyed színe marad, a kék csak átüt rajta */
+#lecke.kozep .ige{color:var(--kozep)}
+#lecke.kozep .ige::after{content:"";display:block;width:54px;height:1px;
+  background:var(--kozep);opacity:.5;margin:11px auto 0}
+.hetek li.kozep .sorszam{color:var(--kozep)}
+#lecke blockquote{margin:1.6rem 0;padding:16px 22px;background:var(--pala);
+  border-left:6px solid var(--szin);font-style:normal;color:var(--tinta)}
+#lecke blockquote p:last-child{margin:0}
+#lecke blockquote em:last-child{font-size:.86rem;color:var(--halvany)}
+#lecke hr.valt{border:0;border-top:1px solid var(--vonal);margin:2.6rem 0 1.6rem}
+#lecke table{width:100%;border-collapse:collapse;margin:18px 0;font-size:.94rem}
+#lecke th,#lecke td{border-bottom:1px solid var(--vonal);padding:8px 9px;
+  text-align:left;vertical-align:top}
+#lecke th{font:400 .78rem/1 var(--szoveg);letter-spacing:.1em;
+  text-transform:uppercase;color:var(--halvany)}
+#lecke ul{margin:0 0 1.1rem;padding-left:1.4rem}
+#lecke li{margin:.4rem 0}
+.leckehang{width:100%;margin:.5rem 0 1.5rem;height:42px}
+#lecke .hangcim{text-align:center;margin:1.2rem 0 0;font:400 .8rem/1.4 var(--szoveg);
+  letter-spacing:.16em;text-transform:uppercase;color:var(--halvany)}
+
+/* keretes doboz — a heti dolog, a kérdés */
+#lecke .keretes{position:relative;background:var(--panel);border:1px solid var(--vonal);
+  padding:46px 58px;margin:1.8rem 0}
+#lecke .keretes::after{content:"";position:absolute;inset:7px;border:1px solid var(--vonal);
+  opacity:.55;pointer-events:none}
+#lecke .keretes .sx{position:absolute;width:74px;mix-blend-mode:multiply;pointer-events:none}
+.sx.a{top:9px;left:9px} .sx.b{top:9px;right:9px;transform:scaleX(-1)}
+.sx.c{bottom:9px;left:9px;transform:scaleY(-1)} .sx.d{bottom:9px;right:9px;transform:scale(-1)}
+
+.vissza{margin:30px 0 0;text-align:center}
+.vissza button{background:none;border:1px solid var(--vonal);color:var(--szin);
+  padding:10px 18px;font:400 .94rem/1.3 var(--szoveg)}
+.lab{margin:40px 0 0;padding:20px 0 0;border-top:1px solid var(--vonal);
+  color:var(--halvany);font-size:.86rem;line-height:1.7;text-align:center}
+.lab a{color:var(--szin)}
+
+@media (max-width:560px){
+  #lecke .fejsav{width:100%}
+  #lecke h2{font-size:1.72rem}
+  #lecke .keretes{padding:34px 26px}
+  #lecke .keretes .sx{width:62px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>A Női Rendszer</h1>
+  <p class="alcim">Ikana · hét szakasz, negyvenkilenc hét</p>
+
+  <div id="kapu" class="zar">
+    <p>Ez a rész azoké, akik a körben vannak. A jelszót e-mailben kaptad meg.</p>
+    <label for="jelszo">A kör jelszava</label>
+    <div class="sor">
+      <input id="jelszo" type="password" autocomplete="current-password" placeholder="írd be ide">
+      <button id="belep" type="button">Belépek</button>
+    </div>
+    <p class="uzi" id="uzi" hidden></p>
+  </div>
+
+  <div class="bevez" id="bevez" hidden>
+    <p class="blokkcim">Mielőtt elkezdjük</p>
+    <button type="button" class="nyit bevezgomb" data-fajl="r00.json" data-cim="Mielőtt elkezdjük">
+      <span class="sorszam">0.</span>
+      <span class="cim">Mielőtt elkezdjük</span>
+      <span class="datum">egy levél, mielőtt bármibe belevágunk</span>
+    </button>
+  </div>
+  <ul class="hetek" id="hetek" hidden></ul>
+  <div id="lecke" hidden></div>
+  <div class="vissza" id="vissza" hidden><button type="button">← vissza a leckékhez</button></div>
+
+  <p class="lab">
+    Ha elakadtál, írj: <a href="mailto:farkascsilla44@gmail.com">farkascsilla44@gmail.com</a><br>
+    <a href="../">Vissza az Ikana oldalára</a>
+  </p>
+</div>
+
+<script>
+/* A het szakasz es a negyvenkilenc lecke. A tartalom titkositva all. */
+var LANC = [
+  { szakasz: "I.", nev: "Az alap", tart: "1–7. lecke" },
+  { szam: 1, cim: "„Majd ha lesz egy kis időm”", fajl: "r01.json" },
+  { szam: 2, cim: "A mozdulatlan és a mozgó", fajl: "r02.json" },
+  { szam: 3, cim: "Kék — a mondat és a határ", fajl: "r03.json" },
+  { szam: 4, cim: "Zöld — a fiók, amit nem nyitunk ki", fajl: "r04.json" },
+  { szam: 5, cim: "Fekete — a saját bulim személyzete voltam", fajl: "r05.json" },
+  { szam: 6, cim: "Fehér — három költözés, egy kinyitatlan doboz", fajl: "r06.json" },
+  { szam: 7, cim: "A közép — aki mindenkit tart", fajl: "r07.json" },
+  { szakasz: "II.", nev: "A 28 napos kör", tart: "8–14. lecke" },
+  { szam: 8, cim: "Miért pont 28 nap", fajl: "r08.json" },
+  { szam: 9, cim: "Újhold — a névadás", fajl: "r09.json" },
+  { szam: 10, cim: "Növő hold — az építés", fajl: "r10.json" },
+  { szam: 11, cim: "Telihold — a mutatkozás", fajl: "r11.json" },
+  { szam: 12, cim: "Fogyó hold — a vágás", fajl: "r12.json" },
+  { szam: 13, cim: "Holdsötét — a semmittevés fegyelme", fajl: "r13.json" },
+  { szam: 14, cim: "A hetedik nap — a saját ritmusod", fajl: "r14.json", zaro: true },
+  { szakasz: "III.", nev: "Az évkör", tart: "15–21. lecke" },
+  { szam: 15, cim: "Az év, ami nem januárban kezdődik", fajl: "r15.json" },
+  { szam: 16, cim: "Tél — a mag a sötétben", fajl: "r16.json" },
+  { szam: 17, cim: "Február — a tisztítás kapuja", fajl: "r17.json" },
+  { szam: 18, cim: "Tavasz — az év nyitása", fajl: "r18.json" },
+  { szam: 19, cim: "Nyár — a láthatóság", fajl: "r19.json" },
+  { szam: 20, cim: "Ősz — az aratás és a mérleg", fajl: "r20.json" },
+  { szam: 21, cim: "A hetedik nap — a vonal, amiben állsz", fajl: "r21.json", zaro: true },
+  { szakasz: "IV.", nev: "A történetmesélés", tart: "22–28. lecke" },
+  { szam: 22, cim: "Miért gyógyszer a mese", fajl: "r22.json" },
+  { szam: 23, cim: "A Vadasszony", fajl: "r23.json" },
+  { szam: 24, cim: "Az első jel", fajl: "r24.json" },
+  { szam: 25, cim: "A baba a zsebben", fajl: "r25.json" },
+  { szam: 26, cim: "A bőr, amit elvettek", fajl: "r26.json" },
+  { szam: 27, cim: "A saját történet", fajl: "r27.json" },
+  { szam: 28, cim: "A hetedik nap — hét mondat", fajl: "r28.json", zaro: true },
+  { szakasz: "V.", nev: "A növények", tart: "29–35. lecke" },
+  { szam: 29, cim: "Az alapelv — és a határ", fajl: "r29.json" },
+  { szam: 30, cim: "A női kör növényei", fajl: "r30.json" },
+  { szam: 31, cim: "Az idegrendszer növényei", fajl: "r31.json" },
+  { szam: 32, cim: "A szív és a gyász növényei", fajl: "r32.json" },
+  { szam: 33, cim: "Az erő és a határ növényei", fajl: "r33.json" },
+  { szam: 34, cim: "A ház növényei", fajl: "r34.json" },
+  { szam: 35, cim: "A hetedik nap — a saját hét növényed", fajl: "r35.json", zaro: true },
+  { szakasz: "VI.", nev: "Kristályok és kövek", tart: "36–42. lecke" },
+  { szam: 36, cim: "Mit tud és mit nem tud egy kő", fajl: "r36.json" },
+  { szam: 37, cim: "A négy szín kövei", fajl: "r37.json" },
+  { szam: 38, cim: "A ház kövei", fajl: "r38.json" },
+  { szam: 39, cim: "A munka kövei", fajl: "r39.json" },
+  { szam: 40, cim: "A védelem kövei", fajl: "r40.json" },
+  { szam: 41, cim: "Tisztítás és feltöltés", fajl: "r41.json" },
+  { szam: 42, cim: "A hetedik nap — a saját öt köved", fajl: "r42.json", zaro: true },
+  { szakasz: "VII.", nev: "Rítus és a saját vonalad", tart: "43–49. lecke" },
+  { szam: 43, cim: "Miért működik a rítus", fajl: "r43.json" },
+  { szam: 44, cim: "A küszöb", fajl: "r44.json" },
+  { szam: 45, cim: "A láng és a polc", fajl: "r45.json" },
+  { szam: 46, cim: "A víz", fajl: "r46.json" },
+  { szam: 47, cim: "A Boldogasszony — a saját vonalad", fajl: "r47.json" },
+  { szam: 48, cim: "A továbbadás", fajl: "r48.json" },
+  { szam: 49, cim: "A hetedik nap — és a rendszer lezárása", fajl: "r49.json", zaro: true },
+];
+(function(){
+  /* A szakaszok szine: a het szakasz a kor hét állomása, nem evszak. */
+  var SZINEK = ["fekete","zold","piros","feher","zold","fekete","feher"];
+
+  var kapu  = document.getElementById("kapu");
+  var mezo  = document.getElementById("jelszo");
+  var gomb  = document.getElementById("belep");
+  var uzi   = document.getElementById("uzi");
+  var lista = document.getElementById("hetek");
+  var lecke = document.getElementById("lecke");
+  var vissza= document.getElementById("vissza");
+  var KULCS = null;
+
+  function mutat(szoveg, allapot){
+    uzi.textContent = szoveg; uzi.className = "uzi " + allapot; uzi.hidden = false;
+  }
+  function b64(s){
+    var bin = atob(s), t = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) t[i] = bin.charCodeAt(i);
+    return t;
+  }
+  function egysegesit(j){
+    return j.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
+  }
+  async function kulcsot(jelszo, so, ism){
+    var alap = await crypto.subtle.importKey(
+      "raw", new TextEncoder().encode(egysegesit(jelszo)), "PBKDF2", false, ["deriveKey"]);
+    return crypto.subtle.deriveKey(
+      { name:"PBKDF2", salt: so, iterations: ism, hash:"SHA-256" },
+      alap, { name:"AES-GCM", length:256 }, false, ["decrypt"]);
+  }
+  async function nyit(fajl, jelszo){
+    var r = await fetch(fajl, {cache:"no-store"});
+    if (!r.ok) throw new Error("nincs meg a lecke");
+    var d = await r.json();
+    /* Titkositatlan leckét nem nyitunk meg. */
+    if (!d.adat || !d.so || !d.iv) throw new Error("ez a lecke nincs lezarva");
+    var k = await kulcsot(jelszo, b64(d.so), d.ism);
+    var sima = await crypto.subtle.decrypt({ name:"AES-GCM", iv: b64(d.iv) }, k, b64(d.adat));
+    return new TextDecoder().decode(sima);
+  }
+  async function vane(url){
+    try { var r = await fetch(url, {method:"HEAD"}); return r.ok; } catch (e) { return false; }
+  }
+
+  var MOST = null;   /* az eppen latott lecke szakaszszine */
+
+  async function lancKi(){
+    lista.innerHTML = "";
+    document.body.className = "negyed-fekete";
+    var szin = SZINEK[0], i = -1;
+    for (var n = 0; n < LANC.length; n++) {
+      var e = LANC[n];
+      if (e.szakasz) {
+        i++; szin = SZINEK[i] || "fekete";
+        var fej = document.createElement("li");
+        fej.className = "szakaszfej n-" + szin;
+        fej.innerHTML = '<span class="rsz">' + e.szakasz + '</span>' +
+                        '<span class="nev">' + e.nev + '</span>' +
+                        '<span class="tart">' + e.tart + '</span>';
+        lista.appendChild(fej);
+        continue;
+      }
+      e.szin = szin;
+      var li = document.createElement("li");
+      li.className = "n-" + szin + (e.zaro ? " zarohet" : "");
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "nyit";
+      b.innerHTML = '<span class="sorszam">' + e.szam + '. lecke</span>' +
+                    '<span class="cim">' + e.cim + '</span>' +
+                    (e.zaro ? '<span class="datum">záróhét — nincs új anyag</span>' : '');
+      (function(h, gombja){
+        vane(h.fajl).then(function(van){
+          if (van) { gombja.addEventListener("click", function(){ leckeKi(h); }); }
+          else { gombja.disabled = true; gombja.className = "nyit zarva";
+                 gombja.insertAdjacentHTML("beforeend",
+                   '<span class="datum"><em class="jel">még nem nyílt meg</em></span>'); }
+        });
+      })(e, b);
+      li.appendChild(b); lista.appendChild(li);
+    }
+    lista.hidden = false;
+    var bv = document.getElementById("bevez");
+    bv.hidden = false;
+    Array.prototype.forEach.call(bv.querySelectorAll("button"), function(g){
+      g.onclick = function(){
+        leckeKi({ szam: 0, cim: g.getAttribute("data-cim"),
+                  fajl: g.getAttribute("data-fajl"), szin: "fekete" });
+      };
+    });
+  }
+
+  async function leckeKi(h){
+    try {
+      lecke.className = "negyed-" + (h.szin || "fekete");
+      document.body.className = "negyed-" + (h.szin || "fekete");
+      var fej = h.szam ? ('<p class="fejlec">' + h.szam + '. lecke</p>') : '';
+      lecke.innerHTML = fej + (await nyit(h.fajl, KULCS));
+      lista.hidden = true; document.getElementById("bevez").hidden = true;
+      lecke.hidden = false; vissza.hidden = false;
+      window.scrollTo(0, 0);
+    } catch (e) {
+      lecke.innerHTML = '<p class="uzi bad">Ezt a leckét most nem sikerült megnyitni.</p>';
+      lecke.hidden = false;
+    }
+  }
+
+  vissza.querySelector("button").addEventListener("click", function(){
+    lecke.hidden = true; vissza.hidden = true; lista.hidden = false;
+    document.getElementById("bevez").hidden = false;
+    document.body.className = "negyed-fekete";
+    window.scrollTo(0, 0);
+  });
+
+  async function belep(){
+    var jelszo = (mezo.value || "").trim();
+    if (!jelszo) { mutat("Írd be a jelszót.", "bad"); mezo.focus(); return; }
+    gomb.disabled = true; mutat("Nyitom…", "");
+    try {
+      await nyit("r00.json", jelszo);
+      KULCS = jelszo;
+      try { sessionStorage.setItem("ikana-kulcs", jelszo); } catch (e) {}
+      kapu.hidden = true; lancKi();
+    } catch (e) {
+      mutat("Ez a jelszó nem nyitja. Nézd meg újra az e-mailt.", "bad"); mezo.select();
+    }
+    gomb.disabled = false;
+  }
+  gomb.addEventListener("click", belep);
+  mezo.addEventListener("keydown", function(e){ if (e.key === "Enter") belep(); });
+
+  (async function(){
+    var mentett = null;
+    try { mentett = sessionStorage.getItem("ikana-kulcs"); } catch (e) {}
+    if (!mentett) return;
+    try { await nyit("r00.json", mentett); KULCS = mentett; kapu.hidden = true; lancKi(); }
+    catch (e) { try { sessionStorage.removeItem("ikana-kulcs"); } catch (e2) {} }
+  })();
+})();
+</script>
+</body>
+</html>
