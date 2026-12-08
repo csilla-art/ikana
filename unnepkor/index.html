@@ -91,6 +91,15 @@ button[disabled]{opacity:.55;cursor:default}
   letter-spacing:.2em;text-transform:uppercase;color:var(--halvany)}
 .bevez .blokkcim:first-child{margin-top:0}
 .bevez .blokkcim+.nyit{margin-top:0}
+.bevez details{margin:1.6rem 0 0}
+.bevez details>summary{list-style:none;cursor:pointer;padding:13px 18px;
+  background:transparent;border:1px solid var(--vonal);
+  font:400 .72rem/1 var(--szoveg);letter-spacing:.2em;text-transform:uppercase;
+  color:var(--halvany);display:flex;justify-content:space-between;align-items:center}
+.bevez details>summary::-webkit-details-marker{display:none}
+.bevez details>summary::after{content:"+";font-size:1.05rem;letter-spacing:0}
+.bevez details[open]>summary::after{content:"\2212"}
+.bevez details>.nyit:first-of-type{margin-top:10px}
 
 #lecke .szakasznev{margin:.2rem 0 1.5rem;font:400 .78rem/1.5 var(--szoveg);
   letter-spacing:.1em;color:var(--halvany);text-align:center}
@@ -218,8 +227,9 @@ button[disabled]{opacity:.55;cursor:default}
       <span class="cim">A havi három nap</span>
       <span class="datum">kilencedike, tizenkilencedike, huszonkilencedike</span>
     </button>
-    <p class="blokkcim">Tudástár — az öt szakasz egyenként</p>
-    <button type="button" class="nyit bevezgomb" data-fajl="t-ujhold.json" data-cim="Újhold">
+        <details>
+      <summary>Tudástár — az öt szakasz egyenként</summary>
+<button type="button" class="nyit bevezgomb" data-fajl="t-ujhold.json" data-cim="Újhold">
       <span class="sorszam">1–3. nap</span>
       <span class="cim">Újhold — kimondod</span>
       <span class="datum">Levegő · Szaraszvatí</span>
@@ -244,8 +254,10 @@ button[disabled]{opacity:.55;cursor:default}
       <span class="cim">Holdsötét — elhallgatsz</span>
       <span class="datum">Víz · Vadasszony</span>
     </button>
-    <p class="blokkcim">A Tudás Könyv — tizenkét fejezet</p>
-    <button type="button" class="nyit bevezgomb" data-fajl="tk01.json" data-cim="A szó">
+    </details>
+        <details>
+      <summary>A Tudás Könyv — tizenkét fejezet</summary>
+<button type="button" class="nyit bevezgomb" data-fajl="tk01.json" data-cim="A szó">
       <span class="sorszam">I.</span>
       <span class="cim">A szó</span>
       <span class="datum">a kimondás és ami nem jön össze az ábrándozástól</span>
@@ -310,6 +322,7 @@ button[disabled]{opacity:.55;cursor:default}
       <span class="cim">Zárás</span>
       <span class="datum">ez lesz a te könyved</span>
     </button>
+    </details>
   </div>
   <ul class="hetek" id="hetek" hidden></ul>
   <div id="lecke" hidden></div>
