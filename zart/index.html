@@ -5,87 +5,142 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Ikana — a tanfolyam</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{
-  color-scheme:dark;
-  --ink:#F2EFE9; --muted:#9CA89B; --brass:#B88B4A; --plum:#8FC9B4;
-  --rule:rgba(242,239,233,.20); --card:rgba(28,42,30,.55); --lap:#111e14;
-  --serif:"Spectral",Georgia,serif;
-  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--lap);color:var(--ink);
-  font:400 1rem/1.7 var(--serif);
-  -webkit-text-size-adjust:100%}
-.wrap{max-width:38rem;margin:0 auto;padding:46px 22px 70px}
-h1{font:400 1.7rem/1.25 var(--serif);margin:0 0 6px}
-.alcim{font:500 .68rem/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;
-  color:var(--brass);margin:0 0 26px}
+/* ---- Ikana · krémpapír, negyed szerinti színnel ---- */
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:400;font-display:swap;src:url('../f/cormorant-garamond-latin-ext-400-normal.woff2') format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:400;font-display:swap;src:url('../f/cormorant-garamond-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Spectral';font-style:normal;font-weight:400;font-display:swap;src:url('../f/spectral-latin-ext-400-normal.woff2') format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Spectral';font-style:normal;font-weight:400;font-display:swap;src:url('../f/spectral-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Spectral';font-style:italic;font-weight:400;font-display:swap;src:url('../f/spectral-latin-ext-400-italic.woff2') format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Spectral';font-style:italic;font-weight:400;font-display:swap;src:url('../f/spectral-latin-400-italic.woff2') format('woff2')}
+@font-face{font-family:'Spectral';font-style:normal;font-weight:600;font-display:swap;src:url('../f/spectral-latin-ext-600-normal.woff2') format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Spectral';font-style:normal;font-weight:600;font-display:swap;src:url('../f/spectral-latin-600-normal.woff2') format('woff2')}
 
-/* --- zar --- */
-.zar{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:24px 22px}
-.zar p{margin:0 0 16px;color:var(--muted);font-size:.95rem}
-.zar label{display:block;font:500 .7rem/1.4 var(--mono);letter-spacing:.14em;
-  text-transform:uppercase;color:var(--muted);margin:0 0 9px}
+:root{
+  color-scheme:light;
+  --papir:#FBF7EF; --tinta:#2A2724; --halvany:#6E675E;
+  --cim:"Cormorant Garamond","Spectral",Georgia,serif;
+  --szoveg:"Spectral",Georgia,serif;
+  /* alap: a fekete negyed */
+  --szin:#3B3733; --panel:#EDEAE4; --vonal:#CFC9BE; --pala:#EEECE4;
+}
+.negyed-fekete{ --szin:#3B3733; --panel:#EDEAE4; --vonal:#CFC9BE; --pala:#EEECE4; }
+.negyed-zold  { --szin:#4F6B48; --panel:#E9EFE4; --vonal:#BCCBB4; --pala:#EDF0E6; }
+.negyed-piros { --szin:#A9492F; --panel:#F8E7E3; --vonal:#E5C0B6; --pala:#F2EFE6; }
+.negyed-feher { --szin:#6B6256; --panel:#F6F3EA; --vonal:#BFB7A6; --pala:#F3F0E7; }
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--papir);color:var(--tinta);
+  font:400 1.02rem/1.74 var(--szoveg);-webkit-text-size-adjust:100%}
+.wrap{max-width:40rem;margin:0 auto;padding:44px 22px 70px}
+
+h1{font:400 2rem/1.2 var(--cim);margin:0 0 6px;text-align:center}
+.alcim{font:400 .78rem/1 var(--szoveg);letter-spacing:.28em;text-transform:uppercase;
+  color:var(--halvany);margin:0 0 30px;text-align:center}
+
+/* --- kapu --- */
+.zar{background:var(--panel);border:1px solid var(--vonal);padding:24px 22px;position:relative}
+.zar p{margin:0 0 16px;color:var(--halvany);font-size:.96rem}
+.zar label{display:block;font:400 .74rem/1.4 var(--szoveg);letter-spacing:.16em;
+  text-transform:uppercase;color:var(--halvany);margin:0 0 9px}
 .sor{display:flex;gap:10px;flex-wrap:wrap}
 input[type=password]{flex:1 1 14rem;min-width:0;padding:13px 14px;
-  font:400 1rem/1.3 var(--serif);color:var(--ink);background:rgba(0,0,0,.26);
-  border:1px solid var(--rule);border-radius:7px}
-button{padding:13px 22px;font:600 .95rem/1.3 var(--serif);color:#0c241f;
-  background:var(--brass);border:0;border-radius:7px;cursor:pointer}
-button:hover{filter:brightness(1.07)}
-button[disabled]{opacity:.6;cursor:default}
-.uzi{margin:14px 0 0;padding:11px 13px;border-radius:8px;font-size:.92rem}
-.uzi.bad{background:rgba(150,60,45,.2);border:1px solid rgba(210,120,100,.42);color:#f6ded8}
-.uzi.var{background:rgba(47,107,89,.18);border:1px solid rgba(120,190,160,.32);color:#dff0e4}
+  font:400 1rem/1.3 var(--szoveg);color:var(--tinta);background:#FEFCF8;
+  border:1px solid var(--vonal);border-radius:4px}
+button{padding:13px 22px;font:400 .98rem/1.3 var(--szoveg);color:#FDFBF6;
+  background:var(--szin);border:0;border-radius:4px;cursor:pointer}
+button:hover{filter:brightness(1.12)}
+button[disabled]{opacity:.55;cursor:default}
+.uzi{margin:14px 0 0;padding:11px 13px;border-radius:4px;font-size:.93rem}
+.uzi.bad{background:#F6E6E1;border:1px solid #DDB5A8;color:#6B3022}
+.uzi.var{background:#ECEFE5;border:1px solid #C3CDB6;color:#44503C}
 
-/* --- hetek --- */
+/* --- hetek listája --- */
 .hetek{margin:30px 0 0;padding:0;list-style:none}
-.hetek li{border-top:1px solid var(--rule);padding:14px 0}
-.hetek li:last-child{border-bottom:1px solid var(--rule)}
-.hetek .sorszam{font:500 .68rem/1 var(--mono);letter-spacing:.14em;color:var(--brass)}
-.hetek .cim{display:block;margin:5px 0 0;font-size:1.02rem}
-.hetek .nyit{background:none;border:0;padding:0;color:var(--ink);font:inherit;
+.hetek li{border-top:1px solid var(--vonal);padding:15px 0}
+.hetek li:last-child{border-bottom:1px solid var(--vonal)}
+.hetek .sorszam{font:400 .72rem/1 var(--szoveg);letter-spacing:.18em;
+  text-transform:uppercase;color:var(--halvany)}
+.hetek .cim{display:block;margin:5px 0 0;font:400 1.22rem/1.3 var(--cim)}
+.hetek .nyit{background:none;border:0;padding:0;color:var(--tinta);font:inherit;
   cursor:pointer;text-align:left;width:100%}
-.hetek .nyit:hover .cim{color:var(--plum)}
-.hetek .meg{color:var(--muted);font-size:.86rem}
-.hetek .datum{display:block;margin:4px 0 0;font:400 .76rem/1.5 var(--mono);color:var(--muted)}
+.hetek .nyit:hover{filter:none}
+.hetek .datum{display:block;margin:4px 0 0;font:400 .84rem/1.5 var(--szoveg);
+  font-style:italic;color:var(--halvany)}
+.hetek li.n-fekete .sorszam{color:#3B3733}
+.hetek li.n-zold   .sorszam{color:#4F6B48}
+.hetek li.n-piros  .sorszam{color:#A9492F}
+.hetek li.n-feher  .sorszam{color:#6B6256}
+.jel{font-style:normal;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;
+  border:1px solid var(--vonal);color:var(--halvany);padding:.14rem .42rem;
+  border-radius:3px;margin-left:.4rem;vertical-align:.12em}
 
-/* --- lecke --- */
-#lecke{margin:26px 0 0}
-#lecke h2{font:400 1.45rem/1.3 var(--serif);margin:0 0 4px}
+/* --- bevezető gombok --- */
+.bevez{margin:0 0 1.4rem}
 .bevez .nyit+.nyit{margin-top:10px}
-.bevez .bevezgomb{display:block;width:100%;text-align:left;padding:15px 18px}
-.bevez .sorszam{display:block;font:600 .64rem/1 var(--mono);letter-spacing:.16em;
-  text-transform:uppercase;color:rgba(12,36,31,.62)}
-.bevez .cim{display:block;margin:6px 0 0;font:500 1.05rem/1.3 var(--serif)}
-.bevez .datum{display:block;margin:4px 0 0;font:400 .78rem/1.5 var(--mono);color:rgba(12,36,31,.72)}
-.nyit.zarva{opacity:.4;cursor:default}
-.nyit.zarva .datum .jel{display:inline-block;margin:6px 0 0}
-.nyit.zarva:hover{background:none}
-#lecke table{width:100%;border-collapse:collapse;margin:18px 0;font-size:.92rem}
-#lecke th,#lecke td{border-bottom:1px solid rgba(255,255,255,.12);padding:7px 9px;text-align:left;vertical-align:top}
-#lecke th{font:400 .78rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-#lecke .ige{font:400 .8rem/1 var(--mono);letter-spacing:.1em;color:var(--muted);margin:0 0 24px}
-#lecke p{margin:0 0 16px}
-#lecke blockquote{margin:22px 0;padding:0 0 0 16px;border-left:2px solid rgba(184,139,74,.45);
-  color:var(--muted);font-style:italic}
-.vissza{margin:30px 0 0}
-.vissza button{background:none;border:1px solid var(--rule);color:var(--brass);
-  padding:10px 16px;font:400 .9rem/1.3 var(--serif)}
-.lab{margin:40px 0 0;padding:18px 0 0;border-top:1px solid var(--rule);
-  color:var(--muted);font-size:.84rem;line-height:1.6}
-.lab a{color:var(--brass)}
-  .hetek .jel{font-style:normal;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;
-    background:var(--arany,#9a7b4f);color:#fff;padding:.12rem .4rem;border-radius:3px;margin-left:.4rem;vertical-align:.1em}
-  #lecke .fejlec{font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;opacity:.6;margin:0 0 1.2rem}
-  #lecke hr.valt{border:0;border-top:1px solid rgba(0,0,0,.12);margin:2.6rem 0 1.6rem}
-  .bevez{margin:0 0 1.4rem}
-  .bevez .bevezgomb{width:100%}
-  .leckehang{width:100%;margin:.9rem 0 1.4rem;height:40px}
+.bevez .bevezgomb{display:block;width:100%;text-align:left;padding:15px 18px;
+  background:var(--panel);color:var(--tinta);border:1px solid var(--vonal)}
+.bevez .sorszam{display:block;font:400 .68rem/1 var(--szoveg);letter-spacing:.18em;
+  text-transform:uppercase;color:var(--halvany)}
+.bevez .cim{display:block;margin:6px 0 0;font:400 1.16rem/1.3 var(--cim)}
+.bevez .datum{display:block;margin:4px 0 0;font:400 .84rem/1.5 var(--szoveg);
+  font-style:italic;color:var(--halvany)}
+.nyit.zarva{opacity:.42;cursor:default}
+
+/* --- a lecke --- */
+#lecke{margin:26px 0 0}
+#lecke .fejsav{display:block;width:78%;margin:4px auto 0}
+#lecke .holdkep{display:block;width:52%;max-width:330px;margin:2px auto 0;
+  mix-blend-mode:multiply}
+@media (max-width:560px){#lecke .holdkep{width:68%}}
+#lecke .agacska{display:block;height:20px;margin:16px auto;mix-blend-mode:multiply}
+#lecke .fordulzaro{margin:2rem 0 0;padding:16px 22px;background:var(--panel);
+  border-left:4px solid var(--szin);font-style:italic;font-size:.97rem}
+#lecke .fordul{text-align:center;font:400 .8rem/1.6 var(--szoveg);font-style:italic;
+  color:var(--szin);opacity:.85;margin:-.1rem 0 .3rem}
+#lecke .fejlec{text-align:center;font:400 .84rem/1.6 var(--szoveg);font-style:italic;
+  letter-spacing:.02em;text-transform:none;color:var(--halvany);opacity:1;margin:0 0 .4rem}
+#lecke h2{font:400 2.05rem/1.2 var(--cim);margin:.2rem 0 .2rem;text-align:center}
+#lecke h3{font:400 1.4rem/1.3 var(--cim);margin:2.2rem 0 .7rem}
+#lecke p{margin:0 0 1.1rem}
+#lecke .ige{text-align:center;font:400 .8rem/1 var(--szoveg);letter-spacing:.18em;
+  text-transform:uppercase;color:var(--halvany);margin:0 0 24px}
+#lecke blockquote{margin:1.6rem 0;padding:16px 22px;background:var(--pala);
+  border-left:6px solid var(--szin);font-style:normal;color:var(--tinta)}
+#lecke blockquote p:last-child{margin:0}
+#lecke blockquote em:last-child{font-size:.86rem;color:var(--halvany)}
+#lecke hr.valt{border:0;border-top:1px solid var(--vonal);margin:2.6rem 0 1.6rem}
+#lecke table{width:100%;border-collapse:collapse;margin:18px 0;font-size:.94rem}
+#lecke th,#lecke td{border-bottom:1px solid var(--vonal);padding:8px 9px;
+  text-align:left;vertical-align:top}
+#lecke th{font:400 .78rem/1 var(--szoveg);letter-spacing:.1em;
+  text-transform:uppercase;color:var(--halvany)}
+#lecke ul{margin:0 0 1.1rem;padding-left:1.4rem}
+#lecke li{margin:.4rem 0}
+.leckehang{width:100%;margin:1rem 0 1.5rem;height:42px}
+
+/* keretes doboz — a heti dolog, a kérdés */
+#lecke .keretes{position:relative;background:var(--panel);border:1px solid var(--vonal);
+  padding:46px 58px;margin:1.8rem 0}
+#lecke .keretes::after{content:"";position:absolute;inset:7px;border:1px solid var(--vonal);
+  opacity:.55;pointer-events:none}
+#lecke .keretes .sx{position:absolute;width:74px;mix-blend-mode:multiply;pointer-events:none}
+.sx.a{top:9px;left:9px} .sx.b{top:9px;right:9px;transform:scaleX(-1)}
+.sx.c{bottom:9px;left:9px;transform:scaleY(-1)} .sx.d{bottom:9px;right:9px;transform:scale(-1)}
+
+.vissza{margin:30px 0 0;text-align:center}
+.vissza button{background:none;border:1px solid var(--vonal);color:var(--szin);
+  padding:10px 18px;font:400 .94rem/1.3 var(--szoveg)}
+.lab{margin:40px 0 0;padding:20px 0 0;border-top:1px solid var(--vonal);
+  color:var(--halvany);font-size:.86rem;line-height:1.7;text-align:center}
+.lab a{color:var(--szin)}
+
+@media (max-width:560px){
+  #lecke .fejsav{width:100%}
+  #lecke h2{font-size:1.72rem}
+  #lecke .keretes{padding:34px 26px}
+  #lecke .keretes .sx{width:62px}
+}
 </style>
 </head>
 <body>
@@ -125,6 +180,11 @@ button[disabled]{opacity:.6;cursor:default}
       <span class="cim">A havi kör — az öt szakasz</span>
       <span class="datum">melyik napon mi van soron, és mi nincs</span>
     </button>
+    <button type="button" class="nyit bevezgomb" id="fordulasgomb">
+      <span class="sorszam">Ha a hold közben fordul</span>
+      <span class="cim">A fordulások ritmusa</span>
+      <span class="datum">a hét fázisai és a fordulás napja</span>
+    </button>
     <button type="button" class="nyit bevezgomb" data-fajl="g-havi.json" data-cim="A havi három">
       <span class="sorszam">Minden hónapban</span>
       <span class="cim">A havi három nap</span>
@@ -147,55 +207,91 @@ var HETEK = [
   { szam: 1, datum: "2026. december 21–27.", szin: "fekete", fazis: "telihold", ige: "rálátsz", ero: "Közép", unnep: "Téli napforduló", unnepige: "továbbadod: egy név, leírva", unnepfajl: "h01.json" },
   { szam: 2, datum: "2026. december 28. – 2027. január 3.", szin: "fekete", fazis: "fogyó", ige: "elengedsz", ero: "Tűz", fajl: "g-het02.json" },
   { szam: 3, datum: "2027. január 4–10.", szin: "fekete", fazis: "holdsötét", ige: "elhallgatsz", ero: "Víz", fajl: "w03.json" },
-  { szam: 4, datum: "2027. január 11–17.", szin: "fekete", fazis: "növő", ige: "hozzáadsz", ero: "Föld", fajl: "w04.json" },
-  { szam: 5, datum: "2027. január 18–24.", szin: "fekete", fazis: "telihold", ige: "rálátsz", ero: "Közép", fajl: "w05.json" },
-  { szam: 6, datum: "2027. január 25–31.", szin: "fekete", fazis: "fogyó", ige: "elengedsz", ero: "Tűz", fajl: "w06.json" },
-  { szam: 7, datum: "2027. február 1–7.", szin: "fekete", fazis: "holdsötét", ige: "elhallgatsz", ero: "Víz", unnep: "Február 2.", unnepige: "továbbadod: a mag", unnepfajl: "h02.json" },
-  { szam: 8, datum: "2027. február 8–14.", szin: "fekete", fazis: "növő", ige: "hozzáadsz", ero: "Föld", fajl: "w08.json" },
-  { szam: 9, datum: "2027. február 15–21.", szin: "fekete", fazis: "telihold", ige: "rálátsz", ero: "Közép", fajl: "w09.json" },
-  { szam: 10, datum: "2027. február 22–28.", szin: "fekete", fazis: "fogyó", ige: "elengedsz", ero: "Tűz", fajl: "w10.json" },
-  { szam: 11, datum: "2027. március 1–7.", szin: "fekete", fazis: "holdsötét", ige: "elhallgatsz", ero: "Víz", fajl: "w11.json" },
-  { szam: 12, datum: "2027. március 8–14.", szin: "fekete", fazis: "növő", ige: "hozzáadsz", ero: "Föld", fajl: "w12.json" },
-  { szam: 13, datum: "2027. március 15–21.", szin: "zöld", fazis: "növő", ige: "hozzáadsz", ero: "Föld", unnep: "Tavaszi napéjegyenlőség", unnepige: "továbbadod: a hely", unnepfajl: "h03.json" },
-  { szam: 14, datum: "2027. március 22–28.", szin: "zöld", fazis: "fogyó", ige: "elengedsz", ero: "Tűz", fajl: "w14.json" },
-  { szam: 15, datum: "2027. március 29. – április 4.", szin: "zöld", fazis: "fogyó", ige: "elengedsz", ero: "Tűz", fajl: "w15.json" },
-  { szam: 16, datum: "2027. április 5–11.", szin: "zöld", fazis: "újhold", ige: "kimondod", ero: "Levegő", fajl: "w16.json" },
-  { szam: 17, datum: "2027. április 12–18.", szin: "zöld", fazis: "növő", ige: "hozzáadsz", ero: "Föld", fajl: "w17.json" },
-  { szam: 18, datum: "2027. április 19–25.", szin: "zöld", fazis: "telihold", ige: "rálátsz", ero: "Közép", fajl: "w18.json" },
+  { szam: 4, datum: "2027. január 11–17.", szin: "fekete", fazis: "növő", ige: "hozzáadsz", ero: "Föld", fajl: "w04.json", fordul: "kedden fordul növőre" },
+  { szam: 5, datum: "2027. január 18–24.", szin: "fekete", fazis: "telihold", ige: "rálátsz", ero: "Közép", fajl: "w05.json", fordul: "kedden fordul teliholdra" },
+  { szam: 6, datum: "2027. január 25–31.", szin: "fekete", fazis: "fogyó", ige: "elengedsz", ero: "Tűz", fajl: "w06.json", fordul: "kedden fordul fogyóra" },
+  { szam: 7, datum: "2027. február 1–7.", szin: "fekete", fazis: "holdsötét", ige: "elhallgatsz", ero: "Víz", unnep: "Február 2.", unnepige: "továbbadod: a mag", unnepfajl: "h02.json", fordul: "szerdán fordul holdsötétre" },
+  { szam: 8, datum: "2027. február 8–14.", szin: "fekete", fazis: "növő", ige: "hozzáadsz", ero: "Föld", fajl: "w08.json", fordul: "szerdán fordul növőre" },
+  { szam: 9, datum: "2027. február 15–21.", szin: "fekete", fazis: "telihold", ige: "rálátsz", ero: "Közép", fajl: "w09.json", fordul: "csütörtökön fordul teliholdra" },
+  { szam: 10, datum: "2027. február 22–28.", szin: "fekete", fazis: "fogyó", ige: "elengedsz", ero: "Tűz", fajl: "w10.json", fordul: "csütörtökön fordul fogyóra" },
+  { szam: 11, datum: "2027. március 1–7.", szin: "fekete", fazis: "fogyó", ige: "elengedsz", ero: "Tűz", fajl: "w11.json", fordul: "pénteken fordul holdsötétre" },
+  { szam: 12, datum: "2027. március 8–14.", szin: "fekete", fazis: "holdsötét", ige: "elhallgatsz", ero: "Víz", fajl: "w12.json", fordul: "pénteken fordul növőre" },
+  { szam: 13, datum: "2027. március 15–21.", szin: "zöld", fazis: "növő", ige: "hozzáadsz", ero: "Föld", unnep: "Tavaszi napéjegyenlőség", unnepige: "továbbadod: a hely", unnepfajl: "h03.json", fordul: "szombaton fordul teliholdra" },
+  { szam: 14, datum: "2027. március 22–28.", szin: "zöld", fazis: "telihold", ige: "rálátsz", ero: "Közép", fajl: "w14.json", fordul: "szombaton fordul fogyóra" },
+  { szam: 15, datum: "2027. március 29. – április 4.", szin: "zöld", fazis: "fogyó", ige: "elengedsz", ero: "Tűz", fajl: "w15.json", fordul: "szombaton fordul holdsötétre" },
+  { szam: 16, datum: "2027. április 5–11.", szin: "zöld", fazis: "újhold", ige: "kimondod", ero: "Levegő", fajl: "w16.json", fordul: "vasárnap fordul növőre" },
+  { szam: 17, datum: "2027. április 12–18.", szin: "zöld", fazis: "növő", ige: "hozzáadsz", ero: "Föld", fajl: "w17.json", fordul: "vasárnap fordul teliholdra" },
+  { szam: 18, datum: "2027. április 19–25.", szin: "zöld", fazis: "telihold", ige: "rálátsz", ero: "Közép", fajl: "w18.json", fordul: "vasárnap fordul fogyóra" },
   { szam: 19, datum: "2027. április 26. – május 2.", szin: "zöld", fazis: "fogyó", ige: "elengedsz", ero: "Tűz", unnep: "Május 1.", unnepige: "továbbadod: egy tanú", unnepfajl: "h04.json" },
   { szam: 20, datum: "2027. május 3–9.", szin: "zöld", fazis: "újhold", ige: "kimondod", ero: "Levegő", fajl: "w20.json" },
   { szam: 21, datum: "2027. május 10–16.", szin: "zöld", fazis: "növő", ige: "hozzáadsz", ero: "Föld", fajl: "w21.json" },
-  { szam: 22, datum: "2027. május 17–23.", szin: "zöld", fazis: "telihold", ige: "rálátsz", ero: "Közép", fajl: "w22.json" },
-  { szam: 23, datum: "2027. május 24–30.", szin: "zöld", fazis: "fogyó", ige: "elengedsz", ero: "Tűz", fajl: "w23.json" },
-  { szam: 24, datum: "2027. május 31. – június 6.", szin: "zöld", fazis: "holdsötét", ige: "elhallgatsz", ero: "Víz", fajl: "w24.json" },
-  { szam: 25, datum: "2027. június 7–13.", szin: "zöld", fazis: "növő", ige: "hozzáadsz", ero: "Föld", fajl: "w25.json" },
-  { szam: 26, datum: "2027. június 14–20.", szin: "zöld", fazis: "telihold", ige: "rálátsz", ero: "Közép", fajl: "w26.json" },
-  { szam: 27, datum: "2027. június 21–27.", szin: "piros", fazis: "fogyó", ige: "elengedsz", ero: "Tűz", unnep: "Nyári napforduló", unnepige: "továbbadod: erő", unnepfajl: "h05.json" },
-  { szam: 28, datum: "2027. június 28. – július 4.", szin: "piros", fazis: "holdsötét", ige: "elhallgatsz", ero: "Víz", fajl: "g-het28.json" },
-  { szam: 29, datum: "2027. július 5–11.", szin: "piros", fazis: "növő", ige: "hozzáadsz", ero: "Föld", fajl: "w29.json" },
-  { szam: 30, datum: "2027. július 12–18.", szin: "piros", fazis: "telihold", ige: "rálátsz", ero: "Közép", fajl: "g-het30.json" },
-  { szam: 31, datum: "2027. július 19–25.", szin: "piros", fazis: "fogyó", ige: "elengedsz", ero: "Tűz", fajl: "w31.json" },
-  { szam: 32, datum: "2027. július 26. – augusztus 1.", szin: "piros", fazis: "holdsötét", ige: "elhallgatsz", ero: "Víz", fajl: "w32.json" },
-  { szam: 33, datum: "2027. augusztus 2–8.", szin: "piros", fazis: "növő", ige: "hozzáadsz", ero: "Föld", fajl: "w33.json" },
-  { szam: 34, datum: "2027. augusztus 9–15.", szin: "piros", fazis: "növő", ige: "hozzáadsz", ero: "Föld", unnep: "Nagyboldogasszony", unnepige: "továbbadod: a vonal", unnepfajl: "h06.json" },
-  { szam: 35, datum: "2027. augusztus 16–22.", szin: "piros", fazis: "fogyó", ige: "elengedsz", ero: "Tűz", fajl: "w35.json" },
-  { szam: 36, datum: "2027. augusztus 23–29.", szin: "piros", fazis: "fogyó", ige: "elengedsz", ero: "Tűz", fajl: "w36.json" },
-  { szam: 37, datum: "2027. augusztus 30. – szeptember 5.", szin: "piros", fazis: "újhold", ige: "kimondod", ero: "Levegő", fajl: "w37.json" },
-  { szam: 38, datum: "2027. szeptember 6–12.", szin: "piros", fazis: "növő", ige: "hozzáadsz", ero: "Föld", fajl: "w38.json" },
-  { szam: 39, datum: "2027. szeptember 13–19.", szin: "piros", fazis: "telihold", ige: "rálátsz", ero: "Közép", fajl: "w39.json" },
+  { szam: 22, datum: "2027. május 17–23.", szin: "zöld", fazis: "telihold", ige: "rálátsz", ero: "Közép", fajl: "w22.json", fordul: "kedden fordul teliholdra" },
+  { szam: 23, datum: "2027. május 24–30.", szin: "zöld", fazis: "fogyó", ige: "elengedsz", ero: "Tűz", fajl: "w23.json", fordul: "kedden fordul fogyóra" },
+  { szam: 24, datum: "2027. május 31. – június 6.", szin: "zöld", fazis: "holdsötét", ige: "elhallgatsz", ero: "Víz", fajl: "w24.json", fordul: "kedden fordul holdsötétre" },
+  { szam: 25, datum: "2027. június 7–13.", szin: "zöld", fazis: "növő", ige: "hozzáadsz", ero: "Föld", fajl: "w25.json", fordul: "szerdán fordul növőre" },
+  { szam: 26, datum: "2027. június 14–20.", szin: "zöld", fazis: "telihold", ige: "rálátsz", ero: "Közép", fajl: "w26.json", fordul: "szerdán fordul teliholdra" },
+  { szam: 27, datum: "2027. június 21–27.", szin: "piros", fazis: "fogyó", ige: "elengedsz", ero: "Tűz", unnep: "Nyári napforduló", unnepige: "továbbadod: erő", unnepfajl: "h05.json", fordul: "szerdán fordul fogyóra" },
+  { szam: 28, datum: "2027. június 28. – július 4.", szin: "piros", fazis: "holdsötét", ige: "elhallgatsz", ero: "Víz", fajl: "g-het28.json", fordul: "csütörtökön fordul holdsötétre" },
+  { szam: 29, datum: "2027. július 5–11.", szin: "piros", fazis: "növő", ige: "hozzáadsz", ero: "Föld", fajl: "w29.json", fordul: "csütörtökön fordul növőre" },
+  { szam: 30, datum: "2027. július 12–18.", szin: "piros", fazis: "telihold", ige: "rálátsz", ero: "Közép", fajl: "g-het30.json", fordul: "csütörtökön fordul teliholdra" },
+  { szam: 31, datum: "2027. július 19–25.", szin: "piros", fazis: "fogyó", ige: "elengedsz", ero: "Tűz", fajl: "w31.json", fordul: "pénteken fordul fogyóra" },
+  { szam: 32, datum: "2027. július 26. – augusztus 1.", szin: "piros", fazis: "fogyó", ige: "elengedsz", ero: "Tűz", fajl: "w32.json", fordul: "pénteken fordul holdsötétre" },
+  { szam: 33, datum: "2027. augusztus 2–8.", szin: "piros", fazis: "holdsötét", ige: "elhallgatsz", ero: "Víz", fajl: "w33.json", fordul: "pénteken fordul növőre" },
+  { szam: 34, datum: "2027. augusztus 9–15.", szin: "piros", fazis: "növő", ige: "hozzáadsz", ero: "Föld", unnep: "Nagyboldogasszony", unnepige: "továbbadod: a vonal", unnepfajl: "h06.json", fordul: "szombaton fordul teliholdra" },
+  { szam: 35, datum: "2027. augusztus 16–22.", szin: "piros", fazis: "telihold", ige: "rálátsz", ero: "Közép", fajl: "w35.json", fordul: "szombaton fordul fogyóra" },
+  { szam: 36, datum: "2027. augusztus 23–29.", szin: "piros", fazis: "fogyó", ige: "elengedsz", ero: "Tűz", fajl: "w36.json", fordul: "szombaton fordul holdsötétre" },
+  { szam: 37, datum: "2027. augusztus 30. – szeptember 5.", szin: "piros", fazis: "újhold", ige: "kimondod", ero: "Levegő", fajl: "w37.json", fordul: "szombaton fordul növőre" },
+  { szam: 38, datum: "2027. szeptember 6–12.", szin: "piros", fazis: "növő", ige: "hozzáadsz", ero: "Föld", fajl: "w38.json", fordul: "vasárnap fordul teliholdra" },
+  { szam: 39, datum: "2027. szeptember 13–19.", szin: "piros", fazis: "telihold", ige: "rálátsz", ero: "Közép", fajl: "w39.json", fordul: "vasárnap fordul fogyóra" },
   { szam: 40, datum: "2027. szeptember 20–26.", szin: "fehér", fazis: "fogyó", ige: "elengedsz", ero: "Tűz", unnep: "Őszi napéjegyenlőség", unnepige: "továbbadod: a gombolyag", unnepfajl: "h07.json" },
   { szam: 41, datum: "2027. szeptember 27. – október 3.", szin: "fehér", fazis: "újhold", ige: "kimondod", ero: "Levegő", fajl: "w41.json" },
   { szam: 42, datum: "2027. október 4–10.", szin: "fehér", fazis: "növő", ige: "hozzáadsz", ero: "Föld", fajl: "w42.json" },
   { szam: 43, datum: "2027. október 11–17.", szin: "fehér", fazis: "telihold", ige: "rálátsz", ero: "Közép", fajl: "w43.json" },
-  { szam: 44, datum: "2027. október 18–24.", szin: "fehér", fazis: "fogyó", ige: "elengedsz", ero: "Tűz", fajl: "w44.json" },
-  { szam: 45, datum: "2027. október 25–31.", szin: "fehér", fazis: "holdsötét", ige: "elhallgatsz", ero: "Víz", fajl: "w45.json" },
-  { szam: 46, datum: "2027. november 1–7.", szin: "fehér", fazis: "növő", ige: "hozzáadsz", ero: "Föld", unnep: "November 1.", unnepige: "továbbadod: ami megmaradt", unnepfajl: "h08.json" },
-  { szam: 47, datum: "2027. november 8–14.", szin: "fehér", fazis: "telihold", ige: "rálátsz", ero: "Közép", fajl: "g-het47.json" },
-  { szam: 48, datum: "2027. november 15–21.", szin: "fehér", fazis: "fogyó", ige: "elengedsz", ero: "Tűz", fajl: "w48.json" },
-  { szam: 49, datum: "2027. november 22–28.", szin: "fehér", fazis: "holdsötét", ige: "elhallgatsz", ero: "Víz", fajl: "w49.json" },
+  { szam: 44, datum: "2027. október 18–24.", szin: "fehér", fazis: "fogyó", ige: "elengedsz", ero: "Tűz", fajl: "w44.json", fordul: "kedden fordul fogyóra" },
+  { szam: 45, datum: "2027. október 25–31.", szin: "fehér", fazis: "holdsötét", ige: "elhallgatsz", ero: "Víz", fajl: "w45.json", fordul: "kedden fordul holdsötétre" },
+  { szam: 46, datum: "2027. november 1–7.", szin: "fehér", fazis: "növő", ige: "hozzáadsz", ero: "Föld", unnep: "November 1.", unnepige: "továbbadod: ami megmaradt", unnepfajl: "h08.json", fordul: "kedden fordul növőre" },
+  { szam: 47, datum: "2027. november 8–14.", szin: "fehér", fazis: "telihold", ige: "rálátsz", ero: "Közép", fajl: "g-het47.json", fordul: "szerdán fordul teliholdra" },
+  { szam: 48, datum: "2027. november 15–21.", szin: "fehér", fazis: "fogyó", ige: "elengedsz", ero: "Tűz", fajl: "w48.json", fordul: "szerdán fordul fogyóra" },
+  { szam: 49, datum: "2027. november 22–28.", szin: "fehér", fazis: "holdsötét", ige: "elhallgatsz", ero: "Víz", fajl: "w49.json", fordul: "szerdán fordul holdsötétre" },
 ];
 
 (function(){
+  /* A negyed szine es az evszak kepei ugyanabbol a 'szin' mezobol jonnek. */
+  var NEGYED = {
+    "fekete": { slug:"fekete", evszak:"tel"    },
+    "zöld":   { slug:"zold",   evszak:"tavasz" },
+    "piros":  { slug:"piros",  evszak:"nyar"   },
+    "fehér":  { slug:"feher",  evszak:"osz"    }
+  };
+  function negyed(szin){ return NEGYED[szin] || NEGYED["fekete"]; }
+
+  /* A fazis sajat holdkepe: hold-<evszak>-<fazis>.jpg. Ha meg nincs meg,
+     visszaesik az evszak fejlecsavjara. */
+  var FAZIS = { "holdsötét":"holdsotet", "újhold":"ujhold", "növő":"novo",
+                "telihold":"telihold", "fogyó":"fogyo" };
+  /* Magyarul: 'fogyo hold' jo, 'telihold hold' nem. */
+  var FORDULAS = {
+    "növőre":     "A hét második felében már gyűjthetsz: egy aprósággal többet, mint eddig.",
+    "teliholdra": "A hét második felében ne tegyél hozzá semmit. Nézd meg, mi lett belőle.",
+    "fogyóra":    "A hét második felében engedj el valamit a saját gyakorlatodból is. Kevesebb is elég.",
+    "holdsötétre":"A hét vége már a csendé. Hagyd abba, és ne pótold."
+  };
+  function fordulasSzoveg(f){
+    if (!f) return "";
+    for (var k in FORDULAS) if (f.indexOf(k) > -1) return FORDULAS[k];
+    return "";
+  }
+
+  var FAZISNEV = { "holdsötét":"holdsötét", "újhold":"újhold", "növő":"növő hold",
+                   "telihold":"telihold", "fogyó":"fogyó hold" };
+  function holdKep(h){
+    var n = negyed(h.szin), f = FAZIS[h.fazis];
+    var tartalek = "../img/kor/fejlec-" + n.evszak + ".jpg";
+    if (!f) return '<img class="fejsav" alt="" src="' + tartalek + '">';
+    return '<img class="holdkep" alt="" src="../img/kor/hold-' + n.evszak + '-' + f + '.jpg"' +
+           ' onerror="this.onerror=null;this.className=\'fejsav\';this.src=\'' + tartalek + '\'">';
+  }
+
   var kapu  = document.getElementById("kapu");
   var mezo  = document.getElementById("jelszo");
   var gomb  = document.getElementById("belep");
@@ -240,10 +336,32 @@ var HETEK = [
     return new TextDecoder().decode(sima);
   }
 
+  var FORDULAS_LAP =
+    '<h2>A fordulások ritmusa</h2>' +
+    '<p class="ige">a hét fázisai és a fordulás napja</p>' +
+    '<p>A hold nem a naptárhoz igazodik. Hét nap alatt sokszor átfordul, és ilyenkor ' +
+      'a hét eleje meg a vége nem egészen ugyanarról szól.</p>' +
+    '<p>Nézd meg a dátum alatt, melyik nap a fordulás. Addig a hét fázisában vagy, és azt ' +
+      'gyakorlod, ami ott le van írva. Attól a naptól már a következő felé tartasz, és ennyi ' +
+      'elég: ugyanazt csinálod, csak halkabban.</p>' +
+    '<p>Nem kell újrakezdened semmit, és nem kell két gyakorlatot vinned egy héten. ' +
+      'A fordulás nem megszakítja a hetet, hanem megmutatja, merre megy tovább.</p>' +
+    '<h3>A négy fordulásirány</h3>' +
+    '<ul>' +
+      '<li><strong>növőre fordul</strong> — ' + FORDULAS["növőre"] + '</li>' +
+      '<li><strong>teliholdra fordul</strong> — ' + FORDULAS["teliholdra"] + '</li>' +
+      '<li><strong>fogyóra fordul</strong> — ' + FORDULAS["fogyóra"] + '</li>' +
+      '<li><strong>holdsötétre fordul</strong> — ' + FORDULAS["holdsötétre"] + '</li>' +
+    '</ul>' +
+    '<p>A tíz olyan héten, ahol a hold végig egy fázisban marad, ez a sor nem jelenik meg. ' +
+      'Akkor a hét maga is egyben van.</p>';
+
   function hetekKi(){
     lista.innerHTML = "";
+    document.body.className = "negyed-" + negyed((HETEK[0]||{}).szin).slug;
     HETEK.forEach(function(h){
       var li = document.createElement("li");
+      li.className = "n-" + negyed(h.szin).slug;
       var b  = document.createElement("button");
       b.type = "button"; b.className = "nyit";
       var cim = h.unnep ? h.unnep
@@ -263,6 +381,15 @@ var HETEK = [
     var bv = document.getElementById("bevez");
     bv.hidden = false;
     Array.prototype.forEach.call(bv.querySelectorAll("button"), function(g){
+      if (g.id === "fordulasgomb") {
+        g.onclick = function(){
+          lecke.className = "negyed-fekete";
+          lecke.innerHTML = FORDULAS_LAP;
+          lista.hidden = true; document.getElementById("bevez").hidden = true;
+          lecke.hidden = false; vissza.hidden = false; window.scrollTo(0,0);
+        };
+        return;
+      }
       g.onclick = function(){
         leckeKi({ szam: 0, datum: g.getAttribute("data-cim"), fajl: g.getAttribute("data-fajl") });
       };
@@ -296,7 +423,13 @@ var HETEK = [
 
   async function leckeKi(h){
     try {
-      var fej = h.szam ? ('<p class="fejlec">' + h.szam + '. hét · ' + h.datum + '</p>') : '';
+      var n = negyed(h.szin);
+      lecke.className = h.szam ? ("negyed-" + n.slug) : "negyed-fekete";
+      var sav = h.szam ? holdKep(h) : '';
+      var fej = h.szam
+        ? ('<p class="fejlec">' + h.szam + '. hét · ' + h.datum + ' · ' + (FAZISNEV[h.fazis] || h.fazis) + '</p>' +
+            (h.fordul ? '<p class="fordul">a hold ezen a héten ' + h.fordul + '</p>' : '') + sav)
+        : '';
       var resz = [];
       if (h.unnepfajl) {
         resz.push(await nyit(h.unnepfajl, KULCS));
@@ -304,7 +437,9 @@ var HETEK = [
                   h.fazis + ' — ' + h.ero + ' — ' + h.ige + '</p>'); }
       }
       if (h.fajl) { resz.push(await nyit(h.fajl, KULCS)); }
-      lecke.innerHTML = fej + resz.join("\n");
+      var zaro = h.fordul ? fordulasSzoveg(h.fordul) : "";
+      lecke.innerHTML = fej + resz.join("\n") +
+        (zaro ? '<p class="fordulzaro">' + zaro + '</p>' : '');
       hangotRak(lecke, h);
       lista.hidden = true; document.getElementById("bevez").hidden = true;
       lecke.hidden = false; vissza.hidden = false;
@@ -354,7 +489,7 @@ var HETEK = [
     try { mentett = sessionStorage.getItem("ikana-kulcs"); } catch (e) {}
     if (!mentett) return;
     try {
-      await nyit(HETEK[0].fajl, mentett);
+      await nyit("f00.json", mentett);
       KULCS = mentett; kapu.hidden = true; hetekKi();
     } catch (e) {
       try { sessionStorage.removeItem("ikana-kulcs"); } catch (e2) {}
