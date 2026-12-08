@@ -59,7 +59,8 @@ for h in A["hetek"]:
         ud  = datetime.date.fromisoformat(u["nap"])
         nap = "%s %d., %s" % (ROVIDHO[ud.month-1], ud.day, NAPNEV[ud.weekday()])
         if u.get("ora"): nap += ", " + u["ora"]
-        t += ', unnep: "%s", unnepnap: "%s"' % (u["nev"], nap)
+        t += ', unnep: "%s", unnepnap: "%s", unnepiso: "%s", unnepnyit: "%s"' % (
+             u["nev"], nap, u["nap"], u["kuldes"])
         if u["nev"] in UNNEP:
             t += ', unnepige: "%s", unnepfajl: "%s"' % UNNEP[u["nev"]]
     t += ', fajl: "w%02d.json", fordul: "%s" }' % (n, ford)
