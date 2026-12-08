@@ -95,6 +95,17 @@ button[disabled]{opacity:.55;cursor:default}
   mix-blend-mode:multiply}
 @media (max-width:560px){#lecke .holdkep{width:68%}}
 #lecke .agacska{display:block;height:20px;margin:16px auto;mix-blend-mode:multiply}
+#lecke .kortabla{margin:2.6rem 0 1.4rem;padding:0 0 10px;
+  border-bottom:1px solid var(--vonal);text-align:center;
+  font:400 .74rem/1.4 var(--szoveg);letter-spacing:.26em;text-transform:uppercase;
+  color:var(--szin)}
+#lecke .kortabla:first-child{margin-top:.6rem}
+#lecke .kortabla span{display:block;margin-top:7px;font-size:.84rem;letter-spacing:.04em;
+  text-transform:none;font-style:italic;color:var(--halvany)}
+/* A napkör a negyed színét viszi, mert a negyedek határa maga a nyolc ünnep.
+   A holdkör halvány — kék csak akkor lesz, ha az a hét épp a Közép hete. */
+#lecke .kortabla.holdkor{color:var(--halvany)}
+#lecke.kozep .kortabla.holdkor{color:var(--kozep)}
 #lecke .fordulzaro{margin:2rem 0 0;padding:16px 22px;background:var(--panel);
   border-left:4px solid var(--szin);font-style:italic;font-size:.97rem}
 #lecke .fordul{text-align:center;font:400 .8rem/1.6 var(--szoveg);font-style:italic;
@@ -443,9 +454,13 @@ var HETEK = [
         : sav;
       var resz = [];
       if (h.unnepfajl) {
+        /* Ket kulon kor. A napkor a datumhoz van kotve, a holdkor mozog. */
+        resz.push('<p class="kortabla napkor">A napkör<span>' + h.unnep + '</span></p>');
         resz.push(await nyit(h.unnepfajl, KULCS));
-        if (h.fajl) { resz.push('<hr class="valt"><p class="fejlec">Ezen a héten a hold: ' +
-                  h.fazis + ' — ' + h.ero + ' — ' + h.ige + '</p>'); }
+        if (h.fajl) {
+          resz.push('<p class="kortabla holdkor">A holdkör<span>' +
+                    (FAZISNEV[h.fazis] || h.fazis) + ' · ' + h.ige + ' · ' + h.ero + '</span></p>');
+        }
       }
       if (h.fajl) { resz.push(await nyit(h.fajl, KULCS)); }
       var zaro = h.fordul ? fordulasSzoveg(h.fordul) : "";
