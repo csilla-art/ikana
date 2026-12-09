@@ -42,6 +42,41 @@
 @font-face{font-family:'Spectral';font-style:italic;font-weight:400;font-display:swap;src:url('f/spectral-latin-ext-400-italic.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url('f/ibm-plex-mono-latin-500-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url('f/ibm-plex-mono-latin-ext-500-normal.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+/* ---- csatlakozas / fizetes ---- */
+.csatlakozas{margin:34px 0 0;padding:30px 26px 26px;text-align:center;
+  background:var(--card);border:1px solid rgba(217,178,103,.26);border-radius:4px}
+.csatlakozas .disz{display:block;color:var(--brass);opacity:.65;letter-spacing:.5em;font-size:.8rem;margin:0 0 16px}
+.cs-fej{font:400 .72rem/1 var(--mono);letter-spacing:.3em;text-transform:uppercase;color:var(--brass);margin:0 0 14px}
+.cs-ar{margin:0 0 6px;font-family:var(--display)}
+.cs-ar strong{font-size:2.1rem;font-weight:400;color:var(--ink);letter-spacing:.01em}
+.cs-ar span{display:block;font-size:.95rem;color:var(--muted);margin-top:4px}
+.cs-mod{margin:16px auto 22px;max-width:30rem;color:var(--muted);font-size:.95rem}
+.cs-ket{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin:0 0 20px}
+.cs-kartya{flex:1 1 220px;max-width:280px;padding:20px 16px;border:1px solid var(--rule);border-radius:3px}
+.cs-cim{margin:0 0 14px;font:400 .68rem/1 var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+.cs-gomb{display:inline-block;padding:13px 30px;border-radius:3px;background:var(--brass);color:#102e28;
+  text-decoration:none;font:400 1rem/1 var(--display);letter-spacing:.02em;transition:opacity .15s}
+.cs-gomb:hover{opacity:.86}
+.cs-qr{margin:0}
+.cs-qr img{width:168px;height:168px;background:#fff;padding:9px;border-radius:3px}
+.cs-ap{margin:12px 0 0;font-size:.85rem;line-height:1.55;color:var(--muted)}
+.cs-szamla{margin:0;padding-top:18px;border-top:1px solid var(--rule);
+  font-size:.88rem;line-height:1.6;color:var(--muted)}
+@media (max-width:560px){ .cs-ket{flex-direction:column;align-items:center} }
+
+.cs-arak{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin:4px 0 20px}
+.cs-opcio{flex:1 1 180px;max-width:230px;padding:18px 14px;border:1px solid var(--rule);border-radius:3px}
+.cs-opcim{margin:0 0 10px;font:400 .66rem/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--brass)}
+.cs-osszeg{margin:0;font-family:var(--display);color:var(--ink)}
+.cs-osszeg strong{font-size:1.85rem;font-weight:400;letter-spacing:.01em}
+.cs-osszeg span{font-size:1rem;color:var(--muted);margin-left:2px}
+.cs-alatt{margin:7px 0 0;font-size:.85rem;color:var(--muted)}
+@media (max-width:560px){ .cs-arak{flex-direction:column;align-items:center} }
+
+.cs-opcio:first-child{border-color:rgba(217,178,103,.45)}
+.cs-jel{margin:10px 0 0;font:400 .62rem/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;
+  color:var(--brass);opacity:.9}
 </style>
 
 <style>
@@ -451,6 +486,37 @@ a.entry:hover h3,a.entry:focus-visible h3{color:var(--plum)}
     <p>Minden lecke egy dologgal foglalkozik, és mindegyik mellett ott van, honnan való: melyik kötetből, melyik évből, melyik oldalról. Tizenkét holdkör van benne, mert a gyűjtésekben a kezdés mindig valamihez képest történik, és a régi feljegyzések ezt a rendet őrzik. Ez logikus misztika, nem misztikus logika: a legvalószínűbb, levezethető alapoktól indul, és visz egyre beljebb.</p>
     <p>Megmutatja, mi van leírva, és utána te döntöd el, mit kezdesz vele. Visszavisz önmagadhoz: a saját energiáidhoz, abba a jelenlétbe, amiben itt és most élsz. <strong>Hogy az erődnek ne csak a tudatában, hanem a birtokában is légy.</strong></p>
     <p class="startdate"><strong>2026. december 21-én, a téli napfordulón nyílik meg</strong><span id="nyitas-hatra"></span> — és onnantól megy tovább, ahogy az év fordul. Nem az elején kezdesz: amikor belépsz, ott kapcsolódsz be, ahol a kör éppen jár. Ötvenkét hét, egy teljes fordulat, a következő téli napfordulóig.</p>
+<div class="csatlakozas" id="csatlakozas">
+  <span class="disz" aria-hidden="true">&#10086; &#10087; &#10086;</span>
+  <p class="cs-fej">Csatlakozás</p>
+  <div class="cs-arak">
+    <div class="cs-opcio">
+      <p class="cs-opcim">Egy összegben</p>
+      <p class="cs-osszeg"><strong data-ar-egyben>— Ft</strong></p>
+      <p class="cs-alatt">az egész évre, egyszer</p>
+      <p class="cs-jel">ez a kedvezőbb</p>
+    </div>
+    <div class="cs-opcio">
+      <p class="cs-opcim">Havonta</p>
+      <p class="cs-osszeg"><strong data-ar-havi>— Ft</strong><span>/hó</span></p>
+      <p class="cs-alatt">tizenkét hónapon át</p>
+    </div>
+  </div>
+  <p class="cs-mod">Te választasz. Ugyanazt kapod mind a két módon — az egész évet, az első naptól. Aki egyben fizet, kevesebbet fizet összesen; a havi részlet bizalmon alapul, és nem vonok le semmit automatikusan.</p>
+  <div class="cs-ket">
+    <div class="cs-kartya">
+      <p class="cs-cim">Telefonról</p>
+      <p><a class="cs-gomb" href="#" data-fizetlink>Fizetek most</a></p>
+      <p class="cs-ap">Megnyílik a banki fizetés. Egy koppintás.</p>
+    </div>
+    <div class="cs-kartya">
+      <p class="cs-cim">Gépről</p>
+      <p class="cs-qr"><img src="img/fizetes-qr.png" alt="Fizetési QR-kód" width="180" height="180" loading="lazy" data-qr></p>
+      <p class="cs-ap">Olvasd be a bankod alkalmazásával. Az összeg már ki van töltve.</p>
+    </div>
+  </div>
+  <p class="cs-szamla">A számlát utána küldöm e-mailben. Amint megérkezett a fizetés, kapod a belépési jelszót és a linket.</p>
+</div>
 <form class="signup" id="ikana-signup" novalidate>
   <p class="hp" hidden aria-hidden="true"><label>Hagyd üresen: <input name="website" tabindex="-1" autocomplete="off"></label></p>
   <span class="disz" aria-hidden="true">&#10086; &#10087; &#10086;</span>

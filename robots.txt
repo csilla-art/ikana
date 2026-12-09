@@ -1,4 +1,6 @@
 User-agent: *
 Disallow: /zart/
+Disallow: /rendszer/
+Disallow: /unnepkor/
 
-Sitemap: https://csilla-art.github.io/ikana/
+Sitemap: https://ikana.hu/sitemap.xml
