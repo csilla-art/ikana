@@ -17,7 +17,7 @@
 <figure class="banner"><picture><source type="image/webp" srcset="../img/f1-640.webp 640w, ../img/f1-1024.webp 1024w" sizes="(max-width: 680px) calc(100vw - 2.4rem), 40rem"><img src="../img/f1-1024.jpg" alt="Téli napforduló — A nap, amin a legkevesebb jut ránk" width="1024" height="576" decoding="async" loading="lazy"></picture></figure>
 
 <h1>A nap, amin a legkevesebb jut ránk</h1>
-<div class="hangsav"><span class="ikon">&#9654;</span><span class="cim">Hallgasd meg az ünnepi bevezetőt és a meditációkat</span><span class="sav"><i></i></span></div>
+<div class="hangsav" data-hang="../hang/dec21-avideoszove.mp3"><button class="gomb" type="button" aria-label="Lejátszás">&#9654;</button><span class="kozep"><span class="cim">Az ünnepi bevezető — hallgasd meg</span><span class="sav"><i></i></span></span><span class="ido">--:--</span></div>
 <p>December 21-én este 21 óra 49 perckor fordul a Nap. Ez az év leghosszabb éjszakája és legrövidebb nappala, és másnaptól már — alig észrevehetően, pár perccel — hosszabbodnak a nappalok. Ez már megtörténik, nem kell hozzá tenned semmit.</p>
 <p>A leghosszabb éjszaka nem azzal kezdődik, hogy sötét lesz. Azzal kezdődik, hogy délután négykor már fel kell kapcsolni a villanyt, és az ember azon kapja magát, hogy fáradt, pedig nem csinált semmit.</p>
 <p>Ez nem hiba. Minden élő döntött már valamit erről: a fa elengedte a levelét, a föld alá húzódott, ami tudott, és ami fent maradt, az is lassabban lélegzik. Csak mi akarunk ugyanannyit teljesíteni decemberben, mint június végén.</p>
@@ -86,4 +86,26 @@
   <a href="../">vissza az Ikana oldalára</a>
 </div>
 
-</div></body></html>
+</div>
+<script>
+document.querySelectorAll('.hangsav').forEach(function(sav){
+  var a=new Audio(), be=false, g=sav.querySelector('.gomb'),
+      s=sav.querySelector('.sav'), i=sav.querySelector('.sav i'), t=sav.querySelector('.ido');
+  a.preload='none'; a.src=sav.dataset.hang;
+  function p(x){ if(!isFinite(x)) return '--:--';
+    var m=Math.floor(x/60), mp=Math.floor(x%60); return m+':'+(mp<10?'0':'')+mp; }
+  a.addEventListener('loadedmetadata',function(){ t.textContent=p(a.duration); });
+  a.addEventListener('timeupdate',function(){
+    if(a.duration){ i.style.width=(a.currentTime/a.duration*100)+'%'; t.textContent=p(a.duration-a.currentTime); } });
+  a.addEventListener('ended',function(){ g.innerHTML='&#9654;'; i.style.width='0'; });
+  a.addEventListener('error',function(){ t.textContent='hiba'; });
+  g.addEventListener('click',function(){
+    document.querySelectorAll('.hangsav').forEach(function(m){ if(m!==sav&&m._a&&!m._a.paused){ m._a.pause(); m.querySelector('.gomb').innerHTML='&#9654;'; } });
+    if(a.paused){ a.play(); g.innerHTML='&#10073;&#10073;'; } else { a.pause(); g.innerHTML='&#9654;'; } });
+  s.addEventListener('click',function(e){
+    if(!a.duration) return; var r=s.getBoundingClientRect();
+    a.currentTime=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*a.duration; });
+  sav._a=a;
+});
+</script>
+</body></html>
