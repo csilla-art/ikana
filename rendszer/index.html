@@ -607,9 +607,15 @@ var LANC = [
     return li;
   }
 
+  /* Tanitoi nezet: a ?tanito=1 linkkel az egesz lanc latszik, hetre bontas nelkul.
+     Ez csak Csilláé — a tanuloknak kuldott linkben nincs benne. */
+  function tanitoE(){
+    try { return new URLSearchParams(location.search).get("tanito") === "1"; } catch (e) { return false; }
+  }
+
   async function lancKi(){
     lista.innerHTML = "";
-    var most = aktualisHet();
+    var most = tanitoE() ? 49 : aktualisHet();
 
     /* a szinek es a szakaszok kiosztasa vegigmegy a lancon, de nem rajzol */
     var szin = SZINEK[0], i = -1, szakasz = null, leckek = [];
@@ -622,7 +628,9 @@ var LANC = [
 
     var fej = document.createElement("li");
     fej.className = "holtartasz";
-    fej.innerHTML = (most < 1
+    if (tanitoE()) { fej.innerHTML = '<strong>Tanítói nézet.</strong> Minden lecke nyitva. ' +
+        'A tanulók linkjében ez nincs benne.'; }
+    else fej.innerHTML = (most < 1
       ? '<strong>A tanítás csütörtökönként nyílik.</strong> Az első lecke ' +
         datumRagosan(nyitasNapja(1)) + '.'
       : (most >= 49
@@ -678,6 +686,7 @@ var LANC = [
       var li = document.createElement("li");
       li.className = "korabbisav";
       var d = document.createElement("details");
+      if (tanitoE()) d.open = true;
       var sum = document.createElement("summary");
       sum.textContent = korabbi.length === 1
         ? "a korábbi lecke" : "a korábbi " + korabbi.length + " lecke";
