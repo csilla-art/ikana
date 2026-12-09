@@ -3,4 +3,4 @@ Disallow: /zart/
 Disallow: /rendszer/
 Disallow: /unnepkor/
 
-Sitemap: https://ikana.hu/sitemap.xml
+Sitemap: https://csilla-art.github.io/ikana/sitemap.xml

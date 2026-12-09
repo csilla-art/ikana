@@ -18,19 +18,19 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ikana — írások a női vonalról</title>
-<meta name="description" content="Negyvenkilenc heti lecke nőknek, az évkör nyolc állomására építve. Minden tétel mellett ott van, honnan van: néprajzi gyűjtés, oldalszámmal. Indulás 2026. december 21.">
-<link rel="canonical" href="https://ikana.hu/">
+<meta name="description" content="Ötvenkét heti lecke nőknek, az évkör nyolc állomására építve. Minden tétel mellett ott van, honnan van: néprajzi gyűjtés, oldalszámmal. Indulás 2026. december 21.">
+<link rel="canonical" href="https://csilla-art.github.io/ikana/">
 <meta name="theme-color" content="#102e28">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ikana">
 <meta property="og:locale" content="hu_HU">
 <meta property="og:title" content="Ikana — írások a női vonalról">
-<meta property="og:description" content="Negyvenkilenc heti lecke nőknek, az évkör nyolc állomására építve. Minden tétel mellett ott van, honnan van: néprajzi gyűjtés, oldalszámmal. Indulás 2026. december 21.">
-<meta property="og:url" content="https://ikana.hu/">
-<meta property="og:image" content="https://ikana.hu/og.jpg">
+<meta property="og:description" content="Ötvenkét heti lecke nőknek, az évkör nyolc állomására építve. Minden tétel mellett ott van, honnan van: néprajzi gyűjtés, oldalszámmal. Indulás 2026. december 21.">
+<meta property="og:url" content="https://csilla-art.github.io/ikana/">
+<meta property="og:image" content="https://csilla-art.github.io/ikana/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Nő ül egy erdei patak partján, fölötte az Ikana felirat">
+<meta property="og:image:alt" content="Nő ül egy stégen a tóparton, fölötte az Ikana felirat">
 <meta name="twitter:card" content="summary_large_image">
 
 <style>
@@ -42,6 +42,45 @@
 @font-face{font-family:'Spectral';font-style:italic;font-weight:400;font-display:swap;src:url('f/spectral-latin-ext-400-italic.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url('f/ibm-plex-mono-latin-500-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url('f/ibm-plex-mono-latin-ext-500-normal.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+/* ---- csatlakozas / fizetes ---- */
+.csatlakozas{margin:34px 0 0;padding:30px 26px 26px;text-align:center;
+  background:var(--card);border:1px solid rgba(217,178,103,.26);border-radius:4px}
+.csatlakozas .disz{display:block;color:var(--brass);opacity:.65;letter-spacing:.5em;font-size:.8rem;margin:0 0 16px}
+.cs-fej{font:400 .72rem/1 var(--mono);letter-spacing:.3em;text-transform:uppercase;color:var(--brass);margin:0 0 14px}
+.cs-ar{margin:0 0 6px;font-family:var(--display)}
+.cs-ar strong{font-size:2.1rem;font-weight:400;color:var(--ink);letter-spacing:.01em}
+.cs-ar span{display:block;font-size:.95rem;color:var(--muted);margin-top:4px}
+.cs-mod{margin:16px auto 22px;max-width:30rem;color:var(--muted);font-size:.95rem}
+.cs-ket{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin:0 0 20px}
+.cs-kartya{flex:1 1 220px;max-width:280px;padding:20px 16px;border:1px solid var(--rule);border-radius:3px}
+.cs-cim{margin:0 0 14px;font:400 .68rem/1 var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+.cs-gomb{display:inline-block;padding:13px 30px;border-radius:3px;background:var(--brass);color:#102e28;
+  text-decoration:none;font:400 1rem/1 var(--display);letter-spacing:.02em;transition:opacity .15s}
+.cs-gomb:hover{opacity:.86}
+.cs-qr{margin:0}
+.cs-qr img{width:168px;height:168px;background:#fff;padding:9px;border-radius:3px}
+.cs-ap{margin:12px 0 0;font-size:.85rem;line-height:1.55;color:var(--muted)}
+.cs-szamla{margin:0;padding-top:18px;border-top:1px solid var(--rule);
+  font-size:.88rem;line-height:1.6;color:var(--muted)}
+@media (max-width:560px){ .cs-ket{flex-direction:column;align-items:center} }
+
+.cs-arak{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin:4px 0 20px}
+.cs-opcio{flex:1 1 180px;max-width:230px;padding:18px 14px;border:1px solid var(--rule);border-radius:3px}
+.cs-opcim{margin:0 0 10px;font:400 .66rem/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--brass)}
+.cs-osszeg{margin:0;font-family:var(--display);color:var(--ink)}
+.cs-osszeg strong{font-size:1.85rem;font-weight:400;letter-spacing:.01em}
+.cs-osszeg span{font-size:1rem;color:var(--muted);margin-left:2px}
+.cs-alatt{margin:7px 0 0;font-size:.85rem;color:var(--muted)}
+@media (max-width:560px){ .cs-arak{flex-direction:column;align-items:center} }
+
+.cs-opcio:first-child{border-color:rgba(217,178,103,.45)}
+.cs-jel{margin:10px 0 0;font:400 .62rem/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;
+  color:var(--brass);opacity:.9}
+
+/* az urlapmezok is a lap betujet vigyek, ne Arialt */
+input, select, textarea, button{font-family:inherit}
+.signup input, .signup button{font-family:var(--display)}
 </style>
 
 <style>
@@ -70,9 +109,9 @@ a{color:inherit}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"WebSite","@id":"https://ikana.hu/#site","url":"https://ikana.hu/","name":"Ikana","inLanguage":"hu-HU","description":"Írások a női vonalról, néprajzi forrásokkal.","publisher":{"@id":"https://ikana.hu/#person"}},
-{"@type":"Person","@id":"https://ikana.hu/#person","name":"Farkas Csilla"},
-{"@type":"Course","@id":"https://ikana.hu/#course","name":"Ikana — negyvenkilenc hét","description":"Negyvenkilenc heti lecke az évkör nyolc állomására építve. Minden héten egy lecke és egy gyakorlat. Hanganyag, sétálva hallgatható.","inLanguage":"hu-HU","url":"https://ikana.hu/#tanfolyam","provider":{"@id":"https://ikana.hu/#person"},
+{"@type":"WebSite","@id":"https://csilla-art.github.io/ikana/#site","url":"https://csilla-art.github.io/ikana/","name":"Ikana","inLanguage":"hu-HU","description":"Írások a női vonalról, néprajzi forrásokkal.","publisher":{"@id":"https://csilla-art.github.io/ikana/#person"}},
+{"@type":"Person","@id":"https://csilla-art.github.io/ikana/#person","name":"Farkas Csilla"},
+{"@type":"Course","@id":"https://csilla-art.github.io/ikana/#course","name":"Ikana — Öt irány felé fordulva","description":"Ötvenkét heti lecke az évkör nyolc állomására építve, a téli napfordulótól a következő téli napfordulóig. Minden héten egy lecke és egy gyakorlat. Hanganyag, sétálva hallgatható.","inLanguage":"hu-HU","url":"https://csilla-art.github.io/ikana/#tanfolyam","provider":{"@id":"https://csilla-art.github.io/ikana/#person"},
  "hasCourseInstance":{"@type":"CourseInstance","courseMode":"online","startDate":"2026-12-21","courseWorkload":"PT49W","inLanguage":"hu-HU"}}
 ]}
 </script>
@@ -109,8 +148,8 @@ a{color:inherit}
 .heroimg figcaption{max-width:40rem;margin:0 auto;padding:9px 20px 0;font:400 .76rem/1.6 var(--mono);color:var(--muted)}
 </style>
 <figure class="heroimg">
-  <picture><source type="image/avif" srcset="img/patak-no-480.avif 480w, img/patak-no-800.avif 800w, img/patak-no-1280.avif 1280w" sizes="100vw"><source type="image/webp" srcset="img/patak-no-480.webp 480w, img/patak-no-800.webp 800w, img/patak-no-1280.webp 1280w" sizes="100vw"><img src="img/patak-no-1280.jpg" alt="Nő ül egy erdei patak partján, lábát a vízbe lógatva, mögötte búzatábla" width="1280" height="715" decoding="async" fetchpriority="high"></picture>
-  <figcaption>Egy patak, nyár elején.</figcaption>
+  <picture><source type="image/webp" srcset="img/steg-no-480.webp 480w, img/steg-no-800.webp 800w, img/steg-no-1280.webp 1280w" sizes="100vw"><img src="img/steg-no-1280.jpg" alt="Nő ül egy stégen a tóparton, a vízbe lógatja a lábát" width="1280" height="1707" fetchpriority="high" decoding="async"></picture>
+  <figcaption>Egy tó, nyár derekán.</figcaption>
 </figure>
 
 <style>
@@ -301,7 +340,7 @@ a.entry:hover h3,a.entry:focus-visible h3{color:var(--plum)}
 
   <div class="cetli" style="--rot:-1.6deg">
     <span class="tape"></span>
-    <span class="cet-line">Az indokolt nem nem döntés. Ajánlat.</span>
+    <span class="cet-line">Az indokolt nem: nem döntés. Ajánlat.</span>
     <a class="cet-go" href="irasok/magyarazod">az írásban &rarr;</a>
   </div>
 
@@ -332,35 +371,35 @@ a.entry:hover h3,a.entry:focus-visible h3{color:var(--plum)}
 <figure class="evk-fig"><picture><source type="image/avif" srcset="img/evkor-teritek-480.avif 480w, img/evkor-teritek-800.avif 800w, img/evkor-teritek-1280.avif 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><source type="image/webp" srcset="img/evkor-teritek-480.webp 480w, img/evkor-teritek-800.webp 800w, img/evkor-teritek-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><img src="img/evkor-teritek-1280.jpg" alt="Az évkör nyolc szakasza mohán kirakva: tavaszi virágok, nyári füvek, őszi levelek és makk, téli fenyő, középen gyertya" width="1280" height="714" loading="lazy" decoding="async"></picture><figcaption>Az egész év egyszerre, kirakva.</figcaption></figure>
 <p class="evk-rule">Mindegyiknél két változat van. <b>Az egy mozdulat</b> a mérték: elfér öt percben, egyedül is megy, és az kell hozzá, ami már a házban van. <b>A szertartás</b> a bővebb változat, ha van rá idő vagy ember — de nem ez a mérték, és nem marad el semmi nélküle.</p>
 <div class="evk-honnan">
-<p><span class="evk-l">Honnan van ez a nyolc nap</span>Ötnél néprajzi gyűjtés áll mögötte: Gyertyaszentelő, a májusfa, Szent Iván, Nagyboldogasszony és Mindenszentek. Mindegyik alatt ott van, melyik kötetben és melyik fejezetben olvasható. Három nap — a téli napforduló és a két napéjegyenlőség — csillagászati dátum, és a hozzá kötött gyakorlat az Ikana rendszeréből való. Alatta ez is ki van írva.</p>
+<p><span class="evk-l">Honnan van ez a nyolc nap</span>Ötnél néprajzi gyűjtés áll mögötte: Gyertyaszentelő, a májusfa, Szent Iván, Nagyboldogasszony és Mindenszentek. Mindegyik alatt ott van, melyik kötetben és melyik fejezetben olvasható. Három nap — a téli napforduló és a két napéjegyenlőség — csillagászati dátum. Kettőnél azóta a gyakorlatnak is lett forrása: a téli tűz és a tavaszi gyümölcségetés a rábaközi tudók hagyatékából való. Vagyis amit a magunkénak hittünk, azt előttünk is csinálták, csak több emberrel és nagyobb tűzzel. Az őszi elszámolás marad az Ikana rendszeréből, és ez is oda van írva. Alatta mindegyiknél látszik, melyik melyik.</p>
 <p>Erre a vidékre is ráépült a keresztény naptár, mint mindenhova: a nyári napforduló tüze például Keresztelő Szent János napjára, június 24-ére került. Hogy a régi mégis jobban megmaradt a Rábaközben, annak földrajzi oka van. A Hanságban nem volt állandó vízfolyás — a medrüket vesztő folyók feltöltötték a mélyedéseket, és csapadékosabb időben négyszáz négyzetkilométer víz is összeállt, úszó szigetekkel. A <em>hany</em> finnugor szó, és eredetileg lápot jelentett.</p>
 <p>Az első összefüggő lecsapolási terv 1762-ből van. A nagy árvizek 1785–86-ban érték el a tetőpontot, a három vármegye 1790-ben mérte fel a mocsarat, Kecskés Károly 1831-ben újra, a teljes kiszárítás pedig csak 1972-ben fejeződött be. Addig ez a vidék járhatatlan volt. Aki el akart bújni, el tudott — és a néprajzi gyűjtések java ezelőtt készült.</p>
 <p class="zar">Ez a magyarázat következtetés, nem gyűjtött adat, és így is írom le. A dátumok viszont ellenőrizhetők, és ennyi elég ahhoz, hogy utánanézz.</p>
 </div>
 <details class="kq evk"><summary><span class="evk-d">dec. 21.</span> Téli napforduló <span class="evk-v">· kiválasztod</span></summary>
 <figure class="evk-fig"><picture><source type="image/avif" srcset="img/teli-gyertya-480.avif 480w, img/teli-gyertya-800.avif 800w, img/teli-gyertya-1280.avif 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><source type="image/webp" srcset="img/teli-gyertya-480.webp 480w, img/teli-gyertya-800.webp 800w, img/teli-gyertya-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><img src="img/teli-gyertya-1280.jpg" alt="Méhviaszgyertya és hegyikristály havas fatörzsön, hóval lepett fenyves" width="1280" height="714" loading="lazy" decoding="async"></picture><figcaption>December 21.</figcaption></figure>
-<p class="evk-r"><span class="evk-l">Mit kapsz</span>a tavalyi körből azt, ami megmaradt. Ha most kezded, semmit — az is rendben van.</p><p class="evk-r"><span class="evk-l">Az egy mozdulat</span>írj fel egy papírra <b>egy</b> dolgot. Olyat, ami egy évig tart, és amiről most nem tudod, sikerül-e. Tedd el a papírt oda, ahol egy év múlva megtalálod.</p><div class="evk-sz"><p class="evk-r"><span class="evk-l">A szertartás</span><span class="evk-opt">ha van rá idő vagy ember</span>tűz vagy gyertya napnyugtakor. Mindenki mond egy dolgot, ami az évben véget ért — csak a tényt. Hajnalban a régit elengeded, és <b>újat gyújtasz</b>: arccal keletnek mindenki mond egyet, amit átvisz. Aki végig akarja ülni az éjszakát, megteheti, de nem ez a mérték.</p></div><p class="evk-r evk-q"><span class="evk-l">A kérdés</span>melyik az, amiről egész évben beszélni fogsz — és melyik az, amit csinálni fogsz?</p><p class="evk-r"><span class="evk-l">Mit adsz tovább</span>egy név, leírva.</p><p class="evk-r evk-src"><span class="evk-l">Honnan van</span>A nap csillagászati: a téli napforduló. A magyar népi kalendárium ezen a tájon Lucához (dec. 13.) és karácsonyhoz köti a jóslást és a tiltásokat. Az itt leírt gyakorlat az Ikana rendszeréből való.</p></details>
-<details class="kq evk"><summary><span class="evk-d">febr. 2.</span> A törvény ünnepe <span class="evk-v">· megnevezed</span></summary>
+<p class="evk-r"><span class="evk-l">Mit kapsz</span>a tavalyi körből azt, ami megmaradt. Ha most kezded, semmit — az is rendben van.</p><p class="evk-r"><span class="evk-l">A tanítás</span>A régiek ezen az estén kioltották a ház régi tüzeit, és újat gyújtottak — a végén még a jószágot is áthajtották a tűzön, mert az volt a vagyonuk. Neked most nincs tehened: van egy papírod egy mondattal, és azt viszed át. A mozdulat megmaradt, csak elfért egy gyertyatartóban.</p><p class="evk-r"><span class="evk-l">Az egy mozdulat</span>írj fel egy papírra <b>egy</b> dolgot. Olyat, ami egy évig tart, és amiről most nem tudod, sikerül-e. Tedd el a papírt oda, ahol egy év múlva megtalálod.</p><div class="evk-sz"><p class="evk-r"><span class="evk-l">A szertartás</span><span class="evk-opt">ha van rá idő vagy ember</span>tűz vagy gyertya napnyugtakor. Mindenki mond egy dolgot, ami az évben véget ért — csak a tényt. Hajnalban a régit elengeded, és <b>újat gyújtasz</b>: arccal keletnek mindenki mond egyet, amit átvisz. Aki végig akarja ülni az éjszakát, megteheti, de nem ez a mérték.</p></div><p class="evk-r evk-q"><span class="evk-l">A kérdés</span>melyik az, amiről egész évben beszélni fogsz — és melyik az, amit csinálni fogsz?</p><p class="evk-r"><span class="evk-l">Mit adsz tovább</span>egy név, leírva.</p><p class="evk-r"><span class="evk-l">Kitekintés</span>Az azték naptárban ötvenkét évenként kioltották a birodalom <b>összes</b> tüzét, a templomiakat és a házi tűzhelyeket is; kisöpörték az utcákat, és kidobták a régi főzőedényeket. Aztán egyetlen új tüzet gyújtottak, és futók vitték szét, hogy minden házban abból gyúljon újra. A gael Beltane-on ugyanez: a ház tüzeit eloltották, és a közös tűzről gyújtották meg.</p><p class="evk-r evk-src"><span class="evk-l">Honnan van</span>A nap csillagászati: a téli napforduló. A magyar népi kalendárium ezen a tájon Lucához (dec. 13.) és karácsonyhoz köti a jóslást és a tiltásokat. A régi tűz eloltása és az új meggyújtása a rábaközi tudók hagyatékából való, a Vas-oru künvből; a hagyomány írásba foglalója Máté Imre. Az egy mozdulat, vagyis a papír az egy dologgal, az Ikana rendszeréből.</p></details>
+<details class="kq evk"><summary><span class="evk-d">febr. 2.</span> Fény ünnepe <span class="evk-v">· megnevezed</span></summary>
 <figure class="evk-fig"><picture><source type="image/avif" srcset="img/hovirag-480.avif 480w, img/hovirag-800.avif 800w, img/hovirag-1280.avif 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><source type="image/webp" srcset="img/hovirag-480.webp 480w, img/hovirag-800.webp 800w, img/hovirag-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><img src="img/hovirag-1280.jpg" alt="Hóvirágok, hegyikristály és zsályacsomó olvadó hóban" width="1280" height="714" loading="lazy" decoding="async"></picture><figcaption>Február 2.</figcaption></figure>
-<p class="evk-r"><span class="evk-l">Mit kapsz</span>a papírt a névvel.</p><p class="evk-r"><span class="evk-l">Az egy mozdulat</span>írj le három szabályt, ami szerint a házadban éltek, és amit soha nem mondott ki senki. Mindegyik mellé írd oda, kitől van. Aztán húzd alá azt az egyet, amelyik az utadban áll.</p><div class="evk-sz"><p class="evk-r"><span class="evk-l">A szertartás</span><span class="evk-opt">ha van rá idő vagy ember</span>egy gyertya, amit erre az egy célra teszel el — olyan, ami majd akkor ég, amikor baj van. Felolvasod hangosan azokat a szabályokat, amelyek mellé nem a te neved került. Nem döntesz róluk semmit. A végén <b>elvetsz egy magot cserépbe</b>, és a gyertyát elteszed.</p></div><p class="evk-r evk-q"><span class="evk-l">A kérdés</span>melyik az a szabály, ami szerint élsz, és amiről soha nem kérdezted meg, hogy kitől van?</p><p class="evk-r"><span class="evk-l">Mit adsz tovább</span>a mag, cserépben.</p><p class="evk-r evk-src"><span class="evk-l">Honnan van</span>Gyertyaszentelő Boldogasszony. A szentelt gyertya a bölcsőtől a koporsóig elkísérte az embert, és vihar ellen is meggyújtották. A Hanság és a Fertő vidékén, Bőn és Osliban a haldokló ágyát szentelt gyertyával kerülték körül: a fény mutatja az utat, a füst távol tartja a gonoszt. <em>Magyar Néprajz VII., Február 2.</em></p></details>
+<p class="evk-r"><span class="evk-l">Mit kapsz</span>a papírt a névvel.</p><p class="evk-r"><span class="evk-l">A tanítás</span>Minden házban van három szabály, amit soha senki nem mondott ki hangosan, mégis eszerint éltek. „Nálunk nem beszélünk a pénzről.” Ezek törvények, csak nincs rájuk papír, és nincs, aki aláírta volna őket. A gyertya megvilágítja őket, a kimondás pedig eldönti, melyik marad.</p><p class="evk-r"><span class="evk-l">Az egy mozdulat</span>írj le három szabályt, ami szerint a házadban éltek, és amit soha nem mondott ki senki. Mindegyik mellé írd oda, kitől van. Aztán húzd alá azt az egyet, amelyik az utadban áll.</p><div class="evk-sz"><p class="evk-r"><span class="evk-l">A szertartás</span><span class="evk-opt">ha van rá idő vagy ember</span>egy gyertya, amit erre az egy célra teszel el — olyan, ami majd akkor ég, amikor baj van. Felolvasod hangosan azokat a szabályokat, amelyek mellé nem a te neved került. Nem döntesz róluk semmit. A végén <b>elvetsz egy magot cserépbe</b>, és a gyertyát elteszed.</p></div><p class="evk-r evk-q"><span class="evk-l">A kérdés</span>melyik az a szabály, ami szerint élsz, és amiről soha nem kérdezted meg, hogy kitől van?</p><p class="evk-r"><span class="evk-l">Mit adsz tovább</span>a mag, cserépben.</p><p class="evk-r"><span class="evk-l">Kitekintés</span>Február 2. fél Európában a gyertya napja — a katolikus rendben ezen a napon szenteltek méhviasz gyertyát az egész évre, és abból vittek haza a hívek; gyertyás körmenetről már a nyolcadik századból van adat. A fény tehát nem rábaközi különlegesség. A törvény viszont az: azt a réteget eddig csak ebben a hagyatékban találtuk meg.</p><p class="evk-r evk-src"><span class="evk-l">Honnan van</span>Gyertyaszentelő Boldogasszony. A szentelt gyertya a bölcsőtől a koporsóig elkísérte az embert, és vihar ellen is meggyújtották. A Hanság és a Fertő vidékén, Bőn és Osliban a haldokló ágyát szentelt gyertyával kerülték körül: a fény mutatja az utat, a füst távol tartja a gonoszt. <em>Magyar Néprajz VII., Február 2.</em></p></details>
 <details class="kq evk"><summary><span class="evk-d">márc. 20.</span> Tavaszi napéjegyenlőség <span class="evk-v">· helyet adsz</span></summary>
 <figure class="evk-fig"><picture><source type="image/avif" srcset="img/barka-tal-480.avif 480w, img/barka-tal-800.avif 800w, img/barka-tal-1280.avif 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><source type="image/webp" srcset="img/barka-tal-480.webp 480w, img/barka-tal-800.webp 800w, img/barka-tal-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><img src="img/barka-tal-1280.jpg" alt="Agyagtál, barkás ág, zöld és rózsakvarc mohán" width="1280" height="714" loading="lazy" decoding="async"></picture><figcaption>Március 20.</figcaption></figure>
-<p class="evk-r"><span class="evk-l">Mit kapsz</span>a magot, és az aláhúzott szabályt.</p><p class="evk-r"><span class="evk-l">Az egy mozdulat</span>nevezz meg egy dolgot, amit abbahagysz, hogy a tiédnek helye legyen. Ne azt, ami rossz — azt, ami jó, de nem fér el. Írd a papír hátuljára.</p><div class="evk-sz"><p class="evk-r"><span class="evk-l">A szertartás</span><span class="evk-opt">ha van rá idő vagy ember</span>olts, ha van hozzá fád; ha nincs, vess el valamit cserépbe. Elégetsz valamit a tavalyi eltett készletből — amit ősszel elraktál, az itt elfogy. Egy cetlire ráírod, mit oltasz magadra idén, és a cetli a cserép alá kerül. Egy év múlva vedd elő.</p></div><p class="evk-r evk-q"><span class="evk-l">A kérdés</span>mit vagy hajlandó elveszíteni érte?</p><p class="evk-r"><span class="evk-l">Mit adsz tovább</span>a hely.</p><p class="evk-r evk-src"><span class="evk-l">Honnan van</span>A nap csillagászati: a tavaszi napéjegyenlőség. A népi kalendárium Gergelyt (márc. 12.) és a Sándor–József–Benedek napokat (márc. 18–21.) jelöli, az oltás és a vetés hagyománya ezekhez kötődik. Az itt leírt rend az Ikana rendszeréből való.</p></details>
+<p class="evk-r"><span class="evk-l">Mit kapsz</span>a magot, és az aláhúzott szabályt.</p><p class="evk-r"><span class="evk-l">A tanítás</span>Márciusban a tavalyi befőtt már nem kincs. Ott áll a polc végén, és minden évben ugyanaz történik vele: kinyitod, megnézed, visszateszed. A régiek ezt nem hagyták elhúzódni — volt rá egy nap, amikor eldőlt, és ettől az egész polc rendbe jött. Ez az a nap.</p><p class="evk-r"><span class="evk-l">Az egy mozdulat</span>nevezz meg egy dolgot, amit abbahagysz, hogy a tiédnek helye legyen. Ne azt, ami rossz — azt, ami jó, de nem fér el. Írd a papír hátuljára.</p><div class="evk-sz"><p class="evk-r"><span class="evk-l">A szertartás</span><span class="evk-opt">ha van rá idő vagy ember</span>olts, ha van hozzá fád; ha nincs, vess el valamit cserépbe. Elégetsz valamit a tavalyi eltett készletből — amit ősszel elraktál, az itt elfogy. Egy cetlire ráírod, mit oltasz magadra idén, és a cetli a cserép alá kerül. Egy év múlva vedd elő.</p></div><p class="evk-r evk-q"><span class="evk-l">A kérdés</span>mit vagy hajlandó elveszíteni érte?</p><p class="evk-r"><span class="evk-l">Mit adsz tovább</span>a hely.</p><p class="evk-r"><span class="evk-l">Kitekintés</span>Iránban és a környéken a tavaszi napéjegyenlőség az újév, a Nowrúz. A felkészülés hetekkel előbb kezdődik azzal, amit „megrázni a házat”-nak hívnak: kimossák a szőnyegeket, kipakolják a szekrényeket, a régi holmit kidobják vagy elajándékozzák. Az utolsó szerda estéjén pedig tüzet raknak az utcán, és átugrálják.</p><p class="evk-r evk-src"><span class="evk-l">Honnan van</span>A nap csillagászati: a tavaszi napéjegyenlőség. A népi kalendárium Gergelyt (márc. 12.) és a Sándor–József–Benedek napokat (márc. 18–21.) jelöli, az oltás és a vetés hagyománya ezekhez kötődik. A tavalyi eltett készlet elégetése a rábaközi tudók hagyatékából való, a Vas-oru künvből; a hagyomány írásba foglalója Máté Imre. Az egy mozdulat az Ikana rendszeréből.</p></details>
 <details class="kq evk"><summary><span class="evk-d">máj. 1.</span> Életfa ünnep <span class="evk-v">· kimondod</span></summary>
 <figure class="evk-fig"><picture><source type="image/avif" srcset="img/maj1-kor-480.avif 480w, img/maj1-kor-800.avif 800w, img/maj1-kor-1280.avif 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><source type="image/webp" srcset="img/maj1-kor-480.webp 480w, img/maj1-kor-800.webp 800w, img/maj1-kor-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><img src="img/maj1-kor-1280.jpg" alt="Nyírfa- és galagonyaágakból kirakott kör mohán, közepén agyagtál vízzel" width="1280" height="714" loading="lazy" decoding="async"></picture><figcaption>Május 1.</figcaption></figure>
-<p class="evk-r"><span class="evk-l">Mit kapsz</span>a helyet.</p><p class="evk-r"><span class="evk-l">Az egy mozdulat</span>mondd meg egy embernek, hogy mit csinálsz. Egy mondat elég. Ne kérj tőle semmit, és ne magyarázd meg.</p><div class="evk-sz"><p class="evk-r"><span class="evk-l">A szertartás</span><span class="evk-opt">ha van rá idő vagy ember</span>egy ág vagy kis fa, szalaggal és virággal, kitéve éjjelre. A népszokásban titokban hozták és világosig őrizték, és reggelre az egész falu látta, kinek áll fa. Egy hónap múlva leveszed — nem marad ott örökre, és nem lesz tőle semmi véglegesítve.</p></div><p class="evk-r evk-q"><span class="evk-l">A kérdés</span>kinek nem mondtad meg eddig, és mit gondolsz, mivel tartoznál neki, ha megmondanád?</p><p class="evk-r"><span class="evk-l">Mit adsz tovább</span>egy tanú.</p><p class="evk-r evk-src"><span class="evk-l">Honnan van</span>Májusfaállítás, a 15. századtól adatolva. Titokban vágták és hajnalra állították, és a fa a hónap végéig vagy pünkösdig maradt. A nyelvterület északi és nyugati részén — a Rábaközt is beleértve — pünkösdkor is állítottak májusfát, ezért errefelé a dátum maga sem egyértelmű. <em>Magyar Néprajzi Lexikon, „májusfa”; Magyar Néprajz VII., Május 1.</em></p></details>
+<p class="evk-r"><span class="evk-l">Mit kapsz</span>a helyet.</p><p class="evk-r"><span class="evk-l">A tanítás</span>A kimondásnak két formája van. Az egyik embernek szól, a másik a szélnek: a hagyományban ilyenkor kiáltották a szélbe, ami fájt. A második akkor jó, ha az első még nem megy — és attól még kimondtad.</p><p class="evk-r"><span class="evk-l">Az egy mozdulat</span>mondd meg egy embernek, hogy mit csinálsz. Egy mondat elég. Ne kérj tőle semmit, és ne magyarázd meg.</p><div class="evk-sz"><p class="evk-r"><span class="evk-l">A szertartás</span><span class="evk-opt">ha van rá idő vagy ember</span>egy ág vagy kis fa, szalaggal és virággal, kitéve éjjelre. A népszokásban titokban hozták és világosig őrizték, és reggelre az egész falu látta, kinek áll fa. Egy hónap múlva leveszed — nem marad ott örökre, és nem lesz tőle semmi véglegesítve.</p></div><p class="evk-r evk-q"><span class="evk-l">A kérdés</span>kinek nem mondtad meg eddig, és mit gondolsz, mivel tartoznál neki, ha megmondanád?</p><p class="evk-r"><span class="evk-l">Mit adsz tovább</span>egy tanú.</p><p class="evk-r"><span class="evk-l">Kitekintés</span>Május elseje Európa nagy részén a nyilvánosság ünnepe: a májusfa attól májusfa, hogy látszik. A gael szokásban a párok együtt ugrották át a tüzet, és ezzel mondták ki, hogy együtt vannak — papír nélkül, beszéd nélkül. Egy ugrás, és utána mindenki tudta.</p><p class="evk-r evk-src"><span class="evk-l">Honnan van</span>Májusfaállítás, a 15. századtól adatolva. Titokban vágták és hajnalra állították, és a fa a hónap végéig vagy pünkösdig maradt. A nyelvterület északi és nyugati részén — a Rábaközt is beleértve — pünkösdkor is állítottak májusfát, ezért errefelé a dátum maga sem egyértelmű. <em>Magyar Néprajzi Lexikon, „májusfa”; Magyar Néprajz VII., Május 1.</em></p></details>
 <details class="kq evk"><summary><span class="evk-d">jún. 21.</span> Ispiláng <span class="evk-v">· megállsz</span></summary>
 <figure class="evk-fig"><picture><source type="image/avif" srcset="img/nyari-ko-480.avif 480w, img/nyari-ko-800.avif 800w, img/nyari-ko-1280.avif 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><source type="image/webp" srcset="img/nyari-ko-480.webp 480w, img/nyari-ko-800.webp 800w, img/nyari-ko-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><img src="img/nyari-ko-1280.jpg" alt="Mezei kő gyógynövényekkel, vizestállal és citrinnel, nyári réten" width="1280" height="714" loading="lazy" decoding="async"></picture><figcaption>Június 21.</figcaption></figure>
-<p class="evk-r"><span class="evk-l">Mit kapsz</span>a tanút.</p><p class="evk-r"><span class="evk-l">Az egy mozdulat</span>ezen a napon <b>ne dolgozz rajta.</b> Ülj le valahova, ahol látod az eget, és nézd meg, mennyi van meg belőle. Ne javíts rajta semmit.</p><div class="evk-sz"><p class="evk-r"><span class="evk-l">A szertartás</span><span class="evk-opt">ha van rá idő vagy ember</span>tűz napnyugta után, akár egy bográcshely. Átlépni a parázson, vagy körbejárni — nem kell ugrálni. Amit átléptél, kimondod: egy dolgot, amit az év első felében végigvittél. Utána enni és maradni. Ez az egyetlen ünnep, amin nem dolgozunk magunkon.</p></div><p class="evk-r evk-q"><span class="evk-l">A kérdés</span>mi az, ami már megvan, és amit nem engedsz meg magadnak, hogy jónak láss?</p><p class="evk-r"><span class="evk-l">Mit adsz tovább</span>erő.</p><p class="evk-r evk-src"><span class="evk-l">Honnan van</span>Szent Iván-napi tűzgyújtás és tűzugrás, egészség- és szerelemvarázsló céllal. A hagyománykör a nyári napfordulóhoz tartozik, de a keresztény naptár Keresztelő Szent János napjához igazította, ezért a néphagyományban június 24-e a napja. Hiteles magyar adat a 16. századtól van rá. <em>Magyar Néprajzi Lexikon, „Szent Iván-i tűz”; Magyar Néprajz VII., Június 24.</em></p></details>
+<p class="evk-r"><span class="evk-l">Mit kapsz</span>a tanút.</p><p class="evk-r"><span class="evk-l">A tanítás</span>Ez az egyetlen hét az évben, amire nincs feladat kiírva, és a hagyatékban sem volt. A leghosszabb nap egyben a leglogikusabb munkanap, a régiek mégis pont ezen az estén raktak tüzet, amikor fényre a legkevésbé volt szükség. Az a tűz nem világítani volt ott.</p><p class="evk-r"><span class="evk-l">Az egy mozdulat</span>ezen a napon <b>ne dolgozz rajta.</b> Ülj le valahova, ahol látod az eget, és nézd meg, mennyi van meg belőle. Ne javíts rajta semmit.</p><div class="evk-sz"><p class="evk-r"><span class="evk-l">A szertartás</span><span class="evk-opt">ha van rá idő vagy ember</span>tűz napnyugta után, akár egy bográcshely. Átlépni a parázson, vagy körbejárni — nem kell ugrálni. Amit átléptél, kimondod: egy dolgot, amit az év első felében végigvittél. Utána enni és maradni. Ez az egyetlen ünnep, amin nem dolgozunk magunkon.</p></div><p class="evk-r evk-q"><span class="evk-l">A kérdés</span>mi az, ami már megvan, és amit nem engedsz meg magadnak, hogy jónak láss?</p><p class="evk-r"><span class="evk-l">Mit adsz tovább</span>erő.</p><p class="evk-r"><span class="evk-l">Kitekintés</span>A napforduló tüze Európa nagy részén megvan, és majdnem mindenhol Szent János napjához, június 24-éhez csúszott. Dániában Sankt Hans a neve, Spanyolországban, Horvátországban és a balti országokban át is ugrálják. Észtországban úgy tartották, hogy aki ezen az éjjelen nem gyújt tüzet, az hívja a tüzet a házára.</p><p class="evk-r evk-src"><span class="evk-l">Honnan van</span>Szent Iván-napi tűzgyújtás és tűzugrás, egészség- és szerelemvarázsló céllal. A hagyománykör a nyári napfordulóhoz tartozik, de a keresztény naptár Keresztelő Szent János napjához igazította, ezért a néphagyományban június 24-e a napja. Hiteles magyar adat a 16. századtól van rá. <em>Magyar Néprajzi Lexikon, „Szent Iván-i tűz”; Magyar Néprajz VII., Június 24.</em></p></details>
 <details class="kq evk"><summary><span class="evk-d">aug. 15.</span> Ikana ünnepe <span class="evk-v">· hátranézel</span></summary>
 <figure class="evk-fig"><picture><source type="image/avif" srcset="img/aug1-kenyer-480.avif 480w, img/aug1-kenyer-800.avif 800w, img/aug1-kenyer-1280.avif 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><source type="image/webp" srcset="img/aug1-kenyer-480.webp 480w, img/aug1-kenyer-800.webp 800w, img/aug1-kenyer-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><img src="img/aug1-kenyer-1280.jpg" alt="Búzakéve, megtört sötét kenyér, szeder és borostyánkő egy kövön, érett búzatábla előtt" width="1280" height="714" loading="lazy" decoding="async"></picture><figcaption>Augusztus 15.</figcaption></figure>
-<p class="evk-r"><span class="evk-l">Mit kapsz</span>az erőt.</p><p class="evk-r"><span class="evk-l">Az egy mozdulat</span>nevezz meg három asszonyt visszafelé — anyádat, az ő anyját, annak az anyját. Ha nem tudod a nevüket, azt mondd: <i>nem tudom a nevét.</i> Az is mondás. Aztán mondj egy dolgot, amit tőlük hozol, és egy dolgot, amit <b>nem</b> adsz tovább.</p><div class="evk-sz"><p class="evk-r"><span class="evk-l">A szertartás</span><span class="evk-opt">ha van rá idő vagy ember</span>szedj egy marék növényt a kertből vagy az útszélről — bármit, amit meg tudsz nevezni —, és kösd össze. A nevek kimondása után a csokor olyan helyre kerül, ahol látod, és ott marad, míg megszárad. Ha van lányod vagy unokád, az ő nevét is kimondod.</p></div><p class="evk-r evk-q"><span class="evk-l">A kérdés</span>kinek a dolgát viszed, amikor ezt csinálod?</p><p class="evk-r"><span class="evk-l">Mit adsz tovább</span>a vonal.</p><p class="evk-r evk-src"><span class="evk-l">Honnan van</span>Nagyboldogasszony. A század elején az egész magyar nyelvterületen élt a virágszentelés: gyógynövényt, mezei virágot és illatos füvet vittek áldásra, és a megszentelt füvet a koporsóba, a bölcsőbe vagy a ház alapjába tették. Augusztus 15-től szeptember 8-ig tart az az idő, amikor a hagyomány szerint a gyógyfüveket szedni kell. <em>Magyar Néprajz VII., Augusztus 15.</em></p></details>
-<details class="kq evk"><summary><span class="evk-d">szept. 22.</span> Őszi napéjegyenlőség <span class="evk-v">· elszámolsz</span></summary>
+<p class="evk-r"><span class="evk-l">Mit kapsz</span>az erőt.</p><p class="evk-r"><span class="evk-l">A tanítás</span>Három asszony visszafelé nagyjából száz év, és a legtöbb ember a másodiknál megakad. Ez a szakadás nem veled kezdődött: a férfiaknak megmaradt a vezetéknevük, az asszonyoké minden házasságnál eltűnt egy sor anyakönyvben. Aki kimondja, hogy <i>nem tudom a nevét</i>, az is csinált valamit — megnevezte a szakadás helyét.</p><p class="evk-r"><span class="evk-l">Az egy mozdulat</span>nevezz meg három asszonyt visszafelé — anyádat, az ő anyját, annak az anyját. Ha nem tudod a nevüket, azt mondd: <i>nem tudom a nevét.</i> Az is mondás. Aztán mondj egy dolgot, amit tőlük hozol, és egy dolgot, amit <b>nem</b> adsz tovább.</p><div class="evk-sz"><p class="evk-r"><span class="evk-l">A szertartás</span><span class="evk-opt">ha van rá idő vagy ember</span>szedj egy marék növényt a kertből vagy az útszélről — bármit, amit meg tudsz nevezni —, és kösd össze. A nevek kimondása után a csokor olyan helyre kerül, ahol látod, és ott marad, míg megszárad. Ha van lányod vagy unokád, az ő nevét is kimondod.</p></div><p class="evk-r evk-q"><span class="evk-l">A kérdés</span>kinek a dolgát viszed, amikor ezt csinálod?</p><p class="evk-r"><span class="evk-l">Mit adsz tovább</span>a vonal.</p><p class="evk-r"><span class="evk-l">Kitekintés</span>Augusztus 15. Közép-Európa nagy részén a növények napja: csokrot kötnek gyógynövényből, gabonából és védőnövényekből, és megszenteltetik — a szokás legalább a kilencedik század óta adatolt. A csokor nem dísz volt, hanem a téli patika. Német nyelvterületen az ezt követő harminc napot az Asszony harminc napjának hívták.</p><p class="evk-r evk-src"><span class="evk-l">Honnan van</span>Nagyboldogasszony. A század elején az egész magyar nyelvterületen élt a virágszentelés: gyógynövényt, mezei virágot és illatos füvet vittek áldásra, és a megszentelt füvet a koporsóba, a bölcsőbe vagy a ház alapjába tették. Augusztus 15-től szeptember 8-ig tart az az idő, amikor a hagyomány szerint a gyógyfüveket szedni kell. <em>Magyar Néprajz VII., Augusztus 15.</em></p></details>
+<details class="kq evk"><summary><span class="evk-d">szept. 23.</span> Őszi napéjegyenlőség <span class="evk-v">· elszámolsz</span></summary>
 <figure class="evk-fig"><picture><source type="image/avif" srcset="img/szept21-alma-480.avif 480w, img/szept21-alma-800.avif 800w, img/szept21-alma-1280.avif 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><source type="image/webp" srcset="img/szept21-alma-480.webp 480w, img/szept21-alma-800.webp 800w, img/szept21-alma-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><img src="img/szept21-alma-1280.jpg" alt="Kettévágott alma a magok csillagával, bodza és dió egy kövön, ködös gyümölcsösben" width="1280" height="714" loading="lazy" decoding="async"></picture><figcaption>Szeptember 22.</figcaption></figure>
-<p class="evk-r"><span class="evk-l">Mit kapsz</span>a vonalat.</p><p class="evk-r"><span class="evk-l">Az egy mozdulat</span>vedd elő a decemberi papírt, és olvasd el. Írd alá egy mondatban, hol áll. Három válasz lehet, és mind a három rendben van: <b>megvan</b>; <b>nem jött össze</b>; vagy <b>közben kiderült, hogy nem is azt akartad.</b></p><div class="evk-sz"><p class="evk-r"><span class="evk-l">A szertartás</span><span class="evk-opt">ha van rá idő vagy ember</span>a megszáradt augusztusi csokor a parázsra kerül. Eltesz valamit, ami eláll — befőtt, lekvár, egy üveg szárított tea —, egy adagot a télnek. És kimondod azt az egy dolgot, ami <b>készen van</b>, és amit letettél. Nem azt, ami rossz.</p></div><p class="evk-r evk-q"><span class="evk-l">A kérdés</span>mi az, ami készen van, és amit mégis magadnál tartasz, mert nem tudod, mi lesz nélküle?</p><p class="evk-r"><span class="evk-l">Mit adsz tovább</span>a gombolyag — vagyis az, ami tényleg megvan belőle.</p><p class="evk-r evk-src"><span class="evk-l">Honnan van</span>A nap csillagászati: az őszi napéjegyenlőség. A népi kalendárium Kisasszonyt (szept. 8.) és Szent Mihályt (szept. 29.) jelöli, a számadás és a betakarítás hagyománya ezekhez kötődik. Az itt leírt elszámolás az Ikana rendszeréből való.</p></details>
+<p class="evk-r"><span class="evk-l">Mit kapsz</span>a vonalat.</p><p class="evk-r"><span class="evk-l">A tanítás</span>Három válasz lehet, és mind a három rendben van, mert az év nem vizsga, hanem mérés. A legértékesebb a harmadik: <i>közben kiderült, hogy nem ezt akarom.</i> Aki ezt szeptemberben ki tudja mondani, az nyert egy évet.</p><p class="evk-r"><span class="evk-l">Az egy mozdulat</span>vedd elő a decemberi papírt, és olvasd el. Írd alá egy mondatban, hol áll. Három válasz lehet, és mind a három rendben van: <b>megvan</b>; <b>nem jött össze</b>; vagy <b>közben kiderült, hogy nem is azt akartad.</b></p><div class="evk-sz"><p class="evk-r"><span class="evk-l">A szertartás</span><span class="evk-opt">ha van rá idő vagy ember</span>a megszáradt augusztusi csokor a parázsra kerül. Eltesz valamit, ami eláll — befőtt, lekvár, egy üveg szárított tea —, egy adagot a télnek. És kimondod azt az egy dolgot, ami <b>készen van</b>, és amit letettél. Nem azt, ami rossz.</p></div><p class="evk-r evk-q"><span class="evk-l">A kérdés</span>mi az, ami készen van, és amit mégis magadnál tartasz, mert nem tudod, mi lesz nélküle?</p><p class="evk-r"><span class="evk-l">Mit adsz tovább</span>a gombolyag — vagyis az, ami tényleg megvan belőle.</p><p class="evk-r"><span class="evk-l">Kitekintés</span>Magyar területen ez nem jeles nap. Kelet-Ázsiában viszont az év egyik legnagyobb ünnepe: Kínában az őszközép ünnepe, Koreában Cshuszok. Ilyenkor hazautaznak, rendbe teszik az ősök sírját, és megterítenek nekik az új termésből. Az őszi elszámolás tehát nem a mi ötletünk — nálunk csak más napokra csúszott.</p><p class="evk-r evk-src"><span class="evk-l">Honnan van</span>A nap csillagászati: az őszi napéjegyenlőség. A népi kalendárium Kisasszonyt (szept. 8.) és Szent Mihályt (szept. 29.) jelöli, a számadás és a betakarítás hagyománya ezekhez kötődik. Az itt leírt elszámolás az Ikana rendszeréből való.</p></details>
 <details class="kq evk"><summary><span class="evk-d">nov. 1.</span> A küszöb ünnepe <span class="evk-v">· átviszed</span></summary>
 <figure class="evk-fig"><picture><source type="image/avif" srcset="img/kodos-gyertya-480.avif 480w, img/kodos-gyertya-800.avif 800w, img/kodos-gyertya-1280.avif 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><source type="image/webp" srcset="img/kodos-gyertya-480.webp 480w, img/kodos-gyertya-800.webp 800w, img/kodos-gyertya-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><img src="img/kodos-gyertya-1280.jpg" alt="Gyertya agyagtálban, ametiszt és obszidián mohás rönkön, ködös erdőben" width="1280" height="714" loading="lazy" decoding="async"></picture><figcaption>November 1.</figcaption></figure>
-<p class="evk-r"><span class="evk-l">Mit kapsz</span>a gombolyagot.</p><p class="evk-r"><span class="evk-l">Az egy mozdulat</span>nevezd meg, mi halt el belőle az év során, és mondd ki, hogy letetted. Gyújts egy gyertyát, és tedd az ablakba. Reggel fújd el.</p><div class="evk-sz"><p class="evk-r"><span class="evk-l">A szertartás</span><span class="evk-opt">ha van rá idő vagy ember</span>megterítesz egy helyet az asztalnál, és üresen hagyod: egy tányér, egy pohár. A gyertya a küszöbre vagy az ablakba kerül. Kimondod a nevét annak, akit hívsz — nem beszélsz hozzá, és nem várod, hogy válaszoljon. Aztán beszélsz róla a többieknek: nem a haláláról, hanem egy szokásáról. Reggel elmosod a tányért. <i>Ha friss a veszteség, ez nem kötelező — a gyertyát meggyújtani is ünnep.</i></p></div><p class="evk-r evk-q"><span class="evk-l">A kérdés</span>mi az, aminek a helyét nem jelölted meg soha?</p><p class="evk-r"><span class="evk-l">Mit adsz tovább</span>ami megmaradt.</p><p class="evk-r evk-src"><span class="evk-l">Honnan van</span>Mindenszentek. A néphit szerint ilyenkor hazalátogatnak a halottak, ezért sokfelé megterítettek nekik: kenyeret, sót és vizet tettek az asztalra. Gyertyát gyújtottak otthon is, ahány halottja van a családnak, annyit; Jászdózsán égve hagyták a lámpát, hogy a halottak széjjel tudjanak nézni. <em>Magyar Néprajz VII., November 1.</em></p></details>
+<p class="evk-r"><span class="evk-l">Mit kapsz</span>a gombolyagot.</p><p class="evk-r"><span class="evk-l">A tanítás</span>Az elfújás a lényeg. Nem azért gyújtod meg, hogy égjen tovább, hanem hogy legyen egy éjszaka, ameddig ég — ami egész évben ég, az már nem emlékezés, hanem teher. És nem csak emberre kell gondolni: elhalhat egy terv, egy barátság, egy elképzelés arról, hogy ki vagy.</p><p class="evk-r"><span class="evk-l">Az egy mozdulat</span>nevezd meg, mi halt el belőle az év során, és mondd ki, hogy letetted. Gyújts egy gyertyát, és tedd az ablakba. Reggel fújd el.</p><div class="evk-sz"><p class="evk-r"><span class="evk-l">A szertartás</span><span class="evk-opt">ha van rá idő vagy ember</span>megterítesz egy helyet az asztalnál, és üresen hagyod: egy tányér, egy pohár. A gyertya a küszöbre vagy az ablakba kerül. Kimondod a nevét annak, akit hívsz — nem beszélsz hozzá, és nem várod, hogy válaszoljon. Aztán beszélsz róla a többieknek: nem a haláláról, hanem egy szokásáról. Reggel elmosod a tányért. <i>Ha friss a veszteség, ez nem kötelező — a gyertyát meggyújtani is ünnep.</i></p></div><p class="evk-r evk-q"><span class="evk-l">A kérdés</span>mi az, aminek a helyét nem jelölted meg soha?</p><p class="evk-r"><span class="evk-l">Mit adsz tovább</span>ami megmaradt.</p><p class="evk-r"><span class="evk-l">Kitekintés</span>November elseje és másodika sok helyen a halottaké. Mexikóban házi oltárt állítanak, odateszik az elhunyt kedvenc ételét, és gyertyát gyújtanak, ami megmutatja neki az utat. Az ír és a skót hagyományban Samhain egyszerre volt az aratás vége és a halottak napja. Mindegyikben közös, hogy a halottaknak <b>idejük van</b>: jönnek, aztán mennek.</p><p class="evk-r evk-src"><span class="evk-l">Honnan van</span>Mindenszentek. A néphit szerint ilyenkor hazalátogatnak a halottak, ezért sokfelé megterítettek nekik: kenyeret, sót és vizet tettek az asztalra. Gyertyát gyújtottak otthon is, ahány halottja van a családnak, annyit; Jászdózsán égve hagyták a lámpát, hogy a halottak széjjel tudjanak nézni. <em>Magyar Néprajz VII., November 1.</em></p></details>
 <figure class="evk-kep evk-orso">
   <picture><source type="image/avif" srcset="img/orso-480.avif 480w, img/orso-800.avif 800w, img/orso-1280.avif 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><source type="image/webp" srcset="img/orso-480.webp 480w, img/orso-800.webp 800w, img/orso-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><img src="img/orso-1280.jpg" alt="Faorsó felgombolyított fonállal egy régi fa asztalon, mellette egy üres merített papír" width="1280" height="956" loading="lazy" decoding="async"></picture>
   <figcaption>Egy orsó és egy üres papír. Ennyi kell hozzá.</figcaption>
@@ -369,6 +408,7 @@ a.entry:hover h3,a.entry:focus-visible h3{color:var(--plum)}
 <p class="evk-megoszt">Ha ismersz valakit, akinek ez kellene, <button type="button" class="megoszt-gomb" data-cim="Az évkör — nyolc ünnep, forrásokkal">küldd tovább</button>.</p>
 <form class="signup evk-signup" novalidate>
   <p class="hp" hidden aria-hidden="true"><label>Hagyd üresen: <input name="website" tabindex="-1" autocomplete="off"></label></p>
+  <span class="disz" aria-hidden="true">&#10086; &#10087; &#10086;</span>
   <label for="su-email-evk">Elküldjem e-mailben, és szóljak minden ünnep előtt?</label>
   <div class="row">
     <input id="su-email-evk" type="email" name="email" required autocomplete="email" inputmode="email" placeholder="az e-mail-címed">
@@ -408,11 +448,12 @@ a.entry:hover h3,a.entry:focus-visible h3{color:var(--plum)}
 <details class="kq"><summary>Táltos vagy? Boszorkány vagy?</summary><p>Egyik sem, és nem is szeretném, ha így hívnának. Olyan vagyok, aki utánanéz.</p></details>
 <details class="kq"><summary>Van valami különleges képességed?</summary><p>Nincs olyan, amire hivatkoznék. Ha lenne, az sem tenné igazabbá azt, ami a könyvben áll.</p></details>
 <h3 class="k-cim">A tanfolyamról</h3>
-<details class="kq"><summary>Mi az, hogy negyvenkilenc lecke?</summary><p>Negyvenkilenc hét, hetente egy lecke, és mindegyikhez tartozik egy gyakorlat, amit abban a hétben meg lehet csinálni. Úgy van felépítve, mint egy létra: a fokain haladva jutsz egyre beljebb a saját belső utadon. A létra a téli napfordulón kezdődik, és az égi rendhez van kötve — nyolc ünnep és tizenkét újhold fűzi össze. Tanítás gyakorlat nélkül elszáll.</p></details>
-<details class="kq"><summary>Mikor indul? Lemaradok, ha most nem kezdem el?</summary><p><strong>A téli napfordulón indul, 2026. december 21-én, és évente egyszer.</strong> Mindenki ugyanakkor kezdi.</p><p>Ez nem szervezési döntés, hanem magából az anyagból következik. A negyvenkilenc hét a napfordulótól számolódik, nyolc ünnep és tizenkét újhold van benne, és minden lecke ahhoz a héthez tartozik, amelyikben vagy. Egy újholdas hetet nem lehet teliholdkor megcsinálni, mert akkor a lecke a saját tanítását cáfolná meg.</p><p><strong>Ha most lemaradsz róla, legközelebb jövőre kezdheted el.</strong> Addig viszont nem maradsz magadra: <strong>az évkör ingyenes, és azt bármikor elkezdheted</strong> — minden ünnep előtt egy héttel írok, és abból éppen azt látod, hogyan dolgozunk.</p></details>
+<details class="kq"><summary>Mi az, hogy ötvenkét lecke?</summary><p>Ötvenkét hét, hetente egy lecke, és mindegyikhez tartozik egy gyakorlat, amit abban a hétben meg lehet csinálni. Úgy van felépítve, mint egy létra: a fokain haladva jutsz egyre beljebb a saját belső utadon. A létra a téli napfordulón kezdődik, és a következő téli napfordulóig tart: egy teljes év, ahogy az égen megy. Nyolc ünnep és tizenkét újhold fűzi össze, és minden évben újra a valódi dátumokhoz igazodik. Tanítás gyakorlat nélkül elszáll.</p></details>
+<details class="kq"><summary>Mikor indul? Lemaradok, ha most nem kezdem el?</summary><p><strong>A téli napfordulón nyílik meg, 2026. december 21-én.</strong> De nem maradsz le róla: bármikor beléphetsz.</p><p>Ez nem szervezési döntés, hanem magából az anyagból következik. Az ötvenkét hét a napfordulótól számolódik a következő napfordulóig, nyolc ünnep és tizenkét újhold van benne, és minden lecke ahhoz a héthez tartozik, amelyikben vagy. Egy újholdas hetet nem lehet teliholdkor megcsinálni, mert akkor a lecke a saját tanítását cáfolná meg.</p><p><strong>Ezért amikor belépsz, ott kapcsolódsz be, ahol a kör éppen jár.</strong> Ha májusban jössz, a zöld negyed hetét kapod, nem az elsőt — a kör pedig fordul tovább, és a következő napfordulón ott leszel az elején is. Az ünnepek leckéi mindig egy nappal az ünnep előtt érkeznek, dátummal, hogy legyen időd készülni. Addig sem maradsz magadra: <strong>az évkör ingyenes, és azt bármikor elkezdheted</strong> — minden ünnep előtt egy héttel írok, és abból éppen azt látod, hogyan dolgozunk.</p></details>
 <details class="kq"><summary>Hogyan jutok hozzá a leckékhez?</summary><p>Regisztrálsz, és onnantól hetente érkezik egy levél a következő lecke linkjével. Nem kell semmit letöltened és nem kell semmilyen alkalmazás.</p></details>
 <details class="kq"><summary>Fizetnem kell, mielőtt bármit látnék?</summary><p>Nem. Az évkör ingyenes, és azonnal megkapod: a nyolc ünnep, mindegyik mellett a forrással. Utána minden ünnep előtt egy héttel írok egy levelet — mi jön, mit szerezz be hozzá, és hogyan hangolódj rá. Ebből pontosan látod, hogyan dolgozom, és utána döntöd el, kéred-e a többit.</p></details>
-<details class="kq"><summary>Mi van benne?</summary><p>A huszonnyolc napos kör, az évkör, gyógynövények, kövek, és végig történetek. Vezetett meditációk is tartoznak hozzá, nem csak írott leckék.</p></details>
+<details class="kq"><summary>Mi van benne?</summary><p><strong>Két kör fut egyszerre. Az egyik kint, a másik benned.</strong></p><p><strong>A világ köre: Öt irány felé fordulva</strong> — ötvenkét heti lecke, napfordulótól napfordulóig. Ez a naptárhoz kötődik: mindenki ugyanabban a hétben jár, mert az évszak és a hold mindenki fölött ugyanaz.</p><p><strong>A belső kör: Fonó</strong> — 7 × 7 rítusban. Ez nem a naptárat követi, hanem téged: azon a napon indul, amikor belelépsz. Hét szakaszban építi fel a saját rendszeredet — az alapoktól a huszonnyolc napos cikluson, az évkörön, a történeteken, a növényeken és a köveken át a saját rítusodig és a női vonaladig.</p><p>A kettő nem helyettesíti egymást. <strong>Az egyik az idő rendje körülötted, a másik a te belső rended</strong> — és együtt adják ki a teljes évet.</p><p><strong>Hetente két levelet kapsz:</strong> hétfőn a kör gyakorlatát, csütörtökön a Fonó tanítását. Ezen kívül évi nyolcszor, egy nappal az ünnep előtt, az ünnepi kapunyitót.</p><p>És végig hanganyag: vezetett meditációk és lépésmeditációk, nem csak írott leckék. Minden anyag mellett ott áll, honnan való.</p></details>
+<details class="kq"><summary>Férfi vagyok. Nekem való ez?</summary><p>Nőknek írtam, női dolgokról, és nem fogom másnak mondani. De senkit nem küldök el.</p><p><strong>Több férfi végigcsinálta már velem, és megértették.</strong> A nyolc ünnep, az évkör és a napi gyakorlatok ugyanúgy működnek. A ciklushoz kötött részek nem rólad szólnak — attól még olvashatók, és volt, akinek épp azok adták a legtöbbet, mert utána értette, mi történik a felesége vagy a lánya körül.</p></details>
 <details class="kq"><summary>Kell hinnem valamiben, hogy elvégezzem?</summary><p>Nem. Nem lesz fogadalom, nem lesz beavatás, és nem lesz semmi, amit alá kell írnod. A hagyomány istenéről és rendjéről szó lesz, de téged semmi nem kötelez.</p></details>
 <details class="kq"><summary>Mi van, ha egy héten nem érek rá?</summary><p>Akkor az a lecke megvár. Nem fogsz lemaradni semmiről, és nem lesz csoport, aki elhúz melletted.</p></details>
 <details class="kq"><summary>Kapok a végén papírt?</summary><p>Nem. Nem képesítés, és nem jogosít fel semmire. Ha valaki ilyet ígér, azt érdemes megkérdezni, hogy mire jogosít.</p></details>
@@ -430,16 +471,35 @@ a.entry:hover h3,a.entry:focus-visible h3{color:var(--plum)}
 .course figure{margin:0 0 26px;padding:0}
 .course figure img{display:block;width:100%;height:auto;border:1px solid var(--rule)}
 .course figure figcaption{font:400 .78rem/1.6 var(--mono);color:var(--muted);margin-top:9px}
+.ketkor{display:flex;gap:16px;flex-wrap:wrap;margin:4px 0 18px}
+.ketkor .kk{flex:1 1 240px;padding:18px 18px 4px;border:1px solid var(--rule);border-radius:3px;background:rgba(242,239,233,.025)}
+.ketkor .kk:first-child{border-color:rgba(217,178,103,.34)}
+.kk-cim{margin:0 0 9px!important;font:400 .66rem/1.5 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--brass)}
+.ketkor .kk p{font-size:.96rem}
+.kk-ritmus{padding:14px 0 18px;border-bottom:1px solid var(--rule)}
+@media (max-width:560px){ .ketkor{flex-direction:column} .ketkor .kk{flex:0 0 auto} }
 </style>
-<section class="course" id="tanfolyam" data-eyebrow="negyvenkilenc hét">
+<section class="course" id="tanfolyam" data-eyebrow="a tanfolyam">
   <div class="wrap">
     <figure>
       <picture><source type="image/avif" srcset="img/naplemente-fak-480.avif 480w, img/naplemente-fak-800.avif 800w, img/naplemente-fak-1280.avif 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><source type="image/webp" srcset="img/naplemente-fak-480.webp 480w, img/naplemente-fak-800.webp 800w, img/naplemente-fak-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><img src="img/naplemente-fak-1280.jpg" alt="Lemenő nap a fák között a láp fölött" loading="lazy" width="1280" height="733" decoding="async"></picture>
       <figcaption>A láp, napnyugtakor. Saját felvétel.</figcaption>
     </figure>
     <figure class="artfig"><picture><source type="image/avif" srcset="img/dec21-lap-480.avif 480w, img/dec21-lap-800.avif 800w, img/dec21-lap-1280.avif 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><source type="image/webp" srcset="img/dec21-lap-480.webp 480w, img/dec21-lap-800.webp 800w, img/dec21-lap-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><img src="img/dec21-lap-1280.jpg" alt="Kézzel írt lap egy asztalon: december 21., és egy dolog, amit végigviszek idén" width="1280" height="714" loading="lazy" decoding="async"></picture><figcaption>Elérhető: 2026. december 21-től.</figcaption></figure>
-<h2>A tanfolyam</h2>
-    <p>Negyvenkilenc heti lecke. Minden héten egy, és mindegyikhez tartozik egy gyakorlat, amit abban a hétben meg lehet csinálni. Úgy van felépítve, mint egy létra: fokról fokra haladsz egyre beljebb, a saját ütemedben.</p>
+<h2>Öt irány felé fordulva</h2>
+    <p><strong>Két kör fut egyszerre. Az egyik kint, a másik benned.</strong> Kint az év járása, benned a saját rended — és együtt adják ki a teljes évet.</p>
+    <div class="ketkor">
+      <div class="kk">
+        <p class="kk-cim">A világ köre · Öt irány felé fordulva</p>
+        <p>Ötvenkét heti lecke, napfordulótól napfordulóig. Ez a naptárhoz kötődik: mindenki ugyanabban a hétben jár, mert az évszak és a hold mindenki fölött ugyanaz.</p>
+      </div>
+      <div class="kk">
+        <p class="kk-cim">A belső kör · Fonó</p>
+        <p>7 × 7 rítus, hét szakaszban. Ez nem a naptárat követi, hanem téged: azon a napon indul, amikor belelépsz, és az alapoktól a saját rítusodig és a női vonaladig épül.</p>
+      </div>
+    </div>
+    <p class="kk-ritmus"><strong>Hetente két levelet kapsz:</strong> hétfőn a kör gyakorlatát, csütörtökön a Fonó tanítását. Ezen kívül évi nyolcszor, egy nappal az ünnep előtt, az ünnepi kapunyitót.</p>
+    <p>Minden lecke mellett ott van egy gyakorlat, amit abban a hétben meg lehet csinálni. Úgy van felépítve, mint egy létra: fokról fokra haladsz egyre beljebb, a saját ütemedben.</p>
     <p>Bármikor és bármilyen élethelyzetben elkezdheted. Lehetsz fiatal lány, aki még csak keresi a helyét. Lehetsz anya kisgyerekek mellett, amikor egy perced sincs magadra. Lehetsz két munka vagy két élet között, válás után, kiégve, vagy olyan nő, aki már felnevelte a gyerekeit, és most újra saját magával találkozik. Nem kell hozzá előképzettség, nem kell hozzá szabadidő, és nem kell hozzá külön szoba vagy csend.</p>
     <p>Három forrásból épül:</p>
     <ul>
@@ -447,11 +507,29 @@ a.entry:hover h3,a.entry:focus-visible h3{color:var(--plum)}
       <li>feljegyzett, dátumozott gyakorlatokból, amelyek valódi asszonyoktól valók</li>
       <li>a testből és a figyelemből, amihez nem kell semmi és senki</li>
     </ul>
-    <p>Minden lecke egy dologgal foglalkozik, és mindegyik mellett ott van, honnan való: melyik kötetből, melyik évből, melyik oldalról. Tizenhárom holdkör van benne, mert a gyűjtésekben a kezdés mindig valamihez képest történik, és a régi feljegyzések ezt a rendet őrzik. Ez logikus misztika, nem misztikus logika: a legvalószínűbb, levezethető alapoktól indul, és visz egyre beljebb.</p>
+    <p>Minden lecke egy dologgal foglalkozik, és mindegyik mellett ott van, honnan való: melyik kötetből, melyik évből, melyik oldalról. Tizenkét holdkör van benne, mert a gyűjtésekben a kezdés mindig valamihez képest történik, és a régi feljegyzések ezt a rendet őrzik. Ez logikus misztika, nem misztikus logika: a legvalószínűbb, levezethető alapoktól indul, és visz egyre beljebb.</p>
     <p>Megmutatja, mi van leírva, és utána te döntöd el, mit kezdesz vele. Visszavisz önmagadhoz: a saját energiáidhoz, abba a jelenlétbe, amiben itt és most élsz. <strong>Hogy az erődnek ne csak a tudatában, hanem a birtokában is légy.</strong></p>
-    <p class="startdate"><strong>2026. december 21-én indul, a téli napfordulón</strong><span id="nyitas-hatra"></span> — mindenki ugyanakkor kezdi, és onnantól minden héten jön egy lecke. Aki lemarad róla, legközelebb jövőre kezdheti el.</p>
+    <p class="startdate"><strong>2026. december 21-én, a téli napfordulón nyílik meg</strong><span id="nyitas-hatra"></span> — és onnantól folyamatosan megy, ahogy az év fordul. <strong>Utána bármikor beléphetsz, nem késel le semmiről.</strong> Nem az elején kezdesz: amikor belépsz, ott kapcsolódsz be, ahol a kör éppen jár. Ötvenkét hét, egy teljes fordulat, a következő téli napfordulóig.</p>
+<div class="csatlakozas" id="csatlakozas">
+  <span class="disz" aria-hidden="true">&#10086; &#10087; &#10086;</span>
+  <p class="cs-fej">Csatlakozás</p>
+  <div class="cs-arak">
+    <div class="cs-opcio">
+      <p class="cs-opcim">Egy összegben</p>
+      <p class="cs-alatt">az egész évre, egyszer</p>
+      <p class="cs-jel">ez a kedvezőbb</p>
+    </div>
+    <div class="cs-opcio">
+      <p class="cs-opcim">Havonta</p>
+      <p class="cs-alatt">tizenkét hónapon át</p>
+    </div>
+  </div>
+  <p class="cs-mod">Te választasz, és utólag is váltogathatod. Ugyanazt kapod mind a két módon — az egész évet, az első naptól. Aki egyben fizet, kevesebbet fizet összesen; a havi részlet bizalmon alapul, és nem vonok le semmit automatikusan.</p>
+  <p class="cs-szamla">Az összeget és a fizetés módját a megnyitás előtti levélben küldöm — iratkozz fel lentebb, és megírom. A számlát utána küldöm e-mailben. Amint megérkezett a fizetés, kapod a belépési jelszót és a linket.</p>
+</div>
 <form class="signup" id="ikana-signup" novalidate>
   <p class="hp" hidden aria-hidden="true"><label>Hagyd üresen: <input name="website" tabindex="-1" autocomplete="off"></label></p>
+  <span class="disz" aria-hidden="true">&#10086; &#10087; &#10086;</span>
   <label for="su-email">Kérem az évkört, és szólj, amikor megnyílik:</label>
   <div class="row">
     <input id="su-email" type="email" name="email" required autocomplete="email" inputmode="email" placeholder="az e-mail-címed">
@@ -547,7 +625,7 @@ const ARTICLES = [
   {id:"majd-ha-lesz-idom", tag:"Saját történet", title:"„Majd ha lesz egy kis időm”",
    teaser:"A tizenhárom év a mosogatónál, és a feltétel, ami egy füzet volt.",
    sub:"A mondatról, ami nem az időről szól.",
-   body:`<p class="yes"><span>Van valami, amit már évek óta el akarsz kezdeni.</span><span>Nem azért nem kezdted el, mert nem akarod.</span><span>Nem azért, mert léha vagy vagy lusta.</span><span>Nem azért, mert nem tudod, hogyan kell.</span><span>Hanem mert előbb lenne még valami.</span><span>Valami, aminek meg kellene történnie.</span><span>És az a valami még nem történt meg.</span></p>
+   body:`<p class="yes"><span>Van valami, amit már évek óta el akarsz kezdeni.</span><span>Nem azért nem kezdted el, mert nem akarod.</span><span>Nem azért, mert léha vagy lusta volnál.</span><span>Nem azért, mert nem tudod, hogyan kell.</span><span>Hanem mert előbb lenne még valami.</span><span>Valami, aminek meg kellene történnie.</span><span>És az a valami még nem történt meg.</span></p>
 <p>Erről a „valamiről” lesz szó.</p>
 <figure class="artfig"><picture><source type="image/avif" srcset="img/mosogato-ablak-480.avif 480w, img/mosogato-ablak-800.avif 800w, img/mosogato-ablak-1280.avif 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><source type="image/webp" srcset="img/mosogato-ablak-480.webp 480w, img/mosogato-ablak-800.webp 800w, img/mosogato-ablak-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><img src="img/mosogato-ablak-1280.jpg" alt="Konyhai mosogató az ablak alatt, odakint esti fény a kerten" width="1280" height="956" loading="lazy" decoding="async"></picture><figcaption>A mosogató az ablak alatt.</figcaption></figure>
 <h2>Tizenhárom év a mosogatónál</h2>
@@ -778,7 +856,7 @@ const SOON = [
   {id:"farado", tag:"Saját", title:"Miért vagy fáradt, ha semmit nem csináltál", teaser:"Hét dolgot csináltál. Egyik sem kerül fel soha semmilyen teendőlistára."},
   {id:"het-dolog", tag:"Saját", title:"Hét dolog van folyamatban, és egy a tiéd", teaser:"Minden ügyednek van egy sürgetője. Egynek nincs, és pontosan az marad el."},
   {id:"magam", tag:"ÚESz · mag", title:"Amikor azt mondod, hogy „magam”, azt mondod: a testem", teaser:"A maga szó a mag főnévből lett, abból a régi jelentéséből, hogy ’test’."},
-  {id:"magyarazod", tag:"Saját", title:"Amíg magyarázod, addig tárgyalsz", teaser:"Az indokolt nem nem döntés. Ajánlat."},
+  {id:"magyarazod", tag:"Saját", title:"Amíg magyarázod, addig tárgyalsz", teaser:"Az indokolt nem: nem döntés. Ajánlat."},
   {id:"villamharito", tag:"Saját", title:"Mindenki bátrabban viharzik, ha van villámhárító", teaser:"A villámhárító nem állítja meg a vihart. Utat ad neki."},
   {id:"szabadsag", tag:"Saját", title:"Nem elvették a szabadságodat. Átadtad.", teaser:"Abban a pillanatban, hogy a saját állapotod valaki mástól függ, elvesztetted."},
   {id:"harom-szint", tag:"Saját", title:"Három szint van, és a legtöbb nő a másodikon megáll", teaser:"Nem azért áll meg, mert nem bírja. Azért, mert a második működik."},
@@ -915,7 +993,7 @@ const MA = [
 <script>
 /* A maradék tíz cikk teljes szöveggel. */
 ARTICLES.push(
-{id:"ukapa-full", tag:"1395 → 1807", title:"Az ükapa kétszáz éves. Az ükanya hatszáz.",
+{id:"ukapa-full", tag:"1395 → 1807", title:"Az ük hatszáz éve nagyanyát jelent. Férfira kétszáz éve mondjuk.",
  teaser:"A szó, amivel a távoli őst megnevezzük, 1395-ben nagyanyát jelentett.",
  sub:"Egy szóról, ami nem tűnt el, csak kitágult — és közben elcsúszott a közepe.",
  body:`<figure class="artfig"><picture><source type="image/avif" srcset="img/nyolc-ko-480.avif 480w, img/nyolc-ko-800.avif 800w, img/nyolc-ko-1194.avif 1194w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><source type="image/webp" srcset="img/nyolc-ko-480.webp 480w, img/nyolc-ko-800.webp 800w, img/nyolc-ko-1194.webp 1194w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><img src="img/nyolc-ko-1194.jpg" alt="Nyolc kő egy sorban, fa asztalon, ablakfényben" width="1194" height="848" loading="lazy" decoding="async"></picture><figcaption>Nyolcan vannak.</figcaption></figure>
@@ -926,7 +1004,7 @@ ARTICLES.push(
 <p>Nem ős általában, nem távoli rokon, nem férfi. Nagyanya.</p>
 <p>Két dolgot érdemes szétválasztani, mert gyakran összekeverik őket. Az <em>yk</em> az, ahogy 1395-ben <strong>leírták.</strong> Az <em>ik</em> az, ahogy a nyelvtörténet szerint <strong>hangzott</strong> — ez a szó eredeti hangalakja. A kettő nem ugyanaz, és a szótár is külön kezeli.</p>
 <p>A férfira vonatkozó használat pedig jóval későbbi: <strong>1807.</strong></p>
-<p>Számolj utána. Az ükanya hatszázharminc éve van írásban. Az ükapa kétszázhúsz.</p>
+<p>Számolj utána. Az <em>ük</em> hatszázharminc éve áll írásban, nagyanya jelentéssel. Férfira kétszázhúsz éve mondják. (Maguk az összetett szavak későbbiek: az <em>ükanya</em> 1783-ból, az <em>ükapa</em> 1833-ból adatolt — de az irány ugyanaz, és a szótár is így mondja: a jelentés csak a 19. századtól terjedt ki mindkét nemre.)</p>
 <h2>A másik fele</h2>
 <p>Ha már itt tartunk, nézzük meg a szó másik tagját is.</p>
 <p>Az <em>anya</em> legkorábbi adata <strong>1181-ből</strong> való, és ott <em>Ana</em> alakban áll. Helynévben maradt fenn, és ezért a szótár is bizonytalannak jelöli — egy helynévből nem lehet ugyanolyan biztosan következtetni, mint egy szójegyzékből.</p>
@@ -1330,7 +1408,7 @@ ARTICLES.push(
 <p>És a szó, amivel ezt kimondod, már a szádban van. <strong>Valahányszor azt mondod, hogy magam, a testedet mondod</strong> — akkor is, ha eddig nem tudtál róla.</p></blockquote>`},
 
 {id:"magyarazod", tag:"A nem", title:"Amíg magyarázod, addig tárgyalsz",
- teaser:"Az indokolt nem nem döntés. Ajánlat.",
+ teaser:"Az indokolt nem: nem döntés. Ajánlat.",
  sub:"A nemről, amihez nem jár indoklás.",
  body:`<figure class="artfig"><picture><source type="image/avif" srcset="img/csukott-ajto-480.avif 480w, img/csukott-ajto-800.avif 800w, img/csukott-ajto-1280.avif 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><source type="image/webp" srcset="img/csukott-ajto-480.webp 480w, img/csukott-ajto-800.webp 800w, img/csukott-ajto-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><img src="img/csukott-ajto-1280.jpg" alt="Csukott faajtó világos falban, rajta egy ék alakú napfény" width="1280" height="870" loading="lazy" decoding="async"></picture><figcaption>Belülről nyílik.</figcaption></figure>
 <p>Volt már olyan, hogy nemet mondtál, és utána három mondatban megmagyaráztad, miért. Volt, hogy a magyarázatra kaptál egy ellenérvet, és az érv jó volt. Volt, hogy a végén mégis igent mondtál. És volt, hogy utána két napig magadra haragudtál, nem arra, aki kérte.</p>
@@ -1342,7 +1420,7 @@ ARTICLES.push(
 <p>És most nincs mit mondania. Nem azért, mert meggyőzték. Azért, mert <strong>ő maga nyitotta meg a tárgyalást</strong>, amikor indokot adott.</p>
 <p>Karácsonykor pedig nála lesz tizennégy ember, és nem fogja tudni, hol csordultak át a dolgok.</p>
 <h2>Mi történt valójában</h2>
-<p>Az indokolt nem nem döntés. <strong>Ajánlat.</strong></p>
+<p>Az indokolt nem: nem döntés. <strong>Ajánlat.</strong></p>
 <p>Mert az indok egy felület, amibe bele lehet kapaszkodni. Aki meg tudja cáfolni az indokot, az megkapja az igent — és teljes joggal érzi úgy, hogy tisztességesen járt el.</p>
 <p>A nők túlnyomó részét pedig arra tanították, hogy a puszta nem goromba. Így aki nemet mond, az <strong>fizet érte egy vámot: a magyarázatot.</strong> És pont az a vám kerül a nemébe.</p>
 <p>Itt van a szerep is, ami ehhez tartozik: <strong>a nő, aki mindig elérhető.</strong> Akinek mindig van egy kis ideje, mert ha nincs, azt meg kell magyaráznia.</p>
@@ -1359,7 +1437,7 @@ ARTICLES.push(
 <p>Létezik a nem után egy négy másodperces csend, és az rettenetesen hosszú. Ebben a négy másodpercben szokott kicsúszni a magyarázat, teljesen önkéntelenül.</p>
 <p>Ha kibírod a csendet, a másik oldal tölti be. És a legtöbbször azzal tölti be, hogy <strong>„hát jó, rendben”.</strong></p>
 <blockquote><span class="t">A tanítás</span>
-<p>Az indokolt nem nem döntés, hanem ajánlat. Aki indokot ad, az megadja a cáfolás lehetőségét is — és a másik oldal nem rosszindulatú, amikor él vele.</p>
+<p>Az indokolt nem: nem döntés, hanem ajánlat. Aki indokot ad, az megadja a cáfolás lehetőségét is — és a másik oldal nem rosszindulatú, amikor él vele.</p>
 <p>A kedvességet nem kell megállni, azt bátran odaadhatod. A kedvesség nem fogódzó.</p>
 <p>A nem utáni csend nem a te dolgod betölteni. Azt annak kell, aki kért valamit.</p></blockquote>`},
 
@@ -2066,6 +2144,43 @@ Object.assign(TESTS, {
     return (location.hash||"").replace(/^#/,"");
   }
 
+  /* A lap fejlecet (cim, canonical, megosztas) a megnyitott cikkhez igazitjuk,
+     hogy a Facebook/Google a cikket lassa, ne a fooldalt. */
+  var EREDETI = null;
+  function meta(sel, attr){ var e = document.head.querySelector(sel); return e ? e : null; }
+  function allit(e, attr, ertek){ if(e) e.setAttribute(attr, ertek); }
+  function fejlec(a){
+    var can = meta('link[rel="canonical"]'), ogc = meta('meta[property="og:url"]'),
+        ogt = meta('meta[property="og:title"]'), ogd = meta('meta[property="og:description"]'),
+        des = meta('meta[name="description"]'),
+        twt = meta('meta[name="twitter:title"]'), twd = meta('meta[name="twitter:description"]');
+    if(!EREDETI){
+      EREDETI = { cim: document.title,
+        can: can && can.getAttribute("href"), ogc: ogc && ogc.getAttribute("content"),
+        ogt: ogt && ogt.getAttribute("content"), ogd: ogd && ogd.getAttribute("content"),
+        des: des && des.getAttribute("content"),
+        twt: twt && twt.getAttribute("content"), twd: twd && twd.getAttribute("content") };
+    }
+    if(a){
+      var tiszta = function(x){ var d = document.createElement("div"); d.innerHTML = x || ""; return (d.textContent||"").trim(); };
+      var cim = tiszta(a.title), leir = tiszta(a.teaser || a.sub || "");
+      var url = (EREDETI.can || location.href).replace(/\/$/, "") + "/irasok/" + a.id;
+      document.title = cim + " — Ikana";
+      allit(can,"href",url); allit(ogc,"content",url);
+      allit(ogt,"content",cim); allit(twt,"content",cim);
+      allit(ogd,"content",leir); allit(twd,"content",leir); allit(des,"content",leir);
+    } else if(EREDETI){
+      document.title = EREDETI.cim;
+      if(EREDETI.can) allit(can,"href",EREDETI.can);
+      if(EREDETI.ogc) allit(ogc,"content",EREDETI.ogc);
+      if(EREDETI.ogt) allit(ogt,"content",EREDETI.ogt);
+      if(EREDETI.ogd) allit(ogd,"content",EREDETI.ogd);
+      if(EREDETI.des) allit(des,"content",EREDETI.des);
+      if(EREDETI.twt) allit(twt,"content",EREDETI.twt);
+      if(EREDETI.twd) allit(twd,"content",EREDETI.twd);
+    }
+  }
+
   function render(){
     var id = currentId();
     var a = null;
@@ -2080,11 +2195,13 @@ Object.assign(TESTS, {
         + (typeof testBlock === 'function' ? testBlock(a.id) : '');
       art.classList.add("on");
       home.style.display = "none";
+      fejlec(a);
       window.scrollTo(0,0);
     } else {
       art.classList.remove("on");
       art.innerHTML = "";
       home.style.display = "";
+      fejlec(null);
       if(id){ var t = document.getElementById(id); if(t) t.scrollIntoView(); }
     }
   }
@@ -2257,8 +2374,8 @@ blockquote .t::after{
 @font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:400;font-display:swap;src:url('f/cormorant-garamond-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:300;font-display:swap;src:url('f/cormorant-garamond-latin-ext-300-italic.woff2') format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:300;font-display:swap;src:url('f/cormorant-garamond-latin-300-italic.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'Great Vibes';font-style:normal;font-weight:400;font-display:swap;src:url('f/great-vibes-latin-ext-400-normal.woff2') format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'Great Vibes';font-style:normal;font-weight:400;font-display:swap;src:url('f/great-vibes-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+
 @font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url('f/ibm-plex-mono-latin-ext-400-normal.woff2') format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url('f/ibm-plex-mono-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url('f/ibm-plex-mono-latin-ext-500-normal.woff2') format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
@@ -2267,7 +2384,7 @@ blockquote .t::after{
 :root{
   --display:"Spectral",Georgia,serif;
   --title:"Cormorant Garamond","Spectral",Georgia,serif;
-  --script:"Great Vibes","Cormorant Garamond",cursive;
+  --script:"Cormorant Garamond",Georgia,serif;
   --mono:"IBM Plex Mono",ui-monospace,monospace;
 }
 /* címek: Cormorant, nagyobb, levegősebb */
@@ -2291,9 +2408,9 @@ em,i{font-style:italic}
 </style>
 
 <style>
-.site-head .brand{font-family:var(--script)!important;font-size:2.55rem!important;
-  letter-spacing:.015em!important;text-transform:none!important;font-weight:400!important;
-  line-height:1.05;color:var(--ink)}
+.site-head .brand{font-family:var(--script)!important;font-size:2.1rem!important;
+  letter-spacing:.2em!important;text-transform:uppercase!important;font-weight:300!important;
+  line-height:1.1;color:var(--ink);padding-right:.2em}
 .site-head .brand small{display:block;font-family:var(--mono)!important;font-size:.70rem!important;
   letter-spacing:.20em!important;text-transform:uppercase;color:var(--muted);margin-top:8px;font-weight:400}
 .site-head .nav a{font-family:var(--mono);letter-spacing:.13em;text-transform:uppercase;font-size:.72rem}
@@ -2519,8 +2636,8 @@ a.entry:hover h3, a.entry:focus-visible h3{color:var(--plum)!important}
 /* =========================================================
    APRÓSÁGOK — kis infó-kártyák és kézírásos cetlik
    ========================================================= */
-@font-face{font-family:'Dancing Script';font-weight:400;font-display:swap;src:url('f/dancing-script-latin-ext-400-normal.woff2') format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'Dancing Script';font-weight:400;font-display:swap;src:url('f/dancing-script-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+
 
 .aprok{max-width:min(40rem,calc(100% - 28px));margin:26px auto 26px;padding:0}
 .aprok-fej{text-align:center;font:500 .62rem/1 var(--mono);letter-spacing:.26em;
@@ -2550,8 +2667,8 @@ a.entry:hover h3, a.entry:focus-visible h3{color:var(--plum)!important}
   transform:translateX(-50%) rotate(-2.4deg);
   background:linear-gradient(180deg,rgba(217,178,103,.55),rgba(217,178,103,.32));
   border-left:1px solid rgba(255,255,255,.3);border-right:1px solid rgba(255,255,255,.3)}
-.cetli .cet-line{display:block;font-family:'Dancing Script',cursive;font-size:1.52rem;
-  line-height:1.34;text-align:center;color:#1b2e26}
+.cetli .cet-line{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;
+  font-weight:400;font-size:1.46rem;line-height:1.4;text-align:center;color:#1b2e26}
 .cetli .cet-go{display:block;margin-top:14px;text-align:center;text-decoration:none;
   font:500 .6rem/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:#1a7a6c}
 .cetli:nth-of-type(even){--rot:1.5deg}
@@ -2816,14 +2933,28 @@ body{background:#1C2A1E!important;
 </style>
 <style>
 .startdate{margin:18px 0 6px;font-size:1.05rem}
-.signup{margin:14px 0 4px;padding:18px;border:1px solid var(--rule);border-radius:10px;background:var(--card)}
-.signup label{display:block;font:500 .74rem/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
-.signup .row{display:flex;gap:10px;flex-wrap:wrap}
-.signup input[type=email]{flex:1 1 15rem;min-width:0;padding:13px 14px;font:400 1rem/1.3 var(--display);color:var(--ink);background:rgba(0,0,0,.22);border:1px solid var(--rule);border-radius:7px}
-.signup input[type=email]::placeholder{color:var(--muted);opacity:.75}
-.signup button{padding:13px 22px;font:600 .95rem/1.3 var(--display);color:#0c241f;background:var(--brass);border:0;border-radius:7px;cursor:pointer}
-.signup button:hover{filter:brightness(1.07)}
-.signup .fine{margin:12px 0 0;font-size:.86rem;color:var(--muted);line-height:1.5}
+.signup{position:relative;margin:26px 0 8px;padding:30px 26px 24px;border:1px solid rgba(217,178,103,.26);border-radius:14px;
+  background:radial-gradient(120% 90% at 50% -12%,rgba(217,178,103,.15),transparent 62%),linear-gradient(180deg,rgba(20,62,54,.85),rgba(11,42,37,.92));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 16px 38px -24px rgba(0,0,0,.9)}
+.signup::before{content:"";position:absolute;inset:7px;border:1px solid rgba(217,178,103,.16);border-radius:9px;pointer-events:none}
+.signup .disz{display:block;text-align:center;color:var(--brass);opacity:.8;font-size:.95rem;letter-spacing:.55em;margin:0 0 14px;text-indent:.55em}
+.signup label{display:block;text-align:center;font:400 1.1rem/1.5 var(--display);letter-spacing:0;text-transform:none;color:var(--ink);margin:0 auto 18px;max-width:27rem}
+.signup .row{display:flex;gap:12px;flex-wrap:wrap;max-width:31rem;margin:0 auto;align-items:flex-end}
+.signup input[type=email]{flex:1 1 14rem;min-width:0;padding:12px 2px;font:400 1.05rem/1.4 var(--display);color:var(--ink);
+  background:transparent;border:0;border-bottom:1px solid rgba(240,238,225,.32);border-radius:0;transition:border-color .2s}
+.signup input[type=email]:focus{outline:0;border-bottom-color:var(--brass)}
+.signup input[type=email]::placeholder{color:var(--muted);opacity:.7}
+.signup button{padding:13px 28px;font:400 1rem/1.3 var(--display);letter-spacing:.04em;color:#0c241f;
+  background:linear-gradient(180deg,#e8c784,#cda457);border:0;border-radius:999px;cursor:pointer;
+  box-shadow:0 8px 18px -10px rgba(217,178,103,.85);transition:transform .12s,filter .12s}
+.signup button:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.signup button:active{transform:translateY(0)}
+.signup .fine{margin:18px auto 0;max-width:31rem;text-align:center;font-size:.85rem;color:var(--muted);line-height:1.65}
+@media(max-width:430px){
+  .signup{padding:24px 18px 20px}
+  .signup .row{flex-direction:column;align-items:stretch;gap:16px}
+  .signup button{width:100%}
+}
 .turn2{margin-top:14px!important}
 #nyitas-hatra{font-family:var(--mono);font-size:.82rem;color:var(--brass);font-weight:400}
 .evk-megoszt{margin:24px 0 0;text-align:center;color:var(--muted);font-size:.92rem;line-height:1.6}
