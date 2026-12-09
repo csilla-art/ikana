@@ -82,6 +82,13 @@
 /* az urlapmezok is a lap betujet vigyek, ne Arialt */
 input, select, textarea, button{font-family:inherit}
 .signup input, .signup button{font-family:var(--display)}
+
+/* Aprobetus jogi sor a lablec aljan. */
+.site-foot .jogsor{margin:-34px auto 0;padding:0 20px 34px;
+  font:400 .68rem/1.9 var(--mono)!important;letter-spacing:.08em;color:var(--muted);opacity:.62}
+.site-foot .wrap.jogsor::before{display:none!important}
+.site-foot .jogsor a{color:inherit;text-decoration:none;border-bottom:1px solid transparent}
+.site-foot .jogsor a:hover{color:var(--ink);border-bottom-color:var(--rule)}
 </style>
 
 <style>
@@ -580,6 +587,7 @@ a.entry:hover h3,a.entry:focus-visible h3{color:var(--plum)}
 </style>
 <footer class="site-foot">
   <div class="wrap"><strong>Ikana</strong> &middot; <em>ik</em>: az <em>ük</em> eredeti hangalakja (TESz). Legkorábbi írásos adata 1395-ből <em>yk</em>, ’nagyanya’ jelentéssel. <em>ana</em>: az <em>anya</em> legkorábbi, 1181-es adatának alakja. A kettőt én raktam össze — a szó nem régi, az elemei azok.</div>
+  <div class="wrap jogsor"><a href="jog/impresszum.html">Impresszum</a> &middot; <a href="jog/aszf.html">ÁSZF</a> &middot; <a href="jog/adatkezeles.html">Adatkezelési tájékoztató</a></div>
 </footer>
 
 </main>

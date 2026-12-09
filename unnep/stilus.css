@@ -71,3 +71,5 @@ p{margin:0 0 1.15rem}
 .nyito .k{margin:0 0 .65rem;font:400 1.4rem/1.4 var(--cim);color:var(--kozep)}
 .nyito p{margin:0}
 .nyito p+p{font-size:.99rem;opacity:.82}
+
+.lab .jogsor{display:inline-block;margin-top:9px;font-size:.78rem;opacity:.8}
