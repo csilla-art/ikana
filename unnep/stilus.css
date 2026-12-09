@@ -66,3 +66,8 @@ p{margin:0 0 1.15rem}
 .sor .c{font:400 1.45rem/1.25 var(--cim);margin:2px 0 3px}
 .sor .l{font:400 .95rem/1.5 var(--szoveg);color:var(--halvany)}
 @media(max-width:520px){h1{font-size:2.05rem}.lap{padding:22px 16px 56px}.kerdes{padding:26px 20px}}
+
+.nyito{margin:0 0 1.9rem;padding:0 0 1.45rem;border-bottom:1px solid #E3CFC8}
+.nyito .k{margin:0 0 .65rem;font:400 1.4rem/1.4 var(--cim);color:var(--kozep)}
+.nyito p{margin:0}
+.nyito p+p{font-size:.99rem;opacity:.82}
