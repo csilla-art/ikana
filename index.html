@@ -213,6 +213,8 @@ a{color:inherit}
     <p class="src">Mindháromnak megvan a helye a kötetben és az oldalszáma. Az írásokban ott áll.</p>
     <p class="src"><a href="#ki-irja">Ki írja ezt &rarr;</a></p>
   </div>
+
+  <figure class="band"><picture><source type="image/webp" srcset="img/meszelt-fal-480.webp 480w, img/meszelt-fal-800.webp 800w, img/meszelt-fal-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><img src="img/meszelt-fal-1280.jpg" alt="Málló meszelt fal, alatta a korábbi rétegek" loading="lazy" width="1280" height="714" decoding="async"></picture><figcaption>Málló mész. Alatta ott van, ami előtte volt.</figcaption></figure>
 </section>
 
 <section class="wrap about" id="ki-irja" data-eyebrow="aki írja">
@@ -310,6 +312,8 @@ a.entry:hover h3,a.entry:focus-visible h3{color:var(--plum)}
 <figure class="band"><picture><source type="image/avif" srcset="img/naplemente-nadas-480.avif 480w, img/naplemente-nadas-800.avif 800w, img/naplemente-nadas-1280.avif 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><source type="image/webp" srcset="img/naplemente-nadas-480.webp 480w, img/naplemente-nadas-800.webp 800w, img/naplemente-nadas-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><img src="img/naplemente-nadas-1280.jpg" alt="Naplemente a nádas fölött a Hanságban" loading="lazy" width="1280" height="733" decoding="async"></picture><figcaption>A Hanság, nyáron. Saját felvétel.</figcaption></figure>
 <section class="wrap list-head" id="cikkek" data-eyebrow="tanító történetek">
   <h2>Az írások</h2>
+  <figure class="band"><picture><source type="image/webp" srcset="img/papir-kerdesek-480.webp 480w, img/papir-kerdesek-800.webp 800w, img/papir-kerdesek-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><img src="img/papir-kerdesek-1280.jpg" alt="Kézzel írt lapok a kerti asztalon, cserép csírával és gyertyával" loading="lazy" width="1280" height="714" decoding="async"></picture><figcaption>Ami papírra került.</figcaption></figure>
+
   <p>Mindegyik egy szó vagy egy asszony nyomát követi végig, és a végén ott van, ami ebből ránk tartozik. Ugyanaz az anyag, négyféle bejárattal — válassz, ahogy gondolkodni szeretnél.</p>
   <div class="doors" role="tablist">
     <button role="tab" id="d-sorrend" aria-selected="true">Sorrend</button>
@@ -428,6 +432,8 @@ a.entry:hover h3,a.entry:focus-visible h3{color:var(--plum)}
 </section>
 <section class="wrap kerdesek" id="kerdesek" data-eyebrow="amit kérdezni szoktak">
 <h2>Kérdések</h2>
+  <figure class="band"><picture><source type="image/webp" srcset="img/naplo-tea-480.webp 480w, img/naplo-tea-800.webp 800w, img/naplo-tea-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><img src="img/naplo-tea-1280.jpg" alt="Nyitott napló tollal, gyógytea és kövek a lenvásznon" loading="lazy" width="1280" height="714" decoding="async"></picture><figcaption>A kérdéseket érdemes leülve föltenni.</figcaption></figure>
+
 <p class="k-lead">Ezeket kérdezik a leggyakrabban. A válaszok rövidek, és egyik sem kerüli meg a kérdést.</p>
 <h3 class="k-cim">Az oldalról</h3>
 <details class="kq"><summary>Ez most vallás?</summary><p>Ezek az írások nem azok. Nem kell hinned semmiben ahhoz, hogy olvasd őket, és nem kérek tőled se fogadalmat, se szertartást. Szavakról, évszámokról és feljegyzésekről szólnak.</p></details>
@@ -3033,7 +3039,8 @@ details.f>.f-be .hol{display:block;margin-top:6px;font:500 .66rem/1.4 var(--mono
 .rel{background:#eef1e7!important;border:1px solid rgba(31,41,32,.13)!important;border-top:1px solid rgba(31,41,32,.13)!important;border-radius:18px!important;padding:20px 18px!important;color:#1f2920!important}
 .sub{color:#55604f!important}
 .tag{color:#6d5121!important}
-figcaption{color:#55604f!important}
+/* ez a cikkoldal krempapirjara valo, ezert #article-re szukitve */
+#article figcaption{color:#55604f!important}
 .src{color:#55604f!important}
 
 #article .sub{color:#55604f!important}
