@@ -421,6 +421,32 @@ a.entry:hover h3,a.entry:focus-visible h3{color:var(--plum)}
   <figcaption>Egy orsó és egy üres papír. Ennyi kell hozzá.</figcaption>
 </figure>
 <p class="evk-note">Ha kihagysz egyet, nem buktál meg. A következő állomáson felveszed azzal, amid van. Ennyi.</p>
+<div class="harom">
+  <p class="harom-fej">Három szint, és mind a három egész</p>
+  <p class="harom-al">Nem lépcső, amin fel kell érni. Ugyanaz az anyag, három mélységben. Te döntöd el, hol állsz meg.</p>
+  <div class="harom-sor">
+    <div class="hl">
+      <span class="hl-sz">Első &middot; amit most olvastál</span>
+      <span class="hl-ar">ingyen, és kint is marad</span>
+      <p>Nyolc ünnep, kibontva. Mit csinálsz, mit mondasz ki, honnan van. Kötet, évszám, oldalszám.</p>
+      <p>Ha ennyi kell, ennyi elég. Egy orsó és egy üres papír.</p>
+    </div>
+    <div class="hl">
+      <span class="hl-sz">Második &middot; szólok, mielőtt itt van</span>
+      <span class="hl-ar">ingyen, egy e-mail-cím</span>
+      <p>A legtöbb ünnep nem azért marad el, mert nehéz. Azért, mert elfelejtjük.</p>
+      <p>Egy héttel előtte írok: mi jön, mit szerezz be hozzá, hogyan hangolódj rá. A doboz itt van lentebb.</p>
+    </div>
+    <div class="hl">
+      <span class="hl-sz">Harmadik &middot; Öt irány felé fordulva</span>
+      <span class="hl-ar">a zárt kör &middot; dec. 21-től</span>
+      <p>Itt nem nyolc nap van, hanem ötvenkét hét. Az ünnep a saját hetében érkezik, leckévé írva: tűnődés, lépésmeditáció, szobai meditáció, gyakorlat, ének, regösének, forrás.</p>
+      <p>Mellette fut a Fonó: 7 &times; 7 rítus. Hetente két levél. <a href="#tanfolyam">Ez az, ami dec. 21-én nyílik &rarr;</a></p>
+    </div>
+  </div>
+  <p class="harom-turn">A legtöbben az elsőnél maradnak, és <strong>az is egy teljes év.</strong> A másodikhoz egy e-mail-cím kell. A harmadikhoz egy döntés — és az ráér.</p>
+</div>
+
 <p class="evk-megoszt">Ha ismersz valakit, akinek ez kellene, <button type="button" class="megoszt-gomb" data-cim="Az évkör — nyolc ünnep, forrásokkal">küldd tovább</button>.</p>
 <form class="signup evk-signup" novalidate>
   <p class="hp" hidden aria-hidden="true"><label>Hagyd üresen: <input name="website" tabindex="-1" autocomplete="off"></label></p>
@@ -2934,6 +2960,24 @@ body{background:#1C2A1E!important;
 .evk-note{margin:22px 0 0;padding:16px 0 0;border-top:1px solid rgba(242,239,233,.10);
   text-align:center;color:var(--muted);font-size:.88rem;line-height:1.6}
 .evk-v{display:block;margin:2px 0 0}
+/* ---- Harom szint az evkor alatt ---- */
+.harom{margin:26px 0 2px}
+.harom-fej{margin:0 0 6px!important;text-align:center;font:400 1.45rem/1.35 var(--display);color:var(--ink)}
+.harom-al{margin:0 0 20px!important;text-align:center;color:var(--muted);font-size:.92rem;line-height:1.7}
+.harom-sor{display:flex;gap:16px;flex-wrap:wrap;align-items:stretch}
+.harom .hl{flex:1 1 230px;padding:20px 20px 8px;border:1px solid var(--rule);border-radius:3px;
+  background:rgba(242,239,233,.025)}
+.harom .hl:last-child{border-color:rgba(217,178,103,.34);background:rgba(217,178,103,.045)}
+.harom .hl-sz{display:block;margin:0 0 10px;font:400 .66rem/1.5 var(--mono);
+  letter-spacing:.2em;text-transform:uppercase;color:var(--brass)}
+.harom .hl p{margin:0 0 12px!important;font-size:.95rem;line-height:1.75}
+.harom .hl-ar{display:block;margin:0 0 12px;font:400 .7rem/1.5 var(--mono);
+  letter-spacing:.12em;text-transform:uppercase;color:var(--muted);opacity:.8}
+.harom-turn{margin:20px 0 0!important;padding:17px 0 0;border-top:1px solid rgba(242,239,233,.10);
+  text-align:center;font-size:.95rem;line-height:1.8;color:var(--muted)}
+.harom-turn strong{color:var(--ink)}
+@media (max-width:560px){ .harom-sor{flex-direction:column} .harom .hl{flex:0 0 auto} }
+
 /* Forrassor az unnepek alatt */
 .evk .evk-r.evk-src{margin:15px 0 0;padding:12px 0 0;
   border-top:1px solid rgba(242,239,233,.11);
