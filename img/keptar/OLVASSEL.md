@@ -24,3 +24,16 @@ Ikana-képek későbbi felhasználásra: leckékhez, ünnepi lapokhoz, levelekhe
 | `kuszob-gyertya.jpg` | 1600×893 | Égő gyertya agyagtálban, ametiszt és obszidián, ködös őszi erdő |
 | `patak-viragok.jpg` | 1600×893 | Kamilla, orbáncfű, levendula és citrin a patakparti kövön |
 | `osz-tuskon.jpg` | 1600×893 | Vadalma, makk, csipkebogyó, füstkvarc és borostyán mohás tuskón |
+| `no-reten-nevet.jpg` | 1600×2133 | Nevető asszony virágot szed a tóparti réten, ellenfényben |
+| `no-gyogynovenykert.jpg` | 1600×2133 | Asszony zsályát vág a gyógynövénykertben, nádfedeles ház előtt |
+| `hold-stegen.jpg` | 1600×2133 | Asszony a stégen, telihold a víz fölött, háttérben a tanúhegyek |
+| `hold-padon.jpg` | 1600×2133 | Asszony a padon a dombtetőn, hold a falu fölött |
+| `hold-tonal.jpg` | 1600×2133 | Asszony a palló végén, telihold a patak fölött, szentjánosbogarakkal |
+| `hold-teli-hidon.jpg` | 1600×2133 | Asszony a havas pallón, telihold a befagyott ér fölött |
+| `reti-ko-tallal.jpg` | 1600×893 | Réti kő agyagtállal, kamillával, orbáncfűvel, levendulával és citrinnel |
+| `rozsakvarc-tuskon.jpg` | 1600×893 | Rózsakvarc a mohás tuskón, napsugarakkal az erdőben |
+| `kovek-zsalyacsomo.jpg` | 1600×679 | Rózsakvarc, ametiszt és hegyikristály zsályacsomóval a kidőlt fán |
+| `teli-oltar.jpg` | 1600×893 | Gyertya, fenyő, fahéj, szárított narancs és hegyikristály a havas fatörzsön |
+| `patak-ametiszt.jpg` | 1600×893 | Ametiszt, hegyikristály, levendula és zsálya a patakparti kövön |
+| `naplo-tea.jpg` | 1600×893 | Nyitott napló tollal, gyógytea, rózsakvarc, levendula és palo santo a lenvásznon |
+| `harom-ko-mohan.jpg` | 1600×893 | Rózsakvarc, ametiszt és hegyikristály a mohán, napfényes erdőben |
