@@ -37,3 +37,9 @@ Ikana-képek későbbi felhasználásra: leckékhez, ünnepi lapokhoz, levelekhe
 | `patak-ametiszt.jpg` | 1600×893 | Ametiszt, hegyikristály, levendula és zsálya a patakparti kövön |
 | `naplo-tea.jpg` | 1600×893 | Nyitott napló tollal, gyógytea, rózsakvarc, levendula és palo santo a lenvásznon |
 | `harom-ko-mohan.jpg` | 1600×893 | Rózsakvarc, ametiszt és hegyikristály a mohán, napfényes erdőben |
+| `no-esoben-gazol.jpg` | 1200×1600 | Nevető asszony nyári zivatarban gázol a tóparti sekélyben |
+| `no-esoben-tancol.jpg` | 1200×1600 | Asszony széttárt karral, nevetve áll az esőben a vízparton |
+| `no-stegen-teaval.jpg` | 1200×1600 | Asszony lenkendőbe burkolva ül a stégen, bögrével, lábbal a vízben |
+| `no-biciklin-napraforgo.jpg` | 1200×1600 | Asszony biciklivel a földúton, napraforgótábla mellett, kosárban vadvirág |
+| `no-nyitott-auto.jpg` | 1200×1600 | Asszony nyitott tetős kocsiban a balatoni úton, szőlők közt |
+| `no-zsalyat-vag.jpg` | 1200×1600 | Vöröshajú asszony zsályát vág a gyógynövénykertben, nádfedeles ház előtt |
