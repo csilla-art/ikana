@@ -346,6 +346,23 @@ hr.valt::after{content:"\2766";color:var(--bronz);opacity:.6;font-size:1rem}
 /* az alcím ne törjön csúnyán két sorba */
 h1 + .alcim{letter-spacing:.2em;font-size:.68rem;max-width:30rem;margin-left:auto;margin-right:auto}
 
+
+/* ---- egyszerre egy lecke: a korabbiak nyithato sav alatt ---- */
+.hetek .korabbisav{border-bottom:0;padding:0;margin:2.2rem 0 0}
+.hetek .korabbisav details{border-top:1px solid rgba(36,31,27,.1)}
+.hetek .korabbisav summary{list-style:none;cursor:pointer;padding:18px 4px;text-align:center;
+  font:400 .72rem/1 var(--szoveg);letter-spacing:.2em;text-transform:uppercase;color:var(--bronz)}
+.hetek .korabbisav summary::-webkit-details-marker{display:none}
+.hetek .korabbisav summary::after{content:" \25BE";opacity:.6}
+.hetek .korabbisav details[open] summary::after{content:" \25B4"}
+.hetek .korabbisav summary:hover{color:var(--tinta)}
+.hetek ul.korabbi{list-style:none;margin:0;padding:0;opacity:.78}
+.hetek ul.korabbi .cim{font-size:1.18rem}
+.hetek ul.korabbi .nyit{padding-top:16px;padding-bottom:16px}
+/* a mostani lecke kapja a hangsulyt */
+.hetek .nyit.most{background:rgba(154,123,79,.09);border-radius:4px}
+.hetek .nyit.most .cim{font-size:1.5rem}
+.hetek .nyit.most::before{opacity:1;width:4px}
 </style>
 </head>
 <body>
@@ -511,7 +528,16 @@ var LANC = [
      Igy a tanitas hete ugyanaz a hetfo-vasarnap, mint a gyakorlate. */
   function elsoHetfo(){
     var v = null;
-    try { v = localStorage.getItem(KULCS_START); } catch (e) {}
+    /* A kezdes napja elsosorban a linkbol jon (?kezdes=2026-12-17), igy barmelyik
+       eszkozrol ugyanott all a kor. A bongeszo csak masolatot tart rola. */
+    try {
+      var p = new URLSearchParams(location.search).get("kezdes");
+      if (p && /^\d{4}-\d{2}-\d{2}$/.test(p)) {
+        v = p;
+        try { localStorage.setItem(KULCS_START, v); } catch (e) {}
+      }
+    } catch (e) {}
+    if (!v) { try { v = localStorage.getItem(KULCS_START); } catch (e) {} }
     if (!v) {
       v = new Date().toISOString().slice(0,10);
       try { localStorage.setItem(KULCS_START, v); } catch (e) {}
@@ -544,110 +570,128 @@ var LANC = [
     return d.getFullYear() + ". " + HO[d.getMonth()] + " " + d.getDate() + ".";
   }
 
+  /* magyar keltezes raggal: 17-én, 20-án, 1-jén */
+  var A_NAP = [2,3,6,8,13,16,18,20,23,26,30];
+  function datumRagosan(d){
+    var n = d.getDate();
+    var rag = (n === 1) ? "-jén" : (A_NAP.indexOf(n) > -1 ? "-án" : "-én");
+    return d.getFullYear() + ". " + HO[d.getMonth()] + " " + n + rag;
+  }
+
   async function vane(url){
     try { var r = await fetch(url, {method:"HEAD"}); return r.ok; } catch (e) { return false; }
   }
 
   var MOST = null;   /* az eppen latott lecke szakaszszine */
 
+  /* Egyszerre egy lecke latszik: az, ahol a tanulo tart.
+     A korabbiak egy nyithato sav alatt maradnak, a kesobbiek nem jelennek meg. */
+  function leckeSor(h, szin, kiemelt){
+    var li = document.createElement("li");
+    li.className = "n-" + szin + (h.zaro ? " zarohet" : "");
+    var b = document.createElement("button");
+    b.type = "button"; b.className = kiemelt ? "nyit most" : "nyit";
+    b.innerHTML = '<span class="sorszam">' + h.szam + '. lecke</span>' +
+                  '<span class="cim">' + h.cim + '</span>' +
+                  (h.zaro ? '<span class="datum">záróhét — nincs új anyag</span>' : '');
+    vane(h.fajl).then(function(van){
+      if (!van) {
+        b.disabled = true; b.className = "nyit zarva";
+        b.insertAdjacentHTML("beforeend",
+          '<span class="datum"><em class="jel">még nem nyílt meg</em></span>');
+      } else {
+        b.addEventListener("click", function(){ leckeKi(h); });
+      }
+    });
+    li.appendChild(b);
+    return li;
+  }
+
   async function lancKi(){
     lista.innerHTML = "";
-    (function(){
-      var most = aktualisHet();
-      var fej = document.createElement("li");
-      fej.className = "holtartasz";
-      var mind = false;
-      try { mind = localStorage.getItem("ikana-mind") === "1"; } catch (e) {}
-      fej.innerHTML = (most < 1
-        ? '<strong>A tanítás csütörtökönként nyílik.</strong> Az első lecke ' +
-          datumSzoval(nyitasNapja(1)) + '-án.'
-        : (most >= 49
-          ? '<strong>A negyvenkilencedik heted.</strong> Végigmentél a körön.'
-          : '<strong>A ' + most + '. heted.</strong> A következő lecke ' +
-            datumSzoval(hetNapja(most + 1)) + '-án nyílik, csütörtökön.')) +
-        '<br><button type="button" id="mindgomb" class="apro">' +
-        (mind ? 'heti ütemben kérem' : 'mutasd mind') + '</button>';
-      lista.appendChild(fej);
-      setTimeout(function(){
-        var g = document.getElementById("mindgomb");
-        if (!g) return;
-        g.onclick = function(){
-          try { localStorage.setItem("ikana-mind", mind ? "0" : "1"); } catch (e) {}
-          lancKi();
-        };
-      }, 0);
-    })();
-    document.body.className = "negyed-fekete";
-    var szin = SZINEK[0], i = -1;
+    var most = aktualisHet();
+
+    /* a szinek es a szakaszok kiosztasa vegigmegy a lancon, de nem rajzol */
+    var szin = SZINEK[0], i = -1, szakasz = null, leckek = [];
     for (var n = 0; n < LANC.length; n++) {
       var e = LANC[n];
-      if (e.szakasz) {
-        i++; szin = SZINEK[i] || "fekete";
-        var fej = document.createElement("li");
-        fej.className = "szakaszfej n-" + szin;
-        fej.innerHTML = '<span class="rsz">' + e.szakasz + '</span>' +
-                        '<span class="nev">' + e.nev + '</span>' +
-                        '<span class="tart">' + e.tart + '</span>';
-        lista.appendChild(fej);
-        continue;
-      }
-      /* Tudas Konyv fejezet, ha erre a hetre esik */
-      (function(){
-        var kf = null;
-        for (var q = 0; q < KONYV.length; q++) { if (KONYV[q].het === e.szam) { kf = KONYV[q]; } }
-        if (!kf) return;
-        var most2 = aktualisHet();
-        try { if (localStorage.getItem("ikana-mind") === "1") { most2 = 49; } } catch (err) {}
+      if (e.szakasz) { i++; szin = SZINEK[i] || "fekete"; szakasz = e; continue; }
+      e.szin = szin; e.szakaszObj = szakasz;
+      leckek.push(e);
+    }
+
+    var fej = document.createElement("li");
+    fej.className = "holtartasz";
+    fej.innerHTML = (most < 1
+      ? '<strong>A tanítás csütörtökönként nyílik.</strong> Az első lecke ' +
+        datumRagosan(nyitasNapja(1)) + '.'
+      : (most >= 49
+        ? '<strong>A negyvenkilencedik heted.</strong> Végigmentél a körön.'
+        : '<strong>A ' + most + '. heted.</strong> A következő lecke ' +
+          datumRagosan(hetNapja(most + 1)) + ' nyílik, csütörtökön.'));
+    lista.appendChild(fej);
+    document.body.className = "negyed-fekete";
+
+    if (most < 1) { lista.hidden = false; return; }
+
+    var mostani = null;
+    for (var n = 0; n < leckek.length; n++) { if (leckek[n].szam === most) mostani = leckek[n]; }
+    if (!mostani) mostani = leckek[leckek.length - 1];
+    var sz = mostani.szin;
+    document.body.className = "negyed-" + sz;
+
+    if (mostani.szakaszObj) {
+      var szf = document.createElement("li");
+      szf.className = "szakaszfej n-" + sz;
+      szf.innerHTML = '<span class="rsz">' + mostani.szakaszObj.szakasz + '</span>' +
+                      '<span class="nev">' + mostani.szakaszObj.nev + '</span>' +
+                      '<span class="tart">' + mostani.szakaszObj.tart + '</span>';
+      lista.appendChild(szf);
+    }
+
+    /* a hetre eso Tudas Konyv fejezet */
+    for (var q = 0; q < KONYV.length; q++) {
+      if (KONYV[q].het !== most) continue;
+      (function(kf){
         var kli = document.createElement("li");
-        kli.className = "n-" + szin + " konyvsor";
+        kli.className = "n-" + sz + " konyvsor";
         var kb = document.createElement("button");
         kb.type = "button"; kb.className = "nyit konyv";
         kb.innerHTML = '<span class="sorszam">Tudás Könyv' +
                        (kf.resz ? ' · ' + kf.resz : '') + '</span>' +
                        '<span class="cim">' + kf.cim + '</span>' +
                        '<span class="datum">tanítás és feladat</span>';
-        if (e.szam > most2) {
-          kb.disabled = true; kb.className = "nyit konyv zarva";
-          kb.insertAdjacentHTML("beforeend",
-            '<span class="datum"><em class="jel">megnyílik ' + datumSzoval(hetNapja(e.szam)) + '</em></span>');
-        } else {
-          kb.addEventListener("click", function(){
-            leckeKi({ szam: 0, cim: "Tudás Könyv" + (kf.resz ? " · " + kf.resz : "") + " — " + kf.cim,
-                      fajl: kf.fajl, szin: szin });
-          });
-        }
-        kli.appendChild(kb); lista.appendChild(kli);
-      })();
-
-      e.szin = szin;
-      var li = document.createElement("li");
-      li.className = "n-" + szin + (e.zaro ? " zarohet" : "");
-      var b = document.createElement("button");
-      b.type = "button"; b.className = "nyit";
-      b.innerHTML = '<span class="sorszam">' + e.szam + '. lecke</span>' +
-                    '<span class="cim">' + e.cim + '</span>' +
-                    (e.zaro ? '<span class="datum">záróhét — nincs új anyag</span>' : '');
-      (function(h, gombja){
-        var most = aktualisHet();
-        try { if (localStorage.getItem("ikana-mind") === "1") { most = 49; } } catch (e) {}
-        vane(h.fajl).then(function(van){
-          if (!van) {
-            gombja.disabled = true; gombja.className = "nyit zarva";
-            gombja.insertAdjacentHTML("beforeend",
-              '<span class="datum"><em class="jel">még nem nyílt meg</em></span>');
-          } else if (h.szam > most) {
-            gombja.disabled = true; gombja.className = "nyit zarva";
-            gombja.insertAdjacentHTML("beforeend",
-              '<span class="datum"><em class="jel">megnyílik ' +
-              datumSzoval(hetNapja(h.szam)) + '</em></span>');
-          } else {
-            gombja.addEventListener("click", function(){ leckeKi(h); });
-            if (h.szam === most) { gombja.className = "nyit most"; }
-          }
+        kb.addEventListener("click", function(){
+          leckeKi({ szam: 0, cim: "Tudás Könyv" + (kf.resz ? " · " + kf.resz : "") + " — " + kf.cim,
+                    fajl: kf.fajl, szin: sz });
         });
-      })(e, b);
-      li.appendChild(b); lista.appendChild(li);
+        kli.appendChild(kb); lista.appendChild(kli);
+      })(KONYV[q]);
     }
+
+    lista.appendChild(leckeSor(mostani, sz, true));
+
+    /* a korabbiak elrejtve */
+    var korabbi = [];
+    for (var n = 0; n < leckek.length; n++) { if (leckek[n].szam < most) korabbi.push(leckek[n]); }
+    if (korabbi.length) {
+      var li = document.createElement("li");
+      li.className = "korabbisav";
+      var d = document.createElement("details");
+      var sum = document.createElement("summary");
+      sum.textContent = korabbi.length === 1
+        ? "a korábbi lecke" : "a korábbi " + korabbi.length + " lecke";
+      d.appendChild(sum);
+      var ul = document.createElement("ul");
+      ul.className = "hetek korabbi";
+      for (var n = korabbi.length - 1; n >= 0; n--) {
+        ul.appendChild(leckeSor(korabbi[n], korabbi[n].szin, false));
+      }
+      d.appendChild(ul);
+      li.appendChild(d);
+      lista.appendChild(li);
+    }
+
     lista.hidden = false;
     var bv = document.getElementById("bevez");
     bv.hidden = false;
