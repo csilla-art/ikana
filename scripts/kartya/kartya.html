@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="hu"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Cormorant;src:url("f/cormorant-garamond-latin-400-normal.woff2") format("woff2");font-weight:400}
+@font-face{font-family:Cormorant;src:url("f/cormorant-garamond-latin-ext-400-normal.woff2") format("woff2");font-weight:400;unicode-range:U+0100-024F,U+0259,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Cormorant;src:url("f/cormorant-garamond-latin-600-normal.woff2") format("woff2");font-weight:600}
+@font-face{font-family:Cormorant;src:url("f/cormorant-garamond-latin-ext-600-normal.woff2") format("woff2");font-weight:600;unicode-range:U+0100-024F,U+0259,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:PlexMono;src:url("f/ibm-plex-mono-latin-400-normal.woff2") format("woff2");font-weight:400}
+@font-face{font-family:PlexMono;src:url("f/ibm-plex-mono-latin-ext-400-normal.woff2") format("woff2");font-weight:400;unicode-range:U+0100-024F,U+0259,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Spectral;src:url("f/spectral-latin-400-normal.woff2") format("woff2");font-weight:400}
+@font-face{font-family:Spectral;src:url("f/spectral-latin-ext-400-normal.woff2") format("woff2");font-weight:400;unicode-range:U+0100-024F,U+0259,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px}
+body{background:#102E28;font-family:Spectral,Georgia,serif;-webkit-font-smoothing:antialiased}
+
+.lap{width:1080px;height:1350px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+
+/* --- fotó --- */
+.kep{position:relative;height:872px;flex:0 0 872px;overflow:hidden}
+.kep img{width:100%;height:100%;object-fit:cover;object-position:center 42%;display:block}
+.kep::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(to bottom,rgba(16,46,40,.10) 0%,rgba(16,46,40,0) 32%,rgba(16,46,40,.62) 100%)}
+
+.cimke{position:absolute;left:62px;bottom:46px;z-index:2;
+  font-family:PlexMono,monospace;font-size:21px;letter-spacing:.20em;text-transform:uppercase;
+  color:#F2EFE9;background:rgba(16,46,40,.55);border:1px solid rgba(217,178,103,.55);
+  padding:10px 18px;border-radius:3px;backdrop-filter:blur(2px)}
+
+/* --- szöveges rész --- */
+.also{flex:1;background:#102E28;padding:46px 62px 48px;display:flex;flex-direction:column}
+
+.szemoldok{font-family:PlexMono,monospace;font-size:19px;letter-spacing:.22em;text-transform:uppercase;
+  color:#D9B267;margin-bottom:22px}
+
+h1{font-family:Cormorant,Georgia,serif;font-weight:600;color:#F2EFE9;
+  font-size:82px;line-height:1.06;letter-spacing:-.005em;margin-bottom:0}
+h1.kicsi{font-size:70px;line-height:1.08}
+h1.nagyon-kicsi{font-size:60px;line-height:1.12}
+
+.vonal{width:86px;height:2px;background:#D9B267;margin:24px 0 22px;flex:0 0 auto}
+
+.alcim{font-family:Spectral,Georgia,serif;font-size:29px;line-height:1.44;color:#9FBCB0;max-width:860px}
+
+.talp{margin-top:auto;display:flex;align-items:baseline;justify-content:space-between;
+  padding-top:24px;border-top:1px solid rgba(242,239,233,.14)}
+.talp .nev{font-family:Cormorant,Georgia,serif;font-weight:400;font-size:36px;
+  letter-spacing:.26em;color:#F2EFE9}
+.talp .hol{font-family:PlexMono,monospace;font-size:19px;letter-spacing:.12em;color:#9FBCB0}
+</style></head>
+<body>
+<div class="lap">
+  <div class="kep">
+    <img id="foto" src="">
+    <span class="cimke" id="cimke"></span>
+  </div>
+  <div class="also">
+    <div class="szemoldok">Írások a női vonalról</div>
+    <h1 id="cim"></h1>
+    <div class="vonal"></div>
+    <p class="alcim" id="alcim"></p>
+    <div class="talp">
+      <span class="nev">IKANA</span>
+      <span class="hol" id="hol">ikana.hu</span>
+    </div>
+  </div>
+</div>
+</body></html>
