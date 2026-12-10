@@ -4,6 +4,15 @@ import io,re,os,json,glob,subprocess,tempfile,sys
 baj=[]
 if io.open('index.html',encoding='utf-8').read()!=io.open('404.html',encoding='utf-8').read():
     baj.append('404.html nem egyezik az index.html-lel (a cikkoldalak ezen keresztul jonnek) — masold at')
+# Az iraslapok az index.html masolatai, csak a fejlecuk mas. Ha az index.html
+# valtozott, ujra kell generalni oket, kulonben a megosztott lapok elavulnak.
+_torzs = io.open('index.html',encoding='utf-8').read().split('</head>',1)[-1]
+_elavult = [p for p in sorted(glob.glob('irasok/*/index.html'))
+            if io.open(p,encoding='utf-8').read().split('</head>',1)[-1] != _torzs]
+if _elavult:
+    baj.append('%d iraslap elavult az index.html-hez kepest — futtasd: '
+               'node scripts/irasok-kigyujt.js && python3 scripts/irasok.py (%s…)'
+               % (len(_elavult), _elavult[0]))
 for p in ['index.html','404.html','rendszer/index.html','zart/index.html']+glob.glob('unnep/*.html'):
     if not os.path.exists(p): continue
     s=io.open(p,encoding='utf-8').read(); d=os.path.dirname(p)
