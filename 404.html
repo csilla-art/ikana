@@ -55,9 +55,6 @@
 .cs-ket{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin:0 0 20px}
 .cs-kartya{flex:1 1 220px;max-width:280px;padding:20px 16px;border:1px solid var(--rule);border-radius:3px}
 .cs-cim{margin:0 0 14px;font:400 .68rem/1 var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
-.cs-gomb{display:inline-block;padding:13px 30px;border-radius:3px;background:var(--brass);color:#102e28;
-  text-decoration:none;font:400 1rem/1 var(--display);letter-spacing:.02em;transition:opacity .15s}
-.cs-gomb:hover{opacity:.86}
 .cs-qr{margin:0}
 .cs-qr img{width:168px;height:168px;background:#fff;padding:9px;border-radius:3px}
 .cs-ap{margin:12px 0 0;font-size:.85rem;line-height:1.55;color:var(--muted)}
@@ -73,6 +70,14 @@
 .cs-osszeg span{font-size:1rem;color:var(--muted);margin-left:2px}
 .cs-alatt{margin:7px 0 0;font-size:.85rem;color:var(--muted)}
 .cs-ar{margin:0 0 4px!important;font:400 1.85rem/1.15 var(--display);color:var(--ink)}
+.cs-gombok{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:24px 0 16px}
+.cs-gomb{flex:1 1 210px;max-width:270px;text-align:center;padding:13px 18px;border:1px solid var(--brass);border-radius:3px;
+  font:400 .72rem/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;
+  color:var(--brass);text-decoration:none;transition:background .18s}
+.cs-gomb:hover{background:rgba(217,178,103,.12)}
+.cs-gomb-fo{background:rgba(217,178,103,.14)}
+@media (max-width:560px){ .cs-gombok{flex-direction:column;align-items:stretch} .cs-gomb{text-align:center} }
+
 @media (max-width:560px){ .cs-arak{flex-direction:column;align-items:center}
 .cs-arak .cs-opcio{flex:0 0 auto;width:100%;max-width:260px} }
 
@@ -663,7 +668,11 @@ a.entry:hover h3,a.entry:focus-visible h3{color:var(--plum)}
     </div>
   </div>
   <p class="cs-mod">Te választasz, és utólag is váltogathatod. Ugyanazt kapod mind a két módon — az egész évet, az első naptól. Aki egyben fizet, kevesebbet fizet összesen; a havi részlet bizalmon alapul, és nem vonok le semmit automatikusan.</p>
-  <p class="cs-szamla">A fizetés módját a megnyitás előtti levélben küldöm — iratkozz fel lentebb, és megírom. A számlát utána küldöm e-mailben. Amint megérkezett a fizetés, kapod a belépési jelszót és a linket.</p>
+  <div class="cs-gombok">
+    <a class="cs-gomb" href="https://wise.com/pay/r/3lxCELRJ5DjLbtc" target="_blank" rel="noopener">Fizetek havonta &middot; 9 900 Ft</a>
+    <a class="cs-gomb cs-gomb-fo" href="https://wise.com/pay/r/bw8Bzbh4LpEZfM0" target="_blank" rel="noopener">Fizetek egyben &middot; 99 000 Ft</a>
+  </div>
+  <p class="cs-szamla">A fizetés a Wise felületén történik, banki átutalással. A fizetéssel elfogadod az <a href="jog/aszf.html">Általános Szerződési Feltételeket</a> és az <a href="jog/adatkezeles.html">Adatkezelési tájékoztatót</a>. Amint megérkezett a fizetés, küldöm a számlát, a belépési jelszót és a linket.</p>
 </div>
 <form class="signup" id="ikana-signup" novalidate>
   <p class="hp" hidden aria-hidden="true"><label>Hagyd üresen: <input name="website" tabindex="-1" autocomplete="off"></label></p>
