@@ -66,6 +66,15 @@ TOMENY_CIM = {
     "harom-eljaras": "Három szó, három eljárás, egy cél",
     "jobb-anya": "A jobb anyából lett a boszorkány",
     "doboló": "A nő, aki dobolt, és az anyja, aki tartotta a tüzet",
+    "akadaly-datum": "Akadály vagy kifogás — hogyan dől el",
+    "ami-otthon": "Ami otthon van, azzal kell kezdeni",
+    "halasztas": "A halasztás, ami jól van öltözve",
+    "egy-dolog-volt": "Amit a magyar szavak még őriznek",
+    "nyelv-orzi": "A nyelv őrzi, amit az ember elfelejtett",
+    "ige-irany": "Egy ige, egy irány, egy évszak",
+    "magunkon": "Amikor már magunkon végezzük el",
+    "aznap-kezdodik": "Aznap kezdődik, amikor előveszed",
+    "anyanal-jobb": "A szó, ami azt jelentette: az anyánál is jobb",
 }
 
 MISZTIKUS_CIM = {
@@ -97,6 +106,14 @@ TANFOLYAM_CIM = {
     "tarto-szerep": "A tartó szerep nem alárendelt szerep",
     "ket-no": "Két nő, két szerep, egy munka",
     "birtokaban": "Az erődnek a birtokában lenni",
+    "megdicser": "Amit nem csinálsz meg, azt senki nem dicséri meg",
+    "mindent-megtesz": "Miért nem látod, mit szeretnél",
+    "fogyo-hold": "A fogyó hold hete — az elengedés ideje",
+    "dobot-melegitette": "A másik szerep a tűz körül",
+    "tarto-volt": "A tartó szerep a női vonalban",
+    "nelkuled": "Aki nélkül a másik nem tudta volna",
+    "kilencedike": "Három nap a hónapban, ami csak a tiéd",
+    "harom-nap": "Három kijelölt nap minden hónapban",
 }
 
 
@@ -124,11 +141,15 @@ def main():
         a = cikkek.get(slug)
         if not a:
             continue
-        cim = IRAS_CIM.get(slug, tiszta(a["title"]))
         leir = tiszta(a.get("teaser") or a.get("sub"))
         valt = f.rsplit("-", 1)[1][0]
-        if valt != "1":
-            cim = cim + " — " + tiszta(a["title"])[:40]
+        # valtozatonkent mas cim, hogy ne legyen ket egyforma pin
+        if valt == "1":
+            cim = IRAS_CIM.get(slug, tiszta(a["title"]))
+        elif valt == "2":
+            cim = tiszta(a["title"])
+        else:
+            cim = tiszta(a.get("sub") or a.get("teaser")) or tiszta(a["title"])
         sorok.append({
             "Fájl": "ki-pin/" + f,
             "Tábla": TABLA_IRAS,
@@ -173,6 +194,28 @@ def main():
             "Alt-szöveg": "Ikana-kártya a tanfolyamból: " + mondat,
             "Link": "%s/#tanfolyam" % ALAP,
         })
+
+    sorok.insert(0, {
+        "Fájl": "evkor-pin/nyolc-unnep.jpg",
+        "Tábla": TABLA_UNNEP,
+        "Pin címe": "A magyar évkör nyolc ünnepe — dátumokkal",
+        "Leírás": ("A nyolc ünnep és a napjuk egy lapon: téli napforduló, Fény ünnepe, "
+                   "tavaszi napéjegyenlőség, Életfa ünnep, Ispiláng, Ikana ünnepe, "
+                   "őszi napéjegyenlőség, a küszöb ünnepe. Tedd el, egész évre szól. " + HIVAS),
+        "Alt-szöveg": "Ikana-kártya: a magyar évkör nyolc ünnepe dátumokkal, holdas tóparti képen",
+        "Link": "%s/unnep/" % ALAP,
+    })
+
+    # ket pin ne vigye ugyanazt a cimet
+    latott = {}
+    for sor in sorok:
+        c = sor["Pin címe"]
+        if c in latott:
+            latott[c] += 1
+            toldat = [" — a női vonalról", " — Ikana", " — írás"][min(latott[c] - 1, 2)]
+            sor["Pin címe"] = (c + toldat)[:100]
+        else:
+            latott[c] = 1
 
     mezok = ["Fájl", "Tábla", "Pin címe", "Leírás", "Alt-szöveg", "Link"]
     with io.open("/tmp/ikana-pinterest.csv", "w", encoding="utf-8-sig", newline="") as f:

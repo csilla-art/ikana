@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="hu"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Cormorant;src:url("f/cormorant-garamond-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal}
+@font-face{font-family:Cormorant;src:url("f/cormorant-garamond-latin-ext-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;unicode-range:U+0100-024F,U+0259,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Cormorant;src:url("f/cormorant-garamond-latin-600-normal.woff2") format("woff2");font-weight:600;font-style:normal}
+@font-face{font-family:Cormorant;src:url("f/cormorant-garamond-latin-ext-600-normal.woff2") format("woff2");font-weight:600;font-style:normal;unicode-range:U+0100-024F,U+0259,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:PlexMono;src:url("f/ibm-plex-mono-latin-400-normal.woff2") format("woff2");font-weight:400}
+@font-face{font-family:PlexMono;src:url("f/ibm-plex-mono-latin-ext-400-normal.woff2") format("woff2");font-weight:400;unicode-range:U+0100-024F,U+0259,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1000px;height:1500px}
+body{background:#0b211c}
+
+.lap{width:1000px;height:1500px;position:relative;overflow:hidden;background:#0b211c;
+  padding:84px 72px 76px;display:flex;flex-direction:column}
+
+.hatter{position:absolute;inset:0;z-index:0}
+.hatter img{width:100%;height:100%;object-fit:cover;filter:saturate(.62) brightness(.80)}
+.hatter::after{content:"";position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 42%, rgba(11,33,28,.72) 0%, rgba(11,33,28,.90) 55%, rgba(11,33,28,.98) 100%)}
+
+.mag{position:relative;z-index:1;display:flex;flex-direction:column;height:100%}
+
+.fej{text-align:center;margin-bottom:40px}
+.fej .mi{font-family:PlexMono,monospace;font-size:18px;letter-spacing:.26em;
+  text-transform:uppercase;color:#D9B267;margin-bottom:18px}
+.fej h1{font-family:Cormorant,Georgia,serif;font-weight:600;font-size:74px;line-height:1.05;
+  color:#F4F1EA}
+.fej .al{font-family:Cormorant,Georgia,serif;font-style:italic;font-size:31px;
+  color:#9FBCB0;margin-top:14px}
+
+.vonal{width:76px;height:1px;background:rgba(217,178,103,.75);margin:34px auto 30px}
+
+.sorok{flex:1;display:flex;flex-direction:column;justify-content:center;gap:0}
+.s{display:flex;align-items:baseline;gap:20px;padding:15px 4px;
+  border-bottom:1px solid rgba(244,241,234,.11)}
+.s:last-child{border-bottom:0}
+.s .d{font-family:PlexMono,monospace;font-size:19px;letter-spacing:.1em;color:#D9B267;
+  flex:0 0 196px;white-space:nowrap}
+.s .n{font-family:Cormorant,Georgia,serif;font-size:39px;color:#F4F1EA;line-height:1.2}
+
+.talp{text-align:center;margin-top:34px}
+.talp .nev{font-family:Cormorant,Georgia,serif;font-size:34px;letter-spacing:.32em;color:#F4F1EA}
+.talp .hol{display:block;font-family:PlexMono,monospace;font-size:17px;letter-spacing:.14em;
+  color:#9FBCB0;margin-top:12px}
+</style></head>
+<body>
+<div class="lap">
+  <div class="hatter"><img src="m_hold-stegen.jpg"></div>
+  <div class="mag">
+    <div class="fej">
+      <div class="mi">A magyar évkör</div>
+      <h1>Nyolc ünnep<br>egy évben</h1>
+      <div class="al">Tedd el — egész évre szól.</div>
+    </div>
+    <div class="vonal"></div>
+    <div class="sorok">
+      <div class="s"><span class="d">dec. 21.</span><span class="n">Téli napforduló</span></div>
+      <div class="s"><span class="d">febr. 2.</span><span class="n">Fény ünnepe</span></div>
+      <div class="s"><span class="d">márc. 20.</span><span class="n">Tavaszi napéjegyenlőség</span></div>
+      <div class="s"><span class="d">máj. 1.</span><span class="n">Életfa ünnep</span></div>
+      <div class="s"><span class="d">jún. 21.</span><span class="n">Ispiláng</span></div>
+      <div class="s"><span class="d">aug. 15.</span><span class="n">Ikana ünnepe</span></div>
+      <div class="s"><span class="d">szept. 23.</span><span class="n">Őszi napéjegyenlőség</span></div>
+      <div class="s"><span class="d">nov. 1.</span><span class="n">A küszöb ünnepe</span></div>
+    </div>
+    <div class="talp"><span class="nev">IKANA</span><span class="hol">ikana.hu</span></div>
+  </div>
+</div>
+</body></html>

@@ -16,19 +16,23 @@ MUNKA = "/tmp/kartya"
 # Masodik (harmadik) kep a keptarbol azoknak, ahol az irasban csak egy van.
 # A parositas a tartalomhoz igazodik, nem veletlen.
 TOVABBI = {
-    "soos-peter":    ["img/keptar/padlas-szarito.jpg"],
-    "ukapa-full":    ["img/keptar/meszelt-fal.jpg"],
-    "lattad-szoltal":["img/keptar/naplo-tea.jpg"],
-    "ket-szo":       ["img/keptar/harom-ko-mohan.jpg"],
-    "kerdes-1885":   ["img/keptar/papir-kerdesek.jpg"],
-    "najduk":        ["img/keptar/tel-gyertya.jpg"],
-    "perekben-no":   ["img/keptar/osz-alma-ko.jpg"],
-    "elso-szint":    ["img/keptar/patak-ametiszt.jpg"],
-    "masodik-szint": ["img/keptar/hold-padon.jpg"],
-    "szabadsag":     ["img/keptar/kuszob-gyertya.jpg"],
-    "magam":         ["img/keptar/arates-kenyer.jpg"],
-    "magyarazod":    ["img/keptar/kosar-reten.jpg"],
-    "villamharito":  ["img/keptar/no-esoben-tancol.jpg"],
+    "majd-ha-lesz-idom": ["img/orso-1280.jpg"],
+    "kikelet":        ["img/hovirag-1280.jpg"],
+    "jobb-anya":      ["img/fuvek-asztalon-1280.jpg"],
+    "boldog":         ["img/nyari-ko-1280.jpg"],
+    "soos-peter":     ["img/keptar/padlas-szarito.jpg", "img/kosar-mezon-1280.jpg"],
+    "ukapa-full":     ["img/keptar/meszelt-fal.jpg", "img/oszi-tusko-1280.jpg"],
+    "lattad-szoltal": ["img/keptar/naplo-tea.jpg", "img/naplemente-nadas-1280.jpg"],
+    "ket-szo":        ["img/keptar/harom-ko-mohan.jpg", "img/mozsar-1280.jpg"],
+    "kerdes-1885":    ["img/keptar/papir-kerdesek.jpg", "img/vasznon-szarad-1280.jpg"],
+    "najduk":         ["img/keptar/tel-gyertya.jpg", "img/kodos-gyertya-1280.jpg"],
+    "perekben-no":    ["img/keptar/osz-alma-ko.jpg", "img/patak-gyogynoveny-1280.jpg"],
+    "elso-szint":     ["img/keptar/patak-ametiszt.jpg", "img/patak-no-1280.jpg"],
+    "masodik-szint":  ["img/keptar/hold-padon.jpg", "img/naplemente-fak-1280.jpg"],
+    "szabadsag":      ["img/keptar/kuszob-gyertya.jpg", "img/steg-no-1280.jpg"],
+    "magam":          ["img/keptar/arates-kenyer.jpg", "img/aug1-kenyer-1280.jpg"],
+    "magyarazod":     ["img/keptar/kosar-reten.jpg", "img/teli-gyertya-1280.jpg"],
+    "villamharito":   ["img/keptar/no-esoben-tancol.jpg", "img/kerti-kor-1280.jpg"],
 }
 
 
