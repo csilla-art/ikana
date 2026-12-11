@@ -13,6 +13,7 @@ function kivag(kezdes, zaras) {
 
 const kod = kivag('const ARTICLES = [', '];').replace('const ARTICLES', 'var ARTICLES')
   + '\n' + kivag('ARTICLES.push(', ');')
+  + '\n' + kivag('ARTICLES.unshift(', ');')
   + "\nfs.writeFileSync('/tmp/articles.json', JSON.stringify(ARTICLES.map(a => ({"
   + "id: a.id, tag: a.tag || '', title: a.title, teaser: a.teaser || '',"
   + "sub: a.sub || '', body: a.body || ''})), null, 1));"
