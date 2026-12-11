@@ -601,6 +601,26 @@ body>header.site-head,body>main,body>footer{position:relative;z-index:1}
 .doors button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--plum)}
 .doors button:hover{color:var(--ink)}
 .doorhint{color:var(--muted);font-size:.93rem;margin:14px 0 0;font-style:italic}
+.kmezo{width:100%;max-width:26rem;margin:18px auto 0;display:block;padding:13px 15px;
+  background:rgba(14,48,42,.55);border:1px solid var(--rule);border-radius:3px;
+  color:var(--ink);font:400 1rem/1.4 var(--display)}
+.kmezo::placeholder{color:var(--muted)}
+.kmezo:focus{outline:none;border-color:var(--brass)}
+.ktalalat{list-style:none;padding:0;margin:20px 0 0}
+.ktalalat li{border-top:1px solid var(--rule);padding:15px 0}
+.ktalalat h3{margin:0 0 5px;font-weight:400;font-size:1.12rem}
+.ktalalat h3 a{color:var(--ink);text-decoration:none;border-bottom:1px solid rgba(217,178,103,.45)}
+.ktalalat .hol{font:500 .62rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--brass)}
+.ktalalat p{margin:6px 0 0;color:var(--muted);font-size:.93rem;line-height:1.55}
+.ktalalat mark{background:rgba(217,178,103,.26);color:var(--ink);padding:0 2px;border-radius:2px}
+.ksemmi{color:var(--muted);margin:20px 0 0;text-align:center;font-style:italic}
+.helyek{list-style:none;padding:0;margin:18px 0 0}
+.helyek li{border-top:1px solid var(--rule);padding:14px 0}
+.helyek .n{font-size:1.1rem}
+.helyek .d{color:var(--muted);font-size:.9rem;margin:4px 0 8px;line-height:1.5}
+.helyek a{display:inline-block;margin:0 14px 0 0;font:500 .68rem/1 var(--mono);
+  letter-spacing:.1em;text-transform:uppercase;color:var(--plum);text-decoration:none;
+  border-bottom:1px solid rgba(127,216,198,.4);padding-bottom:3px}
 
 ol.index,ul.index{list-style:none;margin:16px 0 0;padding:0;border-top:1px solid var(--rule)}
 ol.index li,ul.index li{border-bottom:1px solid var(--rule)}
@@ -648,6 +668,8 @@ a.entry:hover h3,a.entry:focus-visible h3{color:var(--plum)}
     <button role="tab" id="d-ido" aria-selected="false">Idő</button>
     <button role="tab" id="d-szo" aria-selected="false">Szó</button>
     <button role="tab" id="d-ember" aria-selected="false">Ember</button>
+    <button role="tab" id="d-hely" aria-selected="false">Hely</button>
+    <button role="tab" id="d-kereses" aria-selected="false">Keresés</button>
   </div>
   <p class="doorhint" id="doorhint"></p>
   <div id="doorbody"></div>
@@ -1958,6 +1980,314 @@ ARTICLES.push(
 
 /* A rabakozi tudok harom irasa — 2026. december */
 ARTICLES.unshift(
+{id:"negy-falu", tag:"Rábapatona, Acsalag, Maglóca, Barbacs", title:"Nem egy ember volt. Egy kör volt.",
+ teaser:"Egy gyógyított, egy a történetet tudta, egy látott. Négy falu, nem országos mozgalom.",
+ sub:"Kik voltak a rábaközi tudók, és miért volt rájuk szükség egyáltalán.",
+ body:`<h2>Figyelj csak egy percre</h2>
+<p class="yes"><span>Volt már, hogy éjjel lett beteg valakid.</span><span>És tudtad, kit kell hívni.</span><span>Volt, hogy tíz perc alatt ott volt a segítség.</span><span>Volt, hogy csak telefonálni kellett.</span><span>Gondolj bele, hogy ez nincs.</span><span>Se orvos, se telefon, se út.</span><span>Akkor kihez mennél?</span></p>
+<h2>Miért volt rájuk szükség egyáltalán</h2>
+<p>Ezt a legkönnyebb elfelejteni, pedig ez az egész magyarázata.</p>
+<p>A 19. század végén orvos csak a városokban volt. Állatorvos járásonként ha egy.</p>
+<p>Egy rábaközi faluban, ha éjjel megbetegedett a gyerek, <strong>nem volt kihez menni.</strong></p>
+<p class="pull">Ezért volt tudó. Nem azért, mert a falu babonás volt. Azért, mert nem volt más.</p>
+<h2>A gyógyító</h2>
+<p><strong>„Tudós” Nagy Ferenc, 1883–1970, Rábapatona.</strong></p>
+<p>Nagygazda volt. Nem vándorló kuruzsló, nem szegény ember, aki ebből élt.</p>
+<p>Hozzá jártak a faluban a bajaikkal. Annyira, hogy a plébánosnak nem tetszett.</p>
+<p>Templomba nem járt. Istenfélő volt, de nem járt. Ez a két mondat egymás mellett áll a gyűjtésben, és nem magyarázza meg senki.</p>
+<p>A tudását a körön belül gondosan továbbadta. Kifelé nem adta — még annak a néprajzkutatónak sem, akit pedig szeretett és nagyra becsült.</p>
+<p>Egy részt így vesztettünk el. A többit ezért őrizte meg.</p>
+<h2>És van róla másik forrás is</h2>
+<p>Nagy Ferencről nem csak egy anyag beszél.</p>
+<p>Megírta őt <strong>Timaffy László</strong> néprajzkutató is, a kisalföldi népmondák 1992-es gyűjteményében. Ott úgy szerepel, mint a táj talán utolsó tudósa, aki 1970-ben halt meg.</p>
+<p>Timaffy azt írja, hogy a Kisalföldön sokan ismerték, és alig van falu, ahol ne gyógyított volna meg valakit.</p>
+<p>Két külön forrás, két külön szerző, ugyanaz az ember, ugyanazzal a faluval és ugyanazzal az évszámmal.</p>
+<p>És van benne egy csavar. Nagy Ferenc éppen Timaffynak nem volt hajlandó átadni a tudást — pedig szerette és nagyra becsülte. Timaffy mégis megírta, amit kívülről látott.</p>
+<p>Ennél tisztességesebben nehezen lehetett volna.</p>
+<h2>És akik mellette álltak</h2>
+<p><strong>Bendes József, 1902–1992, Acsalag.</strong> Ő nem gyógyított. A kör történetét és törvényeit tudta, és táltosok egész sorára hivatkozott név szerint.</p>
+<p><strong>Giczi János</strong>, Barbacs. Aszkéta volt és látó. Gyógyítással nem foglalkozott. Róla külön írás szól.</p>
+<p>A gyűjtés megnevezett közlői többnyire földművesek voltak: Kovács András Barbacson, Dombos János Imre és Farkas Sándor Maglócán, Bendes József Acsalagon, és Dombos-né Teréz asszony, szintén Maglócán.</p>
+<p class="pull">Négy falu. Nem egy országos mozgalom.</p>
+<h2>Amit ebből meg lehet tanulni</h2>
+<p>Egy gyógyított. Egy másik a történetet tudta. Egy harmadik látott.</p>
+<p>Egyik sem adta ki magát többnek. És egyiknek sem ez volt a kenyere: mindegyiknek volt földje és munkája.</p>
+<p>Ez a mai „mindenhez értek” világban majdnem idegen. Ott egy ember egy dolgot tudott, és a többit rábízta arra, aki azt tudta.</p>
+<h2>Egy dolog, amit meg lehet csinálni</h2>
+<p>Írd le három ember nevét, akikhez fordulni szoktál, és mellé azt, <strong>miben</strong>.</p>
+<p>Ha mind a háromnál ugyanaz áll, akkor nincs köröd, csak egy embered. Az kevés — neki is.</p>
+<p>Ha üresen marad, az a legfontosabb sor, amit ezen a héten megírhatsz.</p>
+<blockquote><span class="t">A tanítás</span>
+<p>Nem egy nagy tudós volt, akinek mindenhez volt szava.</p>
+<p>Négy faluban, néhány ember, és mindegyiknek megvolt a maga dolga. Együtt tudták, külön-külön nem.</p>
+<p>És ez jó hír, mert azt jelenti, hogy nem kell mindent tudnod.</p>
+<p>Elég tudnod, <strong>kit kérdezz meg.</strong> Ez száz éve is így működött, és ma is így működik.</p></blockquote>
+<h2>Kérdések</h2>
+<section class="qa"><p class="q">Honnan tudjuk, hogy ezek az emberek léteztek?</p><p>Megnevezett adatközlőként szerepelnek 20. századi néprajzi gyűjtésben, falvakkal és évszámokkal.</p><p>Nagy Ferencről két egymástól független forrás ír, ugyanazzal a faluval és évszámmal.</p></section>
+<section class="qa"><p class="q">Miért nem adta át a tudását kifelé?</p><p>A gyűjtés szerint a körön belül gondosan továbbadta, kifelé nem. Ennek okát nem ismerjük.</p><p>Az eredménye viszont ismert: egy rész elveszett, a többi megmaradt.</p></section>
+<section class="qa"><p class="q">Ez a magyar ősvallás?</p><p>Nem állítom, és a források sem állítják. Négy faluról és néhány megnevezett emberről van szó, a 19–20. század fordulóján.</p></section>
+<p class="src">Rábaközi hagyomány. A tudók köre a Rábaközben, a soproni és a mosoni járásban élt a 20. századig. A közlők nevét, faluját és évszámát 20. századi néprajzi gyűjtés őrizte meg.</p>`},
+{id:"a-jo-koz", tag:"Rábaköz · Holt-Lunstad 2010", title:"Volt egy ember, akinek az volt a dolga, hogy odamenjen a férjhez",
+ teaser:"A kezelés egy része nem a betegen történt.",
+ sub:"A jó közről, és arról, amit egy rábaközi földműves egy mondatban tudott.",
+ body:`<h2>Figyelj csak egy percre</h2>
+<p class="yes"><span>Volt már, hogy nem te voltál a baj.</span><span>Hanem az, ahogy veled bántak.</span><span>Volt, hogy ezt mindenki látta.</span><span>És senki nem szólt.</span><span>Volt, hogy téged küldtek orvoshoz.</span><span>Nem azt, aki csinálta.</span><span>Pedig ott kellett volna kezdeni.</span></p>
+<h2>Egy mondat a közösségről</h2>
+<p>A rontás tíz sora után a gyűjtésben ott áll egy mondat, és az nem a betegségről szól:</p>
+<p><em>A jó köz nyitott, ki-ki szabad benne, de összetart. Ez a lölök nyugalmának az alapja.</em></p>
+<p>A jó közösség nyitott, mindenki szabad benne, de összetartanak. Ez a lélek nyugalmának az alapja.</p>
+<h2>Amit a kutatás mond erről</h2>
+<p>2010-ben száznegyvennyolc vizsgálat adatát vonták össze, <strong>háromszáznyolcezer emberről</strong>. Akinek erősebbek a kapcsolatai, ötven százalékkal nagyobb eséllyel élte túl a követési időt (<a href="https://journals.plos.org/plosmedicine/article/info:doi/10.1371/journal.pmed.1000316" target="_blank" rel="noopener">Holt-Lunstad és mts., 2010</a>).</p>
+<p>A kutatók szerint ez a hatás összemérhető az olyan jól ismert kockázati tényezőkkel, mint a dohányzás.</p>
+<p class="pull">Egy rábaközi földműves ezt egy mondatban tudta.</p>
+<p>Nem mérte, nem publikálta, és valószínűleg életében nem látott táblázatot. Csak nézte az embereket a faluban, és levonta a következtetést.</p>
+<h2>És most jön, ami a legmegdöbbentőbb</h2>
+<p>A kezelés egy része <strong>nem a betegen történt.</strong></p>
+<p>Ha azt látták, hogy valakit a fölötte lévők nyomnak, a tudó elment, és megszólította azokat.</p>
+<p>A férjeket is megszólította, ha azt látta, hogy belefojtják a szót és a gyöngédséget a feleségükbe.</p>
+<p>Olvasd el ezt még egyszer.</p>
+<p class="pull">Egy faluban, 1900 körül, volt egy ember, akinek az volt a dolga, hogy odamenjen a férjhez.</p>
+<p>Nem tanácsadó volt és nem terapeuta. Olyan ember volt, akinek a szava számított, és aki ezt arra használta, hogy a forrásnál szóljon, ne a tünetnél.</p>
+<h2>Amit ebből nem állítok</h2>
+<p>Nem állítom, hogy ez mindig használt. Egy mondat nem állít meg egy durva embert.</p>
+<p>Nem állítom azt sem, hogy ez megoldás a bántalmazásra. Nem az, és ma sem az.</p>
+<p>Amit állítok: <strong>abban a rendszerben a környezet is a kezelés része volt.</strong> Nem csak az, aki rosszul lett tőle.</p>
+<h2>Egy dolog, amit meg lehet csinálni</h2>
+<p>Gondolj valakire, akiről tudod, hogy nyomják.</p>
+<p>Ne tanácsot adj neki. Ne is mentsd meg. Csak <strong>mondd ki neki egyszer, hogy látod.</strong></p>
+<p>Egy mondat elég: „Látom, hogy ez neked sok.”</p>
+<p>Ennyi az, ami a te hatáskörödben van. És pont ennyi hiányzik a legtöbb helyen.</p>
+<blockquote><span class="t">A tanítás</span>
+<p>Száz éve egy faluban tudták, hogy az ember nem magában betegszik meg.</p>
+<p>Ezért a kezelés egy része kiment a házból, és megszólította azt, aki nyomta.</p>
+<p>Ma ezt nehezebb megtenni, mert nincs olyan ember, akinek ez a dolga, és akinek a szava súllyal esik.</p>
+<p>De a másik fele megvan: <strong>a köz</strong>. Az, hogy valaki lát téged, és te látsz valakit.</p>
+<p>És ez jó hír, mert ez nem intézmény. Ez te vagy, meg még valaki. Ennyiből már köz lesz.</p></blockquote>
+<h2>Kérdések</h2>
+<section class="qa"><p class="q">Ez azt jelenti, hogy a magány betegít?</p><p>Azt jelenti, hogy az erős kapcsolatok mérhetően együtt járnak a hosszabb túléléssel, sok vizsgálat összevont adatában.</p><p>Az ok-okozat ennél bonyolultabb, és ezt a kutatók maguk is így írják.</p></section>
+<section class="qa"><p class="q">És ha engem nyomnak?</p><p>Akkor az nem a te hibád, és nem is „rontás”. Ha bántalmazásról van szó, az nem beszélgetés kérdése — ott segítség kell, nem hagyomány.</p></section>
+<section class="qa"><p class="q">Miért éppen a férjeket?</p><p>Mert a gyűjtés ezt írja le név nélkül: ha a szót és a gyöngédséget belefojtották az asszonyba, oda mentek.</p><p>Nem én emelem ki. A forrás emeli ki.</p></section>
+<p class="src">Rábaközi hagyomány. A gyógyászatra vonatkozó részt 20. századi gyűjtés őrizte meg, megnevezett földműves közlőktől. A mondatok itt olvasható szövege a szerző átfogalmazása. A kutatási hivatkozások a szövegben, a maguk helyén állnak. Ez az írás nem orvosi tanács.</p>`},
+{id:"tunet-valodi", tag:"Funkcionális zavar · Charlesworth 2017", title:"A tünet valódi. A lelet üres.",
+ teaser:"Két lány, akiknél a vizsgálat nem mutatott semmit. Ennek ma neve van.",
+ sub:"Miért hatott az, amit a patonai tudós csinált — és miért nem kell hozzá csalás.",
+ body:`<h2>Figyelj csak egy percre</h2>
+<p class="yes"><span>Volt már, hogy valami nem működött a testedben.</span><span>És a lelet rendben volt.</span><span>Volt, hogy azt mondták: nincs semmi baja.</span><span>És te tudtad, hogy de.</span><span>Volt, hogy ettől még rosszabb lett.</span><span>Mert ha nincs neve, akkor te vagy a hibás.</span><span>Pedig van neve.</span></p>
+<h2>Két lány, és egy üres lelet</h2>
+<p>Az egyiknek rángott a keze. A másik két éven át nem tudott mankó nélkül járni.</p>
+<p>És semmi, amit a vizsgálatok ki tudtak volna mutatni.</p>
+<p>Ennek ma neve van: <strong>funkcionális neurológiai zavar</strong>.</p>
+<p class="pull">A tünet valódi. A szenvedés valódi. A járásképtelenség valódi.</p>
+<p>Csak nem szerkezeti károsodás okozza, hanem az, ahogy a működés elakad.</p>
+<p>És ez nem ritkaság: ez ma az egyik leggyakoribb ok, amivel valakit neurológiai rendelésre küldenek (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7850207" target="_blank" rel="noopener">gyakorlati áttekintés, 2021</a>).</p>
+<h2>Miért számít, hogy ki mondja ki</h2>
+<p>Ezeknél a bajoknál sokat nyom a latban, hogy valaki határozottan megnevezi, mi ez, és kimondja, hogy el fog múlni.</p>
+<p>A várakozás hatása ugyanis mérhető, és erősebb, mint gondolnánk.</p>
+<p>Annyira, hogy ma már úgy is vizsgálják: a betegnek <strong>előre megmondják</strong>, hogy amit kap, hatóanyag nélküli tabletta. Nincs benne semmi, és ezt tudja is.</p>
+<p>Még így is jobban lettek, mint akik semmit nem kaptak (<a href="https://pubmed.ncbi.nlm.nih.gov/28452193/" target="_blank" rel="noopener">Charlesworth és mts., 2017</a>).</p>
+<p>Vagyis nem a hazugság gyógyít. Hanem az, ha van valaki, aki foglalkozik veled, és van egy várható kimenetel.</p>
+<h2>És most nézd meg a száz évvel ezelőtti szerkezetet</h2>
+<p>Három látogatás: <strong>idő</strong>.</p>
+<p>Kézfogás, négyszemközt: <strong>figyelem</strong>.</p>
+<p>Végigkérdezett élet: <strong>a baj nevet kap</strong>.</p>
+<p>Előre kimondott kimenetel: <strong>várakozás</strong>.</p>
+<p>A patonai tudós nem csalt. Azt csinálta, amiről ma tudjuk, hogy ezeknél a bajoknál hat — csak nem így hívta.</p>
+<p>A néprajzkutató, aki személyesen ismerte, azt írta róla, hogy valószínűleg hipnotikus képessége lehetett. Ő maga nem így gondolta: ő azt tartotta, hogy a jó szellemei segítségével tud segíteni.</p>
+<p>Két magyarázat, egy ember. A harmadik lehetőség, hogy mind a kettőnek igaza van a maga nyelvén.</p>
+<h2>Amit ebből nem állítok</h2>
+<p>Nem állítom, hogy minden lelet nélküli panasz ilyen. Nem minden.</p>
+<p>Nem állítom azt sem, hogy ettől nem kell kivizsgálás. <strong>Pont fordítva:</strong> a funkcionális zavart is orvos állapítja meg, nem te magad, és nem egy cikk.</p>
+<p>És nem állítom, hogy aki beteg, az „csak gondolja”. Ez a mondat annyi kárt okozott már, hogy jobb lenne kivonni a forgalomból.</p>
+<h2>Egy dolog, amit meg lehet csinálni</h2>
+<p>Ha legközelebb orvosnál vagy, és azt hallod, hogy a lelet rendben van, kérdezd meg ezt az egyet:</p>
+<p><strong>„Akkor mi az, ami ezt okozza?”</strong></p>
+<p>Nem vitatkozni. Nevet kérni rá. A név önmagában is ér valamit — száz éve is ez volt a kezelés első fele.</p>
+<blockquote><span class="t">A tanítás</span>
+<p>Száz éve egy faluban nem volt se vizsgálat, se lelet. Volt helyette idő, figyelem és egy kimondott mondat.</p>
+<p>Ma van vizsgálat és lelet. Az idő és a figyelem fogyott el.</p>
+<p class="pull">A kettő nem egymás ellen van. Egymás mellé való.</p>
+<p>És itt a jó hír: amiből kevés van, abból te is tudsz adni. Egy végigkérdezett élet nem kerül semmibe, és nem kell hozzá se diploma, se engedély.</p></blockquote>
+<h2>Kérdések</h2>
+<section class="qa"><p class="q">Ez azt jelenti, hogy a baj a fejemben van?</p><p>Nem. A funkcionális zavarnál a működés akad el, nem a képzelet dolgozik.</p><p>A „csak gondolja” nem orvosi megállapítás, hanem lerázás.</p></section>
+<section class="qa"><p class="q">Akkor a placebo gyógyít?</p><p>Nem gyógyít. Enyhít bizonyos panaszokat, mérhetően, még akkor is, ha a beteg tudja, mit kap.</p><p>Ez a figyelemről és a várakozásról szól, nem a tablettáról.</p></section>
+<section class="qa"><p class="q">Akkor minek orvoshoz menni?</p><p>Mert azt, hogy mi nincs ott, csak vizsgálattal lehet kizárni. A funkcionális zavar diagnózis, nem maradékkategória.</p></section>
+<p class="src">Rábaközi hagyomány, 20. századi néprajzi gyűjtésből. A kutatási hivatkozások a szövegben, a maguk helyén állnak. Ez az írás nem orvosi tanács.</p>`},
+{id:"fuzfa-odva", tag:"Saját történet · családi emlékezet", title:"A hely tanít. Nem a tanító.",
+ teaser:"Egy fűzfa odvában jött rá a látomás. Aki ismeri a Hanyt, ezen nem csodálkozik.",
+ sub:"Arról, amiről a könyv egy szót sem ír, és amit a családban tudnak.",
+ body:`<h2>Figyelj csak egy percre</h2>
+<p class="yes"><span>Volt már, hogy egy helyen másképp éreztél.</span><span>Nem tudtad megmondani, miért.</span><span>Volt, hogy visszamentél oda.</span><span>Volt, hogy nem mondtad el senkinek.</span><span>Volt, hogy kinevették volna.</span><span>És volt hely, ahova nem akartál visszamenni.</span><span>Azt sem tudtad megmagyarázni.</span></p>
+<h2>Eddig a könyv beszélt</h2>
+<p>A könyv ennyit őriz Giczi Jánosról: aszkéta volt, bogaras, és kidobták a kéziratával együtt. Hogy miért írta meg, az nem áll benne.</p>
+<p>A családban tudják, miért.</p>
+<h2>Látomásai voltak</h2>
+<p>Látta a háborút, mielőtt eljött. Megjósolta.</p>
+<p>Nem transz volt, és nem révülés. <strong>Bevillanások.</strong></p>
+<p>Egy pillanat, és ott áll a kép. Aztán vége.</p>
+<p>Annyira megrémült attól, amit látott, hogy elment vele mindenhova. Nem hírnévért. Azért, mert nem bírta magában tartani.</p>
+<p>Innen van a kézirat. Nem tanítást írt le, és nem gyógymódokat. Azt írta le, amit látott.</p>
+<p>Szimbólumokban beszélt, mert másképp nem tudta elmondani. Valószínűleg ez volt az, amivel nem tudtak mit kezdeni. Nem a tartalom. A forma.</p>
+<h2>És most jön az, amiről a könyv egy szót sem ír</h2>
+<p>A látomás jellemzően <strong>egy fűzfa odvában</strong> jött rá.</p>
+<p>A Hanyban a fűz az, ami megmarad. Levágják, visszanő, kiodvasodik, és áll tovább.</p>
+<p>Egy öreg fűz odva felnőttnek is elég nagy. Belül sötét van, a hang nem úgy jön, mint kint, és a víz szaga ott áll a fában.</p>
+<p>Aki ott élt, annak ez nem rendkívüli hely. Ez egy fa a föld szélén.</p>
+<p>És mégis ott jött rá.</p>
+<h2>Nem mindegy, hol állsz</h2>
+<p>Ezt a legtöbb helyen fordítva tanítják. Hogy minden benned van, a hely meg csak díszlet.</p>
+<p>A rábaközi hagyomány nem ezt mondja. Vannak helyek, ahol tényleg jön. És ez nem ajándék.</p>
+<p>Fel kell rá készülni, mert nem biztos, hogy szembe tudsz nézni azzal, amit meglátsz.</p>
+<p class="pull">A hely tanít. Nem a tanító.</p>
+<p>Ha egy mondatban kellene elmondani, mi a Hany: szakrális hely. Vezethet kézen fogva, ha érzed, és alázatos vagy. Vagy megragad a hajadnál, és belevág a sárba.</p>
+<p>Mind a kettőre képes, és ugyanaz a hely. Erről szól a felkészülés. Nem technika és nem védelem. Annyi, hogy tudd, hová mentél be.</p>
+<h2>Amit egy nap alatt nem lehet megcsinálni</h2>
+<p>Aki lejön egy napra, megrugdossa a füvet, körülnéz, és visszamenekül a városba, az nem járt ott.</p>
+<p>Erről a vidékről kívülről nehéz beszélni. Aki soha nem élt a Hanyban, és mégis a rábaközi hagyományról beszél, az nagyon bátor ember.</p>
+<p>Ami itt tudás, az a talajból, a vízből és a fákból jön. Ezeket nem lehet elolvasni.</p>
+<h2>Egy dolog, amit meg lehet csinálni</h2>
+<p>Menj el egy helyre, ahol már jártál, és ahol jó volt. Nem kell messze lennie. Egy fa is elég.</p>
+<p>Állj meg ott <strong>tíz percre</strong>, telefon nélkül. Ne várj semmit, és ne akarj semmit.</p>
+<p>Ha jön valami, jön. Ha nem, akkor is eltelt egy jó tíz perc egy fa alatt. Ez a rosszabbik eset, és az sem rossz.</p>
+<blockquote><span class="t">A tanítás</span>
+<p>Gyerekkoromban imádtam bebújni a fűzfa odvába.</p>
+<p>Nem tudtam, mi az. Nem is kellett tudnom. Egyszerűen jó volt bent. Szerintem minden gyerek, aki ott élt, ugyanezt csinálta.</p>
+<p>Ma már csak simogatom a fákat. De azt megteszem, minden alkalommal.</p>
+<p>És ez a jó hír benne: ehhez nem kell se beavatás, se engedély, se régi tudás. Egy fa kell hozzá, és annyi idő, amennyit adsz neki.</p></blockquote>
+<h2>Kérdések</h2>
+<section class="qa"><p class="q">Ez most azt jelenti, hogy a fűzfa varázslatos?</p><p>Azt jelenti, hogy egy ember ott látta, amit látott, és ezt a családban így adták tovább.</p><p>Nem állítom, hogy a látomás úgy történt, ahogy elmondták. Azt állítom, hogy így adták tovább.</p></section>
+<section class="qa"><p class="q">Két forrás van. Melyik az igaz?</p><p>A könyv azt mondja: aszkéta volt, és kidobták a kéziratával. A család azt mondja: látomásai voltak, és azokat írta meg.</p><p>Mind a kettő itt áll. Egyik sem cáfolja a másikat — más oldalról néznek ugyanarra az emberre.</p></section>
+<section class="qa"><p class="q">És ha megijedek attól, ami jön?</p><p>Akkor ne menj belőle mélyebbre, mint ameddig jól vagy. Nincs olyan, hogy el kell jutni valahová.</p><p>Aki azt mondja, hogy van, az nem a te érdekedet nézi.</p></section>
+<p class="src">Rábaközi hagyomány és családi emlékezet. A látomásokról, a találkozóhelyről és a fűzfáról szóló rész a családban maradt fenn, nem néprajzi gyűjtésből származik.</p>`},
+{id:"a-szabaly", tag:"Rábaköz · 20. század", title:"Megkérték, hogy szedjen szét két házasságot",
+ teaser:"Nem tette meg. És nem azért, mert nem tudta volna.",
+ sub:"A hagyomány egyetlen kemény szabályáról, amit egy próbatétel hozott elő.",
+ body:`<h2>Figyelj csak egy percre</h2>
+<p class="yes"><span>Volt már, hogy valaki kipróbált.</span><span>Nem kérdezett. Csak beállított valamivel.</span><span>És figyelte, hogy mit lépsz.</span><span>Volt, hogy nem mondta el, mi a teljes történet.</span><span>Volt, hogy utólag derült ki, mibe kevert.</span><span>És volt, hogy te jártál jól azzal, hogy nemet mondtál.</span><span>Csak akkor még nem tudtad.</span></p>
+<h2>Egy újságíró, aki tudni akarta</h2>
+<p>A néprajzkutatónak volt egy újságíró barátja. Az újságírók már csak ilyenek: nem elhiszik, hanem megnézik.</p>
+<p>Ki akarta próbálni az öreget, akiről az egész környék azt tartotta, hogy bármit meg tud csinálni.</p>
+<p>A próba egyszerű volt. Elmegy hozzá egy asszonnyal, azt mondja, szerelmes belé, és megkéri a tudóst, hogy hozza össze őket.</p>
+<p>El is mentek. A tudós külön-külön beszélt velük négy-öt percig, aztán elküldte őket.</p>
+<p class="pull">Nem történt semmi.</p>
+<p>Hónapok múlva a barát ezt mondta: süsd meg a tudósodat, még egy kis bizsergést sem érzünk egymás iránt.</p>
+<h2>És akkor jött a szidás</h2>
+<p>A néprajzkutató később újra találkozott az öreggel. Nem dicséretet kapott.</p>
+<p>A tudós megszidta. Nem gondolta volna róla, hogy rosszat akar neki.</p>
+<p>Mert odavitte a barátját azzal az asszonnyal, hogy hozza őket össze — és elfelejtette megemlíteni, hogy <strong>mind a kettőnek van hites párja.</strong></p>
+<p>Aztán ezt mondta:</p>
+<p><em>Tuggya meg, hogy én senkit se ugrasztok szét a hites párja mellől.</em></p>
+<p>Tudja meg, hogy én senkit nem választok el a házastársától.</p>
+<h2>Olvasd el még egyszer</h2>
+<p>Volt egy öregember egy faluban, akiről az egész környék azt hitte, hogy bármit meg tud csinálni.</p>
+<p>Megkérték, hogy szedjen szét két házasságot.</p>
+<p>Nem tette meg.</p>
+<p>És nem azért, mert nem tudta volna. Azért, mert nem volt szabad.</p>
+<h2>Amit ebből nem állítok</h2>
+<p>Nem állítom, hogy a négy-öt perces beszélgetéstől bármi történt volna. Sem úgy, sem úgy.</p>
+<p>Az egész történetből egyetlen dolog ellenőrizhető, és az a mondat.</p>
+<p>Viszont ez nem utólagos szépítés. A néprajzkutatónak ez kifejezetten kellemetlen volt, hiszen ő vitte oda a barátját — <strong>és mégis leírta.</strong></p>
+<p>Az ember a maga kínos pillanatait nem szokta kitalálni.</p>
+<h2>Egy dolog, amit meg lehet csinálni</h2>
+<p>Gondolj egy dologra, amihez értesz. Mindegy, mi az: emberismeret, pénz, szép szó, főzés, számítógép.</p>
+<p>És írd le egy sorban, <strong>mire nem használod.</strong></p>
+<p>Ne azt, hogy mire jó. Azt, hogy hol a határ.</p>
+<p>Ha nincs ilyen sorod, akkor nincs határod sem. Az nem szabadság, hanem hiány.</p>
+<blockquote><span class="t">A tanítás</span>
+<p>A tudásnak nincs erkölcse. Az embernek van.</p>
+<p>Ez a hagyomány egyetlen kemény szabálya, és nem arról szól, mit tudsz.</p>
+<p class="pull">Nem az számít, mit tudsz. Az számít, mire nem használod.</p>
+<p>És ez jó hír, mert azt jelenti, hogy a szabály mindenkinek elérhető. Nem kell hozzá se adottság, se beavatás, se öreg mester a Hanyban.</p>
+<p>Annyi kell hozzá, hogy egyszer kimondd, mit nem csinálsz meg. És aztán tartsd magad hozzá, amikor senki nem látja.</p></blockquote>
+<h2>Kérdések</h2>
+<section class="qa"><p class="q">Akkor tudott ő bármit is?</p><p>Ezt nem tudom, és a történet nem is erről szól.</p><p>Arról szól, hogy amikor azt hitték róla, hogy bármit tud, akkor is nemet mondott.</p></section>
+<section class="qa"><p class="q">Ez nem egyszerű erkölcsi szabály, ami minden hagyományban megvan?</p><p>De, és ez nem baj. A rábaközi anyagban viszont ki van mondva, név szerint, egy konkrét esetre — nem elvként, hanem szidásként.</p><p>A kimondott szabály többet ér, mint a feltételezett.</p></section>
+<section class="qa"><p class="q">Mire nem használom — ez nem túl kevés?</p><p>Elsőre annak tűnik. Aztán az ember leül, és kiderül, hogy nehezebb leírni, mint gondolta.</p></section>
+<p class="src">Rábaközi hagyomány. A történeteket 20. századi néprajzi gyűjtés őrizte meg, megnevezett adatközlőktől, falvakkal és évszámokkal. A mondatok itt olvasható szövege a szerző átfogalmazása. Ez az írás nem orvosi tanács.</p>`},
+{id:"negy-jegy", tag:"Mecsér · 1776 → 20. század", title:"Egyetlen különlegesség sincs benne",
+ teaser:"Tizenkét növény, és egyik sem különleges. Ez benne a hír.",
+ sub:"Mit szedtek, mikor szedték, és miért nem írom le a recepteket.",
+ body:`<h2>Figyelj csak egy percre</h2>
+<p class="yes"><span>Volt már, hogy valaki teát ajánlott valamire.</span><span>És te udvariasan bólintottál.</span><span>Volt, hogy megittad, és jobb lett.</span><span>Volt, hogy megittad, és semmi.</span><span>Hallottál már csodanövényről, ami mindent megold.</span><span>És gyanús volt, de nem tudtad megfogalmazni, miért.</span><span>Pedig egyetlen kérdés eldönti.</span></p>
+<h2>Négy jegy szerint osztották</h2>
+<p>A kezelést négyfelé osztották, és a növény csak az egyik negyed volt.</p>
+<p>A <strong>tűz</strong> jegyében füstöléssel és égetéssel. A <strong>víz</strong> jegyében vízkúrákkal, gőzökkel és teákkal. A <strong>föld</strong> jegyében a növényekkel. Az <strong>ég</strong> jegyében a szellem erejével.</p>
+<p>A hideg víznek külön nagy szerepe volt. Aki járt már hideg zuhany alatt reggel, az tudja, hogy ez nem romantika.</p>
+<h2>És most jön a lista</h2>
+<p>Csalán. Bodzavirág. Hársvirág. Kamilla. Gyermekláncfű. Csipkebogyó. Kakukkfű. Nyírfalevél. Borókabogyó. Körömvirág. Lenmag. Fokhagyma.</p>
+<p>Nézd meg ezt a sort még egyszer.</p>
+<p class="pull">Egyetlen különlegesség sincs benne.</p>
+<p>Se sárkányfű, se holdfénynél szedett ritkaság, se olyasmi, amit csak egy beavatott ismer.</p>
+<p>Mind a tizenkettő ott nő az árokparton, a kertben vagy a mezőn. Nem kellett hozzá se bolt, se patika — ami jól jött, mert egyik sem volt a faluban.</p>
+<p>Tavasszal rügyet is gyűjtöttek, többféle fáról és bokorról, amikor a rügy még zárt. Ez nem mágia volt, hanem <strong>időzítés</strong>.</p>
+<h2>Egy dolog, ami ellenőrizhető</h2>
+<p>Itt nem mondok erősebbet, mint amit lehet. Néhány növénynek van mérhető hatása, sokról gyenge a bizonyíték, és a legtöbb vizsgálat nem arra az adagra vonatkozik, amit itt használtak.</p>
+<p>Egy dolog viszont ellenőrizhető, és valaki ellenőrizte is.</p>
+<p>A néprajzkutató összegyűjtött néhányat egy mecséri gyógyember receptjeiből, és összehasonlította őket egy <strong>1776-ból való orvosi könyvvel</strong>. Meglepően sok egyezést talált.</p>
+<p>Vagyis a falusi gyógyember nem a semmiből vette a szereit. <strong>Az orvostudomány két-háromszáz éves emlékét őrizte meg</strong>, akkor is, amikor az orvostudomány már rég továbblépett.</p>
+<p>Ez történeti állítás, nem gyógyászati. De ennyi igaz belőle, és ennyi elég.</p>
+<h2>És most az, amit nem írok le</h2>
+<p>A recepteket nem. Három okból, és mind a három komoly.</p>
+<p><strong>Egy:</strong> a keverékek százalékai középarányosak voltak, és emberre szabva változtak.</p>
+<p><strong>Kettő:</strong> a gyűjtés több helyen maga mondja ki, hogy az adagolást nem tudjuk.</p>
+<p><strong>Három,</strong> és ez a legfontosabb: van a megmaradt anyagban rákra és cukorbajra való recept is.</p>
+<p>Azok itt nem fognak megjelenni. Nem azért, mert titok, hanem azért, mert <strong>nincs az a tea, ami kigyógyít valakit a rákból</strong> — és aki ezzel próbálkozik kezelés helyett, az belehalhat.</p>
+<p>A növények továbbra is jók arra, amire jók. Egy hársfateának, egy kamillának, egy csalánnak megvan a helye. Csak nem ott.</p>
+<h2>Egy dolog, amit meg lehet csinálni</h2>
+<p>Válassz a tizenkettőből <strong>egyet</strong>, amelyik ott nő, ahol jársz.</p>
+<p>Ezen a héten ismerd meg annyira, hogy felismerd. Ne szedd le, ne főzd meg. Csak tudd, hol van.</p>
+<p>Ennyi az egész. A faluban is így kezdődött: előbb tudták, hol nő, és csak azután, hogy mire jó.</p>
+<blockquote><span class="t">A tanítás</span>
+<p>Ami ebből a leghasznosabb, az nem a recept, hanem a szerkezet.</p>
+<p>Négy irányból nézték az embert, és a növény csak az egyik volt. A másik három: a meleg, a víz és a figyelem.</p>
+<p>És jó hír, hogy a tizenkettőből tizenkettő megvan ma is. Ugyanott, ugyanúgy, ingyen.</p>
+<p>Amit elvesztettünk, az nem a növény. Az, hogy tudjuk, hol nő.</p></blockquote>
+<h2>Kérdések</h2>
+<section class="qa"><p class="q">Akkor ezek a növények gyógyítanak?</p><p>Némelyik segít némelyiken. Ennél többet nem állítok, és a forrás sem bír el többet.</p><p>Betegséggel orvoshoz kell menni. Ez nem ellentéte semminek.</p></section>
+<section class="qa"><p class="q">Miért nem írod le a recepteket?</p><p>Mert emberre szabták őket, mert az adagolás több helyen hiányzik, és mert van köztük olyan, ami ma orvoshoz tartozik.</p></section>
+<section class="qa"><p class="q">Mi az az 1776-os könyv?</p><p>Egy korabeli orvosi könyv, amivel a néprajzkutató összevetette a mecséri recepteket. Az egyezés történeti bizonyíték arra, hogy a tudás honnan jött — nem arra, hogy mit gyógyít.</p></section>
+<p class="src">Rábaközi hagyomány. A történeteket 20. századi néprajzi gyűjtés őrizte meg, megnevezett adatközlőktől, falvakkal és évszámokkal. A mondatok itt olvasható szövege a szerző átfogalmazása. Ez az írás nem orvosi tanács, és nem recept.</p>`},
+{id:"akiknek-jutott-nev", tag:"Maglóca, Mecsér, Bősárkány · 20. század", title:"Azt hittem, egyetlen név maradt. Több maradt.",
+ teaser:"Négy asszony, akit név szerint feljegyeztek. És egy orvos, aki tudta, mit ér a bába.",
+ sub:"A gyógynövényekhez többnyire a nők értettek. Az évszám és az életrajz mégis a férfiaké.",
+ body:`<h2>Figyelj csak egy percre</h2>
+<p class="yes"><span>Volt már, hogy tudtad a választ, és más mondta ki.</span><span>Volt, hogy a te munkád mellé más nevét írták.</span><span>Volt, hogy megkérdezték a férfit arról, amihez te értettél.</span><span>Volt, hogy azt mondták rád: „egy ismerősöm”.</span><span>Pedig volt neved.</span><span>És volt, hogy ez fel sem tűnt.</span><span>Csak utólag, amikor leírva láttad.</span></p>
+<h2>Egy tévedés, az enyém</h2>
+<p>Azt hittem, az asszonyokból egyetlen név maradt meg ebből a világból.</p>
+<p>Nem egy maradt. Több. Utánanéztem, és kiderült, hogy rosszul emlékeztem — ami kellemetlen, de legalább jó irányba.</p>
+<h2>Akiket név szerint feljegyeztek</h2>
+<p><strong>Dombos-né Teréz asszony</strong>, Maglóca. A 20. századi gyűjtés legfontosabb közlői között áll a neve, ugyanabban a sorban a férfiakkal.</p>
+<p><strong>„Peresztegi” Trézsi</strong>, táltos asszony. Rá a férfiak is hivatkoztak, tekintéllyel.</p>
+<p><strong>Erdős Kálmánné, Áder Terézia</strong>, Maglóca. A húszas és harmincas évek legtekintélyesebb bábája a vidéken.</p>
+<p><strong>Javas Sára néni</strong>, Bősárkány.</p>
+<p>Róla, Terézia asszonyról, a bősárkányi orvos, <strong>dr. Menyes János</strong> azt mondta, hogy többet tud, mint tíz szülész szakorvos együtt.</p>
+<p class="pull">Ezt egy orvos mondta egy falusi bábáról, a harmincas években.</p>
+<h2>Amit ő tudott</h2>
+<p>Terézia asszonytól maradt fenn például az, hogy régen nem csak ülő helyzetben szültek, hanem guggolva is.</p>
+<p>És hogy a vízben szülésnél is a guggolást tartották jónak.</p>
+<p>Ezt ma újrafelfedezésnek hívják. Ami azt jelenti, hogy valaki elfelejtette, és most büszke rá, hogy megint tudja.</p>
+<h2>Egy vonal, ami két asszonyon át jött</h2>
+<p>Mecséren élt egy gyógyember, <strong>Kettinger András</strong>. Róla a megyében még sokáig emlékeztek.</p>
+<p>A tudománya az anyjától jött, az anyja előtt pedig az öreganyjától. Mind a ketten orvosoltak a faluban.</p>
+<p>Ötvenkét éves volt, amikor az anyja a halálos ágyán átadta neki az egészet.</p>
+<p>Az ő neve benne van a gyűjtésben. Az övék nincs.</p>
+<h2>És ami ebből látszik</h2>
+<p>A gyűjtés maga írja le, hogy a gyógynövények szakértői többnyire nők voltak.</p>
+<p>Mégis a férfiakról van évszám, falu és életrajz. A nőkről egy név, néha egy mondat. Néha még annyi sem, csak hogy „egy öregasszony”.</p>
+<p>Annak, aki a legtöbbet tudta a füvekről, nem írták fel, hogy mit tudott.</p>
+<h2>Egy dolog, amit meg lehet csinálni</h2>
+<p>Kérdezd meg az édesanyádat vagy a nagynénédet, <strong>hogy hívták</strong> azt az asszonyt a faluban, akihez jártak.</p>
+<p>Ne a történetét kérdezd. A nevét.</p>
+<p>Ha nem tudja, kérdezd meg, ki tudhatja még. Írd fel a nevet, a falut és az évszámot. Ennyi kell ahhoz, hogy száz év múlva is tudják, hogy volt.</p>
+<blockquote><span class="t">A tanítás</span>
+<p>Négy név. Nem sok, de nem is semmi.</p>
+<p>És amit róluk tudunk, az nem mítosz: egy bába, akiről egy orvos mondta meg, mit ér. Egy asszony, akire a férfiak hivatkoztak. Egy anya, aki a halálos ágyán adta át az egészet.</p>
+<p class="pull">Ezek nem legendák. Ezek foglalkozások.</p>
+<p>És itt a jó hír: a név visszaírható. Nem a kötetbe — oda már nem. A tiédbe viszont igen, ma délután, egy telefonhívással.</p></blockquote>
+<h2>Kérdések</h2>
+<section class="qa"><p class="q">Honnan tudjuk, hogy ezek az asszonyok léteztek?</p><p>Megnevezett adatközlőként szerepelnek 20. századi néprajzi gyűjtésben, falvakkal és évszámokkal.</p><p>Nem a mondából vannak, hanem a kötet végéről, ahol a közlők névsora áll.</p></section>
+<section class="qa"><p class="q">Miért maradt meg mégis ilyen kevés?</p><p>Mert amit a konyhában mondtál a lányodnak, azt nem jegyezte fel senki. Amit a férfi mondott a néprajzosnak, azt igen.</p></section>
+<section class="qa"><p class="q">Ez azt jelenti, hogy a férfiak elvették a nők tudását?</p><p>Nem ezt állítom. Azt állítom, hogy a följegyzés egyenetlen volt, és hogy ez látszik a kötetekben.</p><p>A különbség nem a tudásban volt, hanem abban, kit kérdeztek meg.</p></section>
+<p class="src">Rábaközi hagyomány. A történeteket 20. századi néprajzi gyűjtés őrizte meg, megnevezett adatközlőktől, falvakkal és évszámokkal. A mondatok itt olvasható szövege a szerző átfogalmazása.</p>`},
 {id:"giczi-konyve", tag:"Rábaköz, Sopron és mosoni járás · 20. század eleje", title:"A kéziratával együtt dobták ki",
  teaser:"Egy barbacsi földműves könyve, és ami a családban maradt belőle.",
  sub:"Egy barbacsi földműves leírta, amit tudott. A kéziratot senki nem kérte. A mondatait viszont megjegyezték azok, akik hallgatták.",
@@ -1967,7 +2297,7 @@ ARTICLES.unshift(
 <p>A 20. század elején élt Barbacson egy földműves. Családja volt, földje volt.</p>
 <p>Leírta, amit a vidék régi tudásából ismert.</p>
 <p>Aztán elvitte a kéziratot.</p>
-<p>Mindenhonnan kidobták. A kézirattal együtt.</p>
+<p class="pull">Mindenhonnan kidobták. A kézirattal együtt.</p>
 <p>A saját lánya így beszélt róla: bogaras volt mindig, csak öreg korában ütött ki rajta igazán.</p>
 <p>Ennyi maradt róla írásban a családtól. Egy mondat, és az sem hízelgő.</p>
 <h2>Ki volt</h2>
@@ -2039,56 +2369,8 @@ ARTICLES.unshift(
 <p>A férfiaknak név jutott. Giczi János, Dombos János Imre, és a többi tudó.</p>
 <p>Az asszonyokból egy név maradt meg ebben az anyagban: egy bősárkányi asszony, akit 1948-ban úgy jegyeztek fel, hogy Javas Sára néni.</p>
 <p>A többiek ugyanúgy tudtak. Csak nem írták fel, hogy hogy hívták őket.</p>
-<h2>Amit a családban tudnak róla</h2>
-<p>Eddig a könyv beszélt. Most jön a másik forrás, és nem ugyanazt mondja.</p>
-<p>A könyv ennyit őriz: aszkéta volt, bogaras, és kidobták a kéziratával együtt. Hogy miért írta meg, az nem áll benne.</p>
-<p>A családban tudják, miért.</p>
-<h3>Látomásai voltak</h3>
-<p>Látta a háborút, mielőtt eljött. Megjósolta.</p>
-<p>Nem transz volt, és nem révülés. Bevillanások.</p>
-<p>Egy pillanat, és ott áll a kép. Aztán vége.</p>
-<p>Annyira megrémült attól, amit látott, hogy elment vele mindenhova. Nem hírnévért. Azért, mert nem bírta magában tartani.</p>
-<p>Innen van a kézirat. Nem tanítást írt le, és nem gyógymódokat. Azt írta le, amit látott.</p>
-<p>Szimbólumokban beszélt, mert másképp nem tudta elmondani.</p>
-<p>Valószínűleg ez volt az, amivel nem tudtak mit kezdeni. Nem a tartalom. A forma.</p>
-<h3>Volt egy hely, ahol összegyűltek</h3>
-<p>Nem a templomban mondta el, és nem a kocsmában.</p>
-<p>Volt egy hely, ahová összejöttek, és ő ott mesélte el, amit látott.</p>
-<p>Ez nem előadás volt. Ez az a fajta hallgatás, amiből megmarad valami száz évre.</p>
-<h3>Két forrás, és nem mosom össze őket</h3>
-<p>A könyv azt mondja: aszkéta volt, és kidobták a kéziratával.</p>
-<p>A család azt mondja: látomásai voltak, és azokat írta meg.</p>
-<p>Nem állítom, hogy a látomás úgy történt, ahogy elmondták. Azt állítom, hogy a családban így adták tovább.</p>
-<p>Mind a kettő itt áll. Egyik sem cáfolja a másikat. Csak más oldalról néznek ugyanarra az emberre.</p>
-<h2>A fűzfa odva</h2>
-<p>És most jön az, amiről a könyv egy szót sem ír.</p>
-<p>A látomás jellemzően egy fűzfa odvában jött rá.</p>
-<h3>Aki ismeri a Hanyt, ezen nem csodálkozik</h3>
-<p>A Hanyban a fűz az, ami megmarad. Levágják, visszanő, kiodvasodik, és áll tovább.</p>
-<p>Egy öreg fűz odva felnőttnek is elég nagy. Belül sötét van, a hang nem úgy jön, mint kint, és a víz szaga ott áll a fában.</p>
-<p>Aki ott élt, annak ez nem rendkívüli hely. Ez egy fa a föld szélén.</p>
-<p>És mégis ott jött rá.</p>
-<h3>Nem mindegy, hol állsz</h3>
-<p>Ezt a legtöbb helyen fordítva tanítják. Hogy minden benned van, a hely meg csak díszlet.</p>
-<p>A rábaközi hagyomány nem ezt mondja.</p>
-<p>Vannak helyek, ahol tényleg jön. És ez nem ajándék.</p>
-<p>Fel kell rá készülni, mert nem biztos, hogy szembe tudsz nézni azzal, amit meglátsz.</p>
-<p>A hely tanít. Nem a tanító.</p>
-<h3>Ha egy mondatban kellene elmondani, mi a Hany</h3>
-<p>Szakrális hely.</p>
-<p>Vezethet kézen fogva, ha érzed, és alázatos vagy.</p>
-<p>Vagy megragad a hajadnál, és belevág a sárba.</p>
-<p>Mind a kettőre képes, és ugyanaz a hely.</p>
-<p>Erről szól a felkészülés. Nem technika és nem védelem. Annyi, hogy tudd, hová mentél be.</p>
-<h3>Amit egy nap alatt nem lehet megcsinálni</h3>
-<p>Aki lejön egy napra, megrugdossa a füvet, körülnéz, és visszamenekül a városba, az nem járt ott.</p>
-<p>Erről a vidékről kívülről nehéz beszélni. Aki soha nem élt a Hanyban, és mégis a rábaközi hagyományról beszél, az nagyon bátor ember.</p>
-<p>Ami itt tudás, az a talajból, a vízből és a fákból jön. Ezeket nem lehet elolvasni.</p>
-<h3>Amit a gyerekek tudnak</h3>
-<p>Gyerekkoromban imádtam bebújni a fűzfa odvába.</p>
-<p>Nem tudtam, mi az. Nem is kellett tudnom. Egyszerűen jó volt bent.</p>
-<p>Szerintem minden gyerek, aki ott élt, ugyanezt csinálta.</p>
-<p>Ma már csak simogatom a fákat. De azt megteszem, minden alkalommal.</p>
+<h2>És ami külön íráson van</h2>
+<p>Amit a családban tudnak róla — a látomásokat, a találkozóhelyet és a fűzfa odvát — külön írás mondja el. Az nem a könyvből van, hanem a családból.</p>
 <h2>Egy dolog, amit meg lehet csinálni</h2>
 <p>Ezen a héten kérdezz meg valakit a családodból, aki idősebb nálad.</p>
 <p>Egyetlen kérdést: <em>ki volt a családban, akire azt mondták, hogy bogaras?</em></p>
@@ -2132,40 +2414,9 @@ ARTICLES.unshift(
  sub:"Akik ott gyógyítottak, nem a betegséget nézték először. Azt nézték meg, mi történt az emberrel.",
  body:`<h2>Figyelj csak egy percre</h2>
 <p class="yes"><span>Voltál már úgy, hogy fáradt vagy, és nem tudod, mitől.</span><span>Voltál már orvosnál, aki hét percet adott.</span><span>Hallottad már, hogy a leleteid rendben vannak.</span><span>És közben tudtad, hogy valami nincs rendben.</span><span>Voltál már úgy, hogy senki nem kérdezte meg, mi történt veled abban az évben.</span><span>Volt már, hogy te magad sem mondtad el.</span><span>És volt, hogy valaki háromszor rákérdezett, és már attól könnyebb lett.</span></p>
-<h2>Kik voltak, akik gyógyítottak</h2>
-<p>Nem egy ember volt. Egy kör volt, és a körben mindenkinek más dolga volt.</p>
-<p>Ez az első, amit érdemes tudni róluk. Nem mindenki tudott mindent.</p>
-<h3>Miért volt rájuk szükség egyáltalán</h3>
-<p>Ezt a legkönnyebb elfelejteni, pedig ez az egész magyarázata.</p>
-<p>A 19. század végén orvos csak a városokban volt. Állatorvos járásonként ha egy.</p>
-<p>Egy rábaközi faluban, ha éjjel megbetegedett a gyerek, nem volt kihez menni.</p>
-<p>Ezért volt tudó. Nem azért, mert a falu babonás volt. Azért, mert nem volt más.</p>
-<h3>A gyógyító</h3>
-<p><strong>„Tudós” Nagy Ferenc, 1883–1970, Rábapatona.</strong></p>
-<p>Nagygazda volt. Nem vándorló kuruzsló, nem szegény ember, aki ebből élt.</p>
-<p>Hozzá jártak a faluban a bajaikkal. Annyira, hogy a plébánosnak nem tetszett.</p>
-<p>Templomba nem járt. Istenfélő volt, de nem járt.</p>
-<p>A tudását a körön belül gondosan továbbadta. Kifelé nem adta — még annak a néprajzkutatónak sem, akit pedig szeretett és nagyra becsült. Ezt a családja is megerősítette.</p>
-<p>Egy részt így vesztettünk el. A többit ezért őrizte meg.</p>
-<h3>És van róla másik forrás is</h3>
-<p>Nagy Ferencről nem csak az az anyag beszél, amire eddig hivatkoztam.</p>
-<p>Megírta őt <strong>Timaffy László</strong> néprajzkutató is, a kisalföldi népmondák 1992-es gyűjteményében. Ott úgy szerepel, mint a táj talán utolsó tudósa, aki 1970-ben halt meg.</p>
-<p>Timaffy azt írja, hogy a Kisalföldön sokan ismerték, és alig van falu, ahol ne gyógyított volna meg valakit.</p>
-<p>És hogy valószínűleg hipnotikus képessége lehetett — bár ő maga nem így gondolta. Ő azt tartotta magáról, hogy a jó szellemei segítségével tud segíteni.</p>
-<p>Két külön forrás, két külön szerző, ugyanaz az ember, ugyanazzal a faluval és ugyanazzal az évszámmal.</p>
-<p>És van benne egy csavar. Nagy Ferenc éppen Timaffynak nem volt hajlandó átadni a tudást — pedig szerette és nagyra becsülte.</p>
-<p>Timaffy mégis megírta, amit kívülről látott. Ennél tisztességesebben nehezen lehetett volna.</p>
-<h3>A történész</h3>
-<p><strong>Bendes József, 1902–1992, Acsalag.</strong></p>
-<p>Ő nem gyógyított. A kör történetét és törvényeit tudta, és táltosok egész sorára hivatkozott név szerint.</p>
-<h3>Aki nem gyógyított</h3>
-<p>Giczi János, akiről külön írás szól, aszkéta volt és látó. Gyógyítással nem foglalkozott.</p>
-<h3>És akiken keresztül fennmaradt</h3>
-<p>A 20. századi gyűjtés megnevezett közlői többnyire földművesek voltak: Kovács András Barbacson, Dombos János Imre és Farkas Sándor Maglócán, Bendes József Acsalagon, és Dombos-né Teréz asszony, szintén Maglócán.</p>
-<p>Négy falu. Nem egy országos mozgalom.</p>
-<h3>Amit ebből meg lehet tanulni</h3>
-<p>Egy gyógyított. Egy másik a történetet tudta. Egy harmadik látott.</p>
-<p>Egyik sem adta ki magát többnek. És egyiknek sem ez volt a kenyere: mindegyiknek volt földje és munkája.</p>
+<h2>Kik voltak</h2>
+<p>Nem egy ember volt. Egy kör volt, négy faluban, és a körben mindenkinek más dolga volt.</p>
+<p>Egy gyógyított, egy a történetet tudta, egy látott. Egyiknek sem ez volt a kenyere. <strong>Róluk külön írás szól.</strong></p>
 <h2>Mit néztek meg először</h2>
 <p>Három lépésből állt, és a harmadik volt a leghosszabb.</p>
 <p>Ránézés: milyen a színe, hogy áll, hogyan tartja magát.</p>
@@ -2177,7 +2428,7 @@ ARTICLES.unshift(
 <p>Az anyagi az, amit eszel, ahogy mosakodsz, ahogy öltözködsz.</p>
 <p>A szellemi eredetű rontás viszont egy felsorolás, és tíz sorból áll. Dőlt betűvel a rábaközi beszéd, alatta mai nyelven:</p>
 <ol class="tizsor"><li><em>Ha mindíg vítkësnek írzëd magad, oszt fílsz.</em><span style="display:block;margin-top:4px">Ha folyton bűntudatod van, és félsz.</span></li><li><em>Ha nem magad ura vagy, hanem másé.</em><span style="display:block;margin-top:4px">Ha tartósan nem te döntesz a saját életedről.</span></li><li><em>Ha a mírgedët mindíg lenyelëd.</em><span style="display:block;margin-top:4px">Ha újra meg újra lenyeled a dühödet.</span></li><li><em>Ha a szípet nem mutathatod, mer' kinevetik.</em><span style="display:block;margin-top:4px">Ha nem mered kimutatni, ami szép benned, mert körülötted gúny jár érte.</span></li><li><em>Ha ollannal këll hálnod, akit nem szeretsz, mer' tűle függsz.</em><span style="display:block;margin-top:4px">Ha olyannal kell lefeküdnöd, akit nem szeretsz — mert függsz tőle.</span></li><li><em>Ha ami benned kielígítetlen marad, elébb eltompít, oszt fájnyi kezd.</em><span style="display:block;margin-top:4px">Ha ami benned kielégületlen marad, előbb eltompít, aztán fájni kezd.</span></li><li><em>Ha ollat tëszël pízér', amitűl undorodol.</em><span style="display:block;margin-top:4px">Ha olyat csinálsz pénzért, amitől undorodsz.</span></li><li><em>Ha mindíg hajtanak, vagy sosë mongyák, hogy jó vót.</em><span style="display:block;margin-top:4px">Ha mindig sürgetnek, vagy soha nem mondják meg, hogy jól csináltad.</span></li><li><em>Ha többet vállaltál, mint amennyi erőd, oszt elakadtál.</em><span style="display:block;margin-top:4px">Ha többet vállaltál, mint amit bírsz, és most nem tudsz se előre, se hátra.</span></li><li><em>Ha sëmmihë' nem tartod magad.</em><span style="display:block;margin-top:4px">Ha semmihez nem tartod magad.</span></li></ol>
-<p>Olvasd el még egyszer a másodikat, a harmadikat és a nyolcadikat.</p>
+<p class="pull">Olvasd el még egyszer a másodikat, a harmadikat és a nyolcadikat.</p>
 <p>Ezt földművesek adták tovább, a 19. és 20. század fordulóján.</p>
 <h3>És a felsorolás végén ott áll a saját összegzésük</h3>
 <p>Hogy ha egységben mérlegeljük, a stresszre ismerünk.</p>
@@ -2190,28 +2441,15 @@ ARTICLES.unshift(
 <p>A <strong>tizedik sor</strong> azt mondja, hogy baj van azzal, akinek semmilyen elve sincs. 2014-ben hatezer embert követtek tizennégy éven át. Akiknek volt irányuk az életükben, tizenöt százalékkal kisebb eséllyel haltak meg ez alatt (<a href="https://pubmed.ncbi.nlm.nih.gov/24815612/" target="_blank" rel="noopener">Hill és Turiano, 2014</a>).</p>
 <p>Az <strong>első három sor</strong> pedig a gyerekkornál ér véget. 1998-ban tizenhétezer ember adatát vették fel: minél több bántás és felbomlás volt valakinek a gyerekkorában, annál nagyobb volt felnőttkorban a szív- és tüdőbetegség esélye. Lépcsőzetesen, minél több, annál nagyobb (<a href="https://pubmed.ncbi.nlm.nih.gov/9635069/" target="_blank" rel="noopener">Felitti és Anda, 1998</a>).</p>
 <p>Száz év, és a lista áll.</p>
-<h3>És a felsorolás után ott áll egy mondat a közösségről</h3>
-<p><em>A jó köz nyitott, ki-ki szabad benne, de összetart. Ez a lölök nyugalmának az alapja.</em></p>
-<p>A jó közösség nyitott, mindenki szabad benne, de összetartanak. Ez a lélek nyugalmának az alapja.</p>
-<p>2010-ben száznegyvennyolc vizsgálat adatát vonták össze, háromszáznyolcezer emberről. Akinek erősebbek a kapcsolatai, ötven százalékkal nagyobb eséllyel élte túl a követési időt (<a href="https://journals.plos.org/plosmedicine/article/info:doi/10.1371/journal.pmed.1000316" target="_blank" rel="noopener">Holt-Lunstad és mts., 2010</a>).</p>
-<p>A kutatók szerint ez a hatás összemérhető az olyan jól ismert kockázati tényezőkkel, mint a dohányzás.</p>
-<p>Egy rábaközi földműves ezt egy mondatban tudta.</p>
-<h3>És most jön, ami a legmegdöbbentőbb</h3>
-<p>A kezelés egy része nem a betegen történt.</p>
-<p>Ha azt látták, hogy valakit a fölötte lévők nyomnak, a tudó elment, és megszólította azokat.</p>
-<p>A férjeket is megszólította, ha azt látta, hogy belefojtják a szót és a gyöngédséget a feleségükbe.</p>
-<p>Olvasd el ezt még egyszer.</p>
-<p>Egy faluban, 1900 körül, volt egy ember, akinek az volt a dolga, hogy odamenjen a férjhez.</p>
+<h3>És egy mondat a közösségről</h3>
+<p>A tíz sor után a gyűjtésben ott áll egy mondat, ami nem a betegségről szól, hanem a jó közről — és egy rész, ahol a tudó nem a beteghez megy, hanem a férjhez. <strong>Arról külön írás szól.</strong></p>
 <h2>Amit ebből nem állítok</h2>
 <p>Ez a szakasz a legfontosabb az egész írásban.</p>
 <h3>Nem állítom, hogy a stressz okozza a rákot</h3>
-<p>A megmaradt anyagban ott áll, hogy a rákos betegek többségénél ilyen lelki nyomást találtak.</p>
-<p>Ezt a mai kutatás nem támogatja.</p>
-<p>2023-ban tizennyolc követéses vizsgálat adatát vonták össze, több mint háromszázezer emberről. Sem a depresszió, sem a tartós szorongás nem növelte a legtöbb rákfajta kockázatát (<a href="https://psychnews.psychiatryonline.org/doi/10.1176/appi.pn.2024.01.10.20" target="_blank" rel="noopener">van Tuijl és mts., 2023</a>).</p>
-<p>2026-ban négyszázhuszonkétezer ember tizenöt éves követése után sem találtak összefüggést a lelki tényezők és a rák kockázata között (<a href="https://www.healthday.com/health-news/cancer/massive-study-finds-stress-and-grief-dont-cause-cancer" target="_blank" rel="noopener">beszámoló, 2026</a>).</p>
-<p>A brit mellrák-vizsgálatban, ahol több mint száztizenháromezer nőt követnek, a stressz és a nehéz életesemények nem növelték a mellrák kockázatát (<a href="https://www.icr.ac.uk/news-archive/stress-and-adverse-life-events-unlikely-to-cause-breast-cancer-major-study-finds" target="_blank" rel="noopener">ICR, 2016</a>).</p>
+<p>A megmaradt anyagban ott áll, hogy a rákos betegek többségénél ilyen lelki nyomást találtak. <strong>Ezt a mai kutatás nem támogatja.</strong></p>
+<p>Három nagy vizsgálat mondja ugyanazt: tizennyolc követéses vizsgálat összevont adata több mint háromszázezer emberről (<a href="https://psychnews.psychiatryonline.org/doi/10.1176/appi.pn.2024.01.10.20" target="_blank" rel="noopener">van Tuijl és mts., 2023</a>); négyszázhuszonkétezer ember tizenöt éves követése (<a href="https://www.healthday.com/health-news/cancer/massive-study-finds-stress-and-grief-dont-cause-cancer" target="_blank" rel="noopener">beszámoló, 2026</a>); és a brit mellrák-vizsgálat több mint száztizenháromezer nővel (<a href="https://www.icr.ac.uk/news-archive/stress-and-adverse-life-events-unlikely-to-cause-breast-cancer-major-study-finds" target="_blank" rel="noopener">ICR, 2016</a>). Egyik sem talált összefüggést.</p>
 <p>Tehát a tudók jól látták, hogy a tartós nyomás megviseli a testet. A szívre igazuk volt. A rákra nem.</p>
-<p>És ez nem apróság. Aki azt hiszi, hogy a betegségét ő maga okozta azzal, ahogy élt vagy ahogy érzett, az kétszer szenved.</p>
+<p class="pull">Aki azt hiszi, hogy a betegségét ő okozta, az kétszer szenved.</p>
 <p>Egyszer a betegségtől. Másodszor magától.</p>
 <h3>Nem állítom, hogy a betegség a lélek üzenete</h3>
 <p>Ez a mondat ma mindenhol ott van, és kárt csinál.</p>
@@ -2229,12 +2467,9 @@ ARTICLES.unshift(
 <p>Ezen a héten olvasd el a tíz sort még egyszer, lassan.</p>
 <p>Nem azért, hogy magadat hibáztasd. Abból a listából semmi nem a te hibád.</p>
 <p>Tedd az ujjad arra a sorra, amelyik most igaz rád. Lehet, hogy egy. Lehet, hogy három.</p>
-<p>Aztán írd le egy papírra azt az egyet, amelyik a legjobban nyom.</p>
-<p>Egy sort, nem naplót.</p>
-<p>És írd oda, hogy mi van mögötte. Egy név, egy helyzet, egy hét a naptárban.</p>
-<p>Ennyi az egész. Nem kell vele csinálni semmit ezen a héten.</p>
-<p>Mert a tudó sem a betegséget nézte először. Azt kérdezte meg, hogy mi történt veled.</p>
-<p>Most ezt a kérdést te teszed fel magadnak, és ez nem kevesebb.</p>
+<p>Aztán írd le egy papírra azt az egyet, amelyik a legjobban nyom — és mellé, hogy <strong>mi van mögötte</strong>. Egy név, egy helyzet, egy hét a naptárban.</p>
+<p>Egy sort, nem naplót. Nem kell vele csinálni semmit ezen a héten.</p>
+<p>Mert a tudó sem a betegséget nézte először. Azt kérdezte meg, hogy mi történt veled. Most ezt a kérdést te teszed fel magadnak, és ez nem kevesebb.</p>
 <blockquote><span class="t">A tanítás</span>
 <p>Volt egy kör földművesekből négy faluban.</p>
 <p>Nem volt mikroszkópjuk, nem volt statisztikájuk, nem volt kórlapjuk.</p>
@@ -2312,93 +2547,8 @@ ARTICLES.unshift(
 <p><strong>Végigkérdezte az életét.</strong> Nem azt, hogy mi fáj. Hanem hogy mi történt.</p>
 <p><strong>Nem ígért semmit az elején.</strong> Háromszor mondta, hogy még nem tudja.</p>
 <p><strong>És a végén előre kimondta, mi fog történni, és mikor.</strong> Mélyen fogsz aludni. Mához egy hétre járni fog.</p>
-<p>Ez nem varázsige.</p>
-<p>Ez felépítés, és mind a három esetben ugyanaz.</p>
-<h2>Amit a mai orvoslás mond erről</h2>
-<p>Kezdjük a két lánnyal.</p>
-<p>Rángó kéz, két éven át használhatatlan láb — és semmi, amit a vizsgálatok ki tudnának mutatni.</p>
-<p>Ennek ma neve van: <strong>funkcionális neurológiai zavar</strong>.</p>
-<p>A tünet valódi. A szenvedés valódi. A járásképtelenség valódi. Csak nem szerkezeti károsodás okozza, hanem az, ahogy a működés elakad.</p>
-<p>És ez nem ritkaság: ez ma az egyik leggyakoribb ok, amivel valakit neurológiai rendelésre küldenek (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7850207" target="_blank" rel="noopener">gyakorlati áttekintés, 2021</a>).</p>
-<h3>Miért számít, hogy ki mondja ki</h3>
-<p>Ezeknél a bajoknál sokat nyom a latban, hogy valaki határozottan megnevezi, mi ez, és kimondja, hogy el fog múlni.</p>
-<p>A várakozás hatása ugyanis mérhető, és erősebb, mint gondolnánk.</p>
-<p>Annyira, hogy ma már úgy is vizsgálják: a betegnek előre megmondják, hogy amit kap, hatóanyag nélküli tabletta. Nincs benne semmi, és ezt tudja is.</p>
-<p>Még így is jobban lettek, mint akik semmit nem kaptak (<a href="https://pubmed.ncbi.nlm.nih.gov/28452193/" target="_blank" rel="noopener">Charlesworth és mts., 2017</a>).</p>
-<p>Vagyis nem a hazugság gyógyít. Hanem az, ha van valaki, aki foglalkozik veled, és van egy várható kimenetel.</p>
-<h3>És most nézd meg újra a szerkezetet</h3>
-<p>Három látogatás: idő.</p>
-<p>Kézfogás, négyszemközt: figyelem.</p>
-<p>Végigkérdezett élet: a baj nevet kap.</p>
-<p>Előre kimondott kimenetel: várakozás.</p>
-<p>A patonai tudós nem csalt. Azt csinálta, amiről ma tudjuk, hogy ezeknél a bajoknál hat — csak nem így hívta.</p>
-<p>A néprajzkutató, aki személyesen ismerte, azt írta róla, hogy valószínűleg hipnotikus képessége lehetett.</p>
-<p>Ő maga nem így gondolta. Ő azt tartotta, hogy a jó szellemei segítségével tud segíteni.</p>
-<h2>A szabály, amit betartott</h2>
-<p>Ez a legfontosabb rész, és nem gyógyításról szól.</p>
-<p>A néprajzkutatónak volt egy újságíró barátja, aki ki akarta próbálni az öreget.</p>
-<p>Azt javasolta: vigyél el hozzá egy asszonnyal, mondjuk azt, hogy szerelmes vagyok bele, és hozzon minket össze.</p>
-<p>El is mentek. A tudós külön-külön beszélt velük négy-öt percig, aztán elküldte őket.</p>
-<p>Nem történt semmi.</p>
-<p>Hónapok múlva a barát azt mondta: süsd meg a tudósodat, még egy kis bizsergést sem érzünk egymás iránt.</p>
-<p>Aztán a néprajzkutató újra találkozott az öreggel, és az megszidta.</p>
-<p>Nem gondolta volna róla, hogy rosszat akar neki. Odavitte a barátját azzal az asszonnyal, hogy segítsen összehozni őket — de nem szólt, hogy mind a kettőnek van hites párja.</p>
-<p>Aztán ezt mondta:</p>
-<p><em>Tuggya meg, hogy én senkit se ugrasztok szét a hites párja mellől.</em></p>
-<p>Tudja meg, hogy én senkit nem választok el a házastársától.</p>
-<h3>Olvasd el még egyszer</h3>
-<p>Volt egy öregember egy faluban, akiről az egész környék azt hitte, hogy bármit meg tud csinálni.</p>
-<p>Megkérték, hogy szedjen szét két házasságot.</p>
-<p>Nem tette meg.</p>
-<p>És nem azért, mert nem tudta volna. Azért, mert nem volt szabad.</p>
-<h3>Ez a hagyomány egyetlen kemény szabálya</h3>
-<p>Nem az számít, hogy mit tudsz.</p>
-<p>Az számít, hogy mire nem használod.</p>
-<p>És ez nem utólagos szépítés. A néprajzkutatónak ez kellemetlen volt, mert ő vitte oda a barátját — és mégis leírta.</p>
-<h2>A gyógynövények</h2>
-<p>Négy jegy szerint osztották fel a kezelést.</p>
-<p>A tűz jegyében füstöléssel és égetéssel. A víz jegyében vízkúrákkal, gőzökkel és teákkal. A föld jegyében a növényekkel. Az ég jegyében a szellem erejével.</p>
-<p>A hideg víznek különösen nagy szerepe volt.</p>
-<h3>Amit szedtek</h3>
-<p>Csalán. Bodzavirág. Hársvirág. Kamilla. Gyermekláncfű. Csipkebogyó. Kakukkfű. Nyírfalevél. Borókabogyó. Körömvirág. Lenmag. Fokhagyma.</p>
-<p>Nézd meg ezt a sort. Egyetlen különlegesség sincs benne.</p>
-<p>Mind a tizenkettő ott nő az árokparton, a kertben vagy a mezőn. Nem kellett hozzá se bolt, se patika.</p>
-<p>Tavasszal rügyet is gyűjtöttek, többféle fáról és bokorról, amikor a rügy még zárt. Ez nem mágia volt, hanem időzítés.</p>
-<h3>Amit a bizonyítékokról tudni kell</h3>
-<p>Itt nem fogok erősebbet mondani, mint amit lehet.</p>
-<p>Néhány növénynek van mérhető hatása. Sokról gyenge a bizonyíték. És a legtöbb vizsgálat nem arra az adagra és nem arra a keverékre vonatkozik, amit itt használtak.</p>
-<p>Egy dolog viszont ellenőrizhető, és valaki ellenőrizte is.</p>
-<p>A néprajzkutató összegyűjtött néhányat egy mecséri gyógyember receptjeiből, és összehasonlította őket egy <strong>1776-ból való orvosi könyvvel</strong>. Meglepően sok egyezést talált.</p>
-<p>Vagyis a falusi gyógyember nem kitalálta a szereit. Az orvostudomány két-háromszáz éves emlékét őrizte meg.</p>
-<p>Ez történeti állítás, nem gyógyászati. De ennyi igaz belőle, és ennyi elég.</p>
-<h3>És most az, amit nem írok le</h3>
-<p>A recepteket nem.</p>
-<p>Három okból, és mind a három komoly.</p>
-<p>Egy: a keverékek százalékai középarányosak voltak, és emberre szabva változtak.</p>
-<p>Kettő: a gyűjtés több helyen maga mondja ki, hogy az adagolást nem tudjuk.</p>
-<p>Három, és ez a legfontosabb: van a megmaradt anyagban rákra és cukorbajra való recept is.</p>
-<p>Azok itt nem fognak megjelenni. Nem azért, mert titok, hanem azért, mert nincs az a tea, ami kigyógyít valakit a rákból — és aki ezzel próbálkozik kezelés helyett, az belehalhat.</p>
-<p>A növények továbbra is jók arra, amire jók. Egy hársfáteának, egy kamillának, egy csalánnak megvan a helye. Csak nem ott.</p>
-<h2>Az asszonyok, akiknek jutott név</h2>
-<p>Azt hittem, az asszonyokból egyetlen név maradt meg ebből a világból. Nem egy maradt. Több.</p>
-<p><strong>Dombos-né Teréz asszony</strong>, Maglóca. A 20. századi gyűjtés legfontosabb közlői között áll a neve, ugyanabban a sorban a férfiakkal.</p>
-<p><strong>„Peresztegi” Trézsi</strong>, táltos asszony. Rá a férfiak is hivatkoztak, tekintéllyel.</p>
-<p><strong>Erdős Kálmánné, Áder Terézia</strong>, Maglóca. A húszas és harmincas évek legtekintélyesebb bábája a vidéken.</p>
-<p>Róla a bősárkányi orvos, dr. Menyes János azt mondta, hogy többet tud, mint tíz szülész szakorvos együtt.</p>
-<p>Ezt egy orvos mondta egy falusi bábáról, a harmincas években.</p>
-<h3>Amit ő tudott</h3>
-<p>Terézia asszonytól maradt fenn például az, hogy régen nem csak ülő helyzetben szültek, hanem guggolva is.</p>
-<p>És hogy a vízben szülésnél is a guggolást tartották jónak.</p>
-<p>Ezt ma újrafelfedezésnek hívják.</p>
-<h3>És egy vonal, ami két asszonyon keresztül jött</h3>
-<p>Mecséren élt egy gyógyember, Kettinger András. Róla a megyében még sokáig emlékeztek.</p>
-<p>A tudománya az anyjától jött, az anyja előtt pedig az öreganyjától. Mind a ketten orvosoltak a faluban.</p>
-<p>Ötvenkét éves volt, amikor az anyja a halálos ágyán átadta neki az egészet.</p>
-<p>Az ő neve benne van a gyűjtésben. Az övék nincs.</p>
-<h3>És ami ebből látszik</h3>
-<p>A gyűjtés maga írja le, hogy a gyógynövények szakértői többnyire nők voltak.</p>
-<p>Mégis a férfiakról van évszám, falu és életrajz. A nőkről egy név, néha egy mondat.</p>
-<p>Annak, aki a legtöbbet tudta a füvekről, nem írták fel, hogy mit tudott.</p>
+<p class="pull">Ez nem varázsige. Ez felépítés.</p>
+<p>És mind a három esetben ugyanaz.</p>
 <h2>Amit ebből nem állítok</h2>
 <p>Ez a szakasz a legfontosabb az egész írásban.</p>
 <h3>Nem állítom, hogy ez minden betegségnél működik</h3>
@@ -2420,6 +2570,9 @@ ARTICLES.unshift(
 <p>Hogy három ember elmondta, mi történt vele, és a nevük, a falujuk és az évszám le van írva.</p>
 <p>Hogy a módszer, amit használt, ma is felismerhető.</p>
 <p>És hogy volt egy szabálya, amit akkor is betartott, amikor próbára tették.</p>
+<h2>És ami külön íráson van</h2>
+<p>Három dolog nem fért ide, mert mindegyik megáll magában:</p>
+<p>A <strong>szabály</strong>, amit betartott, amikor megkérték, hogy szedjen szét két házasságot. A <strong>négy jegy</strong> és a tizenkét növény, amit szedtek. És az <strong>asszonyok</strong>, akiknek jutott név a gyűjtésben.</p>
 <h2>Egy dolog, amit meg lehet csinálni</h2>
 <p>Ezen a héten kérdezz meg valakit, aki rosszul van, hogy mi történt vele.</p>
 <p>Nem azt, hogy mi fáj. Azt úgyis elmondja, és harmincszor elmondta már.</p>
@@ -3018,7 +3171,7 @@ Object.assign(TESTS, {
   var art  = document.getElementById("article");
   var body = document.getElementById("doorbody");
   var hint = document.getElementById("doorhint");
-  var tabs = ["sorrend","ido","szo","ember"];
+  var tabs = ["sorrend","ido","szo","ember","hely","kereses"];
 
   var byId = {};
   ARTICLES.forEach(function(a){ byId[a.id] = {title:a.title, teaser:a.teaser, live:true}; });
@@ -3037,8 +3190,94 @@ Object.assign(TESTS, {
     sorrend:"Megjelenési sorrendben. Amelyik mellett évszám áll, az a forrás éve.",
     ido:"1181-től 2017-ig. Minden sor egy adat, és az írás, amelyik róla szól.",
     szo:"Tíz szó, amelyiknek megváltozott a jelentése. Mindegyik mögött egy írás áll.",
-    ember:"Öten jegyezték fel azt, amire ezek az írások épülnek. Nélkülük nem lenne mit megnézni."
+    ember:"Öten jegyezték fel azt, amire ezek az írások épülnek. Nélkülük nem lenne mit megnézni.",
+    hely:"Falvak és vidékek, ahonnan ezek az írások valók. Mindegyik mögött megnevezett ember áll.",
+    kereses:"Írj be egy szót. Keres a címekben, a bevezetőkben és az írások szövegében is."
   };
+
+  /* ——— Hely ——— */
+  var HELYEK = [
+    {n:"Barbacs", d:"Giczi János faluja, és Kovács András közlőé. Innen való a kézirat története.",
+     a:["giczi-konyve","fuzfa-odva","negy-falu"]},
+    {n:"Rábapatona", d:"„Tudós” Nagy Ferenc faluja, 1883–1970. Három gyógyulás innen való.",
+     a:["haromszor","negy-falu","tunet-valodi"]},
+    {n:"Maglóca", d:"Dombos-né Teréz asszony és Áder Terézia bába faluja.",
+     a:["akiknek-jutott-nev","negy-falu"]},
+    {n:"Acsalag", d:"Bendes József faluja, 1902–1992. Ő a kör történetét tudta.",
+     a:["negy-falu"]},
+    {n:"Mecsér", d:"Kettinger András faluja. A tudománya az anyjától és az öreganyjától jött.",
+     a:["akiknek-jutott-nev","negy-jegy"]},
+    {n:"Bősárkány", d:"Javas Sára néni faluja, és dr. Menyes Jánosé, aki megmondta, mit ér a bába.",
+     a:["akiknek-jutott-nev"]},
+    {n:"Hegyeshalom", d:"Innen való a harmadik gyógyulás: egy vasutas, aki nem bírt dolgozni.",
+     a:["haromszor"]},
+    {n:"A Hany", d:"A láp, ahol a fűz megmarad. Itt van a fűzfa odva, és itt tanít a hely.",
+     a:["fuzfa-odva","giczi-konyve"]}
+  ];
+
+  function viewHely(){
+    var h = '<ul class="helyek">';
+    HELYEK.forEach(function(p){
+      var l = p.a.map(function(id){
+        var e = byId[id];
+        if(!e) return "";
+        return e.live ? '<a href="'+hrefFor(id)+'\">'+e.title+'</a>'
+                      : '<a class="nolink" href="#cikkek">'+e.title+' — hamarosan</a>';
+      }).join("");
+      h += '<li><div class="n">'+p.n+'</div><p class="d">'+p.d+'</p>'+l+'</li>';
+    });
+    return h + '</ul>';
+  }
+
+  /* ——— Keresés ——— */
+  function szoveg(a){
+    var d = document.createElement("div");
+    d.innerHTML = a.body || "";
+    return (a.title+" "+(a.teaser||"")+" "+(a.sub||"")+" "+(a.tag||"")+" "+(d.innerText||d.textContent||""));
+  }
+  var KINDEX = null;
+  function keresoIndex(){
+    if(KINDEX) return KINDEX;
+    KINDEX = ARTICLES.map(function(a){
+      var t = szoveg(a);
+      return {id:a.id, title:a.title, tag:a.tag, teaser:a.teaser, t:t, kis:t.toLowerCase()};
+    });
+    return KINDEX;
+  }
+  function reszlet(t, kis, sz){
+    var i = kis.indexOf(sz);
+    if(i < 0) return "";
+    var a = Math.max(0, i-70), b = Math.min(t.length, i+sz.length+90);
+    var r = (a>0?"… ":"") + t.slice(a,b).replace(/\s+/g," ") + (b<t.length?" …":"");
+    var re = new RegExp("("+sz.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")","gi");
+    return r.replace(re,"<mark>$1</mark>");
+  }
+  function viewKereses(){
+    return '<input class="kmezo" id="kmezo" type="search" autocomplete="off" '
+         + 'placeholder="Keress egy szóra — például boszorkány, bába, fűzfa, rontás">'
+         + '<div id="ktalalat"></div>';
+  }
+  function keresFut(sz){
+    var ki = document.getElementById("ktalalat");
+    if(!ki) return;
+    sz = (sz||"").trim().toLowerCase();
+    if(sz.length < 2){ ki.innerHTML = ""; return; }
+    var tal = [];
+    keresoIndex().forEach(function(r){
+      if(r.kis.indexOf(sz) >= 0) tal.push(r);
+    });
+    if(!tal.length){
+      ki.innerHTML = '<p class="ksemmi">Erre a szóra nincs írás. Próbálj rövidebbet.</p>';
+      return;
+    }
+    var h = '<ul class="ktalalat">';
+    tal.forEach(function(r){
+      h += '<li><div class="hol">'+r.tag+'</div>'
+         + '<h3><a href="'+hrefFor(r.id)+'\">'+r.title+'</a></h3>'
+         + '<p>'+(reszlet(r.t, r.kis, sz) || r.teaser)+'</p></li>';
+    });
+    ki.innerHTML = h + '</ul>';
+  }
 
   function viewSorrend(){
     var h = '<ol class="index">';
@@ -3080,7 +3319,8 @@ Object.assign(TESTS, {
     return h + '</ul>';
   }
 
-  var VIEWS = {sorrend:viewSorrend, ido:viewIdo, szo:viewSzo, ember:viewEmber};
+  var VIEWS = {sorrend:viewSorrend, ido:viewIdo, szo:viewSzo, ember:viewEmber,
+               hely:viewHely, kereses:viewKereses};
 
   function showTab(name){
     tabs.forEach(function(t){
@@ -3088,6 +3328,13 @@ Object.assign(TESTS, {
     });
     hint.textContent = HINTS[name];
     body.innerHTML = VIEWS[name]();
+    if(name === "kereses"){
+      var m = document.getElementById("kmezo");
+      if(m){
+        m.addEventListener("input", function(){ keresFut(m.value); });
+        try{ m.focus({preventScroll:true}); }catch(e){ m.focus(); }
+      }
+    }
   }
 
   tabs.forEach(function(t){
