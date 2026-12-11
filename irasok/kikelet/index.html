@@ -190,12 +190,12 @@ body>header.site-head,body>main,body>footer{position:relative;z-index:1}
   function fejElem(){ if(!fej) fej=document.getElementById("orveny-lab"); return fej; }
   var W=0,H=0,DPR=1,FX=0,FY=0;
 
-  var B={ U:1.15, sodras:0.90, ido:0.95, reszek:1150, all:false };
+  var B={ U:1.15, sodras:0.90, ido:1.25, reszek:430, all:false };
 
   /* A gyűrűkön nincs felirat. A közepén a kettős örvény jele áll. */
   var IRSZIN=["#6a6a78","#6cc08a","#d4675c","#efe9da"];
 
-  var orvenyek=[], reszek=[], utolsoLevalas=0, elojel=1, t0=0, fordulat=0;
+  var orvenyek=[], reszek=[], utolsoLevalas=0, elojel=1, t0=0, fordulat=0, MOST=0;
   var kerekX=0, kerekY=0, kerekR=60, kerekLat=true;
 
   function meret(){
@@ -225,16 +225,16 @@ body>header.site-head,body>main,body>footer{position:relative;z-index:1}
 
   function ujResz(){
     var a=akadaly(), x,y,oldal,h=Math.random(), hatter=false;
-    if(h<0.10){ x=-Math.random()*FX*0.18; y=Math.random()*FY; oldal=y<a.y; hatter=true; }
+    if(h<0.42){ x=-Math.random()*FX*0.12; y=Math.random()*FY; oldal=y<a.y; hatter=(Math.random()<0.34); }
     else{
       oldal=Math.random()<0.5;
       x=a.x+(Math.random()-0.35)*a.r*0.9;
       y=a.y+(oldal?-1:1)*(a.r*0.92+(Math.random()-0.5)*a.r*0.42);
     }
     return {x:x,y:y,px:x,py:y,hatter:hatter,
-      el:(hatter?0.16:0.60)+Math.random()*(hatter?0.10:0.40),
-      kor:0, elet:7+Math.random()*6,
-      vastag: hatter?0.6:(Math.random()<0.16?1.5:0.8),
+      el:(hatter?0.34:0.78)+Math.random()*(hatter?0.16:0.22),
+      kor:0, elet:5.5+Math.random()*4.5,
+      vastag: hatter?1.0:(Math.random()<0.34?2.3:1.5),
       arany: oldal};
   }
   function reszekFeltolt(){
@@ -246,10 +246,11 @@ body>header.site-head,body>main,body>footer{position:relative;z-index:1}
   function tavolsag(){ return B.U*60*B.sodras*B.ido; }
 
   function sebesseg(x,y){
-    var vx=B.U*60, vy=0, MAG=Math.max(7,0.11*tavolsag());
+    var vx=B.U*60, vy=0, MAG=Math.max(17,0.27*tavolsag());
     for(var i=0;i<orvenyek.length;i++){
       var o=orvenyek[i], dx=x-o.x, dy=y-o.y, r2=dx*dx+dy*dy, m2=MAG*MAG;
       var f=(r2<m2)?(o.g/m2):(o.g/r2);
+      f+=o.g*0.90/(r2+22*m2);
       vx+=-dy*f*o.el; vy+=dx*f*o.el;
     }
     var a=akadaly(), dx2=x-a.x, dy2=y-a.y, d2=dx2*dx2+dy2*dy2;
@@ -257,6 +258,10 @@ body>header.site-head,body>main,body>footer{position:relative;z-index:1}
       var d=Math.sqrt(d2)||1, e=(a.r*1.38-d)/(a.r*1.38);
       vx+=(dx2/d)*e*150; vy+=(dy2/d)*e*150;
     }
+    /* lassu kanyargas az egesz mezoben: a szeleken se fusson egyenesen */
+    vy += Math.sin(x/(FY*0.42) + MOST*0.42) * 26
+        + Math.sin(x/(FY*0.17) - MOST*0.63 + y*0.004) * 13;
+    vx += Math.cos(x/(FY*0.30) + MOST*0.31) * 9;
     return [vx,vy];
   }
   function levalas(mp){
@@ -265,10 +270,10 @@ body>header.site-head,body>main,body>footer{position:relative;z-index:1}
     var a=akadaly(), tav=tavolsag(), h=Math.max(11,0.30*tav)/2;
     orvenyek.push({x:a.x+a.r*1.25,y:a.y+elojel*h,g:95*tav*elojel,el:0,kor:0});
     elojel=-elojel;
-    if(orvenyek.length>30) orvenyek.shift();
+    if(orvenyek.length>7) orvenyek.shift();
   }
   function lep(dt,mp){
-    levalas(mp);
+    MOST=mp; levalas(mp);
     for(var i=orvenyek.length-1;i>=0;i--){
       var o=orvenyek[i];
       o.x+=B.U*60*B.sodras*dt; o.kor+=dt;
@@ -291,7 +296,7 @@ body>header.site-head,body>main,body>footer{position:relative;z-index:1}
   function rajz(){
     aramRendszer();
     ctx.globalCompositeOperation="source-over";
-    ctx.fillStyle="rgba(9,30,25,0.045)";
+    ctx.fillStyle="rgba(9,30,25,0.085)";
     ctx.fillRect(-4,-4,FX+8,FY+8);
     ctx.lineCap="round";
     for(var k=0;k<reszek.length;k++){
@@ -302,17 +307,17 @@ body>header.site-head,body>main,body>footer{position:relative;z-index:1}
       var fogy=Math.min(1,p.kor/0.5)*Math.min(1,(p.elet-p.kor)/0.7);
       er*=Math.max(0,fogy);
       ctx.strokeStyle=p.arany
-        ? "rgba(231,197,128,"+(er*0.68*p.el).toFixed(3)+")"
-        : "rgba(140,228,210,"+(er*0.48*p.el).toFixed(3)+")";
+        ? "rgba(226,189,118,"+(er*0.72*p.el).toFixed(3)+")"
+        : "rgba(198,208,215,"+(er*0.62*p.el).toFixed(3)+")";
       ctx.lineWidth=p.vastag;
       ctx.beginPath(); ctx.moveTo(p.px,p.py); ctx.lineTo(p.x,p.y); ctx.stroke();
-      if(!p.hatter && p.vastag>1){
-        ctx.fillStyle=ctx.strokeStyle;
-        ctx.beginPath(); ctx.arc(p.x,p.y,p.vastag*0.85,0,6.2832); ctx.fill();
-      }
+      ctx.fillStyle=ctx.strokeStyle;
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.vastag*0.95,0,6.2832); ctx.fill();
     }
     if(kerekLat) ikerKor();
   }
+
+
 
   function ikerKor(){
     var KR=kerekR;
