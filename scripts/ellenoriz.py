@@ -31,7 +31,7 @@ for p in ['index.html','404.html','rendszer/index.html','zart/index.html']+glob.
             if not u or u.startswith(('http','mailto','tel','#','data:','//')): continue
             if not re.search(r'\.(png|jpe?g|webp|avif|svg|woff2?|mp3|m4a|ico)$',u,re.I): continue
             if not os.path.exists(os.path.normpath(os.path.join(d,u))): baj.append(f'{p}: hianyzo fajl — {u}')
-    if 'ikana.hu' in s and 'content:"ikana.hu"' not in s:
-        baj.append(f'{p}: ikana.hu-ra hivatkozik — fut-e mar ott a lap? (scripts/domain.py)')
+    if 'csilla-art.github.io' in s:
+        baj.append(f'{p}: meg a regi github-cimre hivatkozik (scripts/domain.py ikana)')
 print('\n'.join('✗ '+b for b in baj) if baj else '✓ minden rendben')
 sys.exit(1 if baj else 0)
