@@ -7,7 +7,7 @@
   "use strict";
 
   var GA_AZONOSITO = "G-HMGV4FYX32";
-  var CF_JELZO = "";          /* ide jon a Cloudflare Web Analytics tokenje */
+  var CF_JELZO = "217b8ce4af134d57bd5108aacf60263a";   /* Cloudflare Web Analytics */
   var KULCS = "ikana-sutik";
 
   function olvas() {
