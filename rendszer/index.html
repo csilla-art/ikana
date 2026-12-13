@@ -834,6 +834,7 @@ var LANC = [
   function bentVagyunk(v){
     KULCS = v.kulcs;
     SAJAT_HET = v.het || null;
+    SAJAT_KEZD = v.kezd || null;
     try { sessionStorage.setItem("ikana-kulcs", v.kulcs); } catch (e) {}
     kapu.hidden = true;
     lancKi();
@@ -892,6 +893,18 @@ var LANC = [
   /* A Fonóban mindenki a saját belépésétől jár — nem naptár szerint. */
   var _naptariHet = aktualisHet;
   aktualisHet = function(){ return SAJAT_HET ? SAJAT_HET : _naptariHet(); };
+
+  /* A dátumok is a saját kezdésétől számolódjanak, ne a közös naptárból. */
+  var SAJAT_KEZD = null;
+  var _naptariNyitas = nyitasNapja;
+  nyitasNapja = function(n){
+    if (!SAJAT_KEZD) return _naptariNyitas(n);
+    var d = new Date(SAJAT_KEZD + "T00:00:00");
+    d.setDate(d.getDate() + (n - 1) * 7);
+    /* a Fonó csütörtökön nyílik: a hét csütörtökére igazítjuk */
+    while (d.getDay() !== 4) d.setDate(d.getDate() + 1);
+    return d;
+  };
 
   mezo.addEventListener("keydown", function(e){ if (e.key === "Enter") belep(); });
 
