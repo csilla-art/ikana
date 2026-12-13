@@ -142,7 +142,7 @@ def level(mod):
       <a href="https://ikana.hu/jog/impresszum.html" style="color:{HALVANY}">Impresszum</a>
     </p>
     <p style="margin:12px 0 0;font:400 12px/1.8 {BETU};color:{HALVANY};text-align:center;opacity:.85">
-      Farkas Csilla e.v. &nbsp;·&nbsp; ikana.hu &nbsp;·&nbsp; farkascsilla44@gmail.com
+      Farkas Csilla e.v. &nbsp;·&nbsp; ikana.hu &nbsp;·&nbsp; csilla@ikana.hu
     </p>
   </td></tr>
 
