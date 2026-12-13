@@ -863,12 +863,48 @@ var HETEK = [
   var SZEM = window.IKANA_BELEPO || null;
   var SAJAT_HET = null;
 
+
+  var AKTIV_TOKEN = null;
+
+  function jelszoDobozKi(){
+    if (!AKTIV_TOKEN || !SZEM) return;
+    if (document.getElementById("sajat-jelszo-doboz")) return;
+    var d = document.createElement("div");
+    d.id = "sajat-jelszo-doboz";
+    d.style.cssText = "background:var(--panel,#EDEAE4);border:1px solid var(--vonal,#CFC9BE);"
+      + "padding:18px 20px;margin:24px 0 0;border-radius:4px";
+    d.innerHTML = '<p style="margin:0 0 12px;font-size:.95rem">'
+      + 'Ha szeretnél <strong>saját jelszót</strong>, állítsd be itt. Utána az e-mail-címeddel és ezzel '
+      + 'a jelszóval is beléphetsz, bármelyik gépről — nem kell keresgélned a levelet.</p>'
+      + '<div style="display:flex;gap:10px;flex-wrap:wrap">'
+      + '<input id="sajat-jelszo" type="password" placeholder="legalább 6 karakter" autocomplete="new-password" '
+      + 'style="flex:1 1 13rem;min-width:0;padding:11px 13px;font:400 1rem/1.3 var(--szoveg);'
+      + 'background:#FEFCF8;border:1px solid var(--vonal,#CFC9BE);border-radius:4px">'
+      + '<button type="button" id="sajat-jelszo-gomb" style="padding:11px 20px;border:0;border-radius:4px;'
+      + 'background:var(--szin,#3B3733);color:#FDFBF6;font:400 .98rem/1.3 var(--szoveg);cursor:pointer">Beállítom</button>'
+      + '</div><p id="sajat-jelszo-uzi" style="margin:12px 0 0;font-size:.9rem" hidden></p>';
+    lista.parentNode.insertBefore(d, lista);
+
+    var uzi = d.querySelector("#sajat-jelszo-uzi");
+    function szolj(sz){ uzi.textContent = sz; uzi.hidden = false; }
+    d.querySelector("#sajat-jelszo-gomb").addEventListener("click", function(){
+      var uj = (d.querySelector("#sajat-jelszo").value || "").trim();
+      if (uj.length < 6) { szolj("Legalább hat karakter legyen."); return; }
+      szolj("Mentem…");
+      SZEM.jelszotBeallit(AKTIV_TOKEN, uj).then(function(v){
+        if (v && v.ok) { d.innerHTML = '<p style="margin:0;font-size:.95rem">Megvan. Mostantól az e-mail-címeddel és ezzel a jelszóval is beléphetsz.</p>'; }
+        else { szolj("Ezt most nem sikerült elmenteni."); }
+      }).catch(function(){ szolj("Ezt most nem sikerült elmenteni."); });
+    });
+  }
+
   function bentVagyunk(v){
     KULCS = v.kulcs;
     SAJAT_HET = v.het || null;
     try { sessionStorage.setItem("ikana-kulcs", v.kulcs); } catch (e) {}
     kapu.hidden = true;
     hetekKi();
+    if (AKTIV_TOKEN && !v.sajatJelszo) jelszoDobozKi();
   }
 
   if (SZEM) {
@@ -914,7 +950,7 @@ var HETEK = [
       if (tok) {
         mutat("Nyitom…", "var");
         SZEM.kulcsKoddal(tok).then(function(v){
-          if (v && v.ok) { SZEM.kodElrejt(); bentVagyunk(v); }
+          if (v && v.ok) { AKTIV_TOKEN = tok; SZEM.kodElrejt(); bentVagyunk(v); }
           else { mutat(SZEM.uzenet(v), "bad"); }
         }).catch(function(){ mutat("Most nem sikerült megnyitni. Próbáld meg kicsit később.", "bad"); });
       }
