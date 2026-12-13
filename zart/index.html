@@ -298,6 +298,7 @@ hr.valt::after{content:"\2766";color:var(--bronz);opacity:.6;font-size:1rem}
 .fejkep img{border-radius:0;mix-blend-mode:multiply}
 </style>
 <script src="/merok.js?v=2" defer></script>
+<script src="/belepo.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -857,6 +858,69 @@ var HETEK = [
   }
 
   gomb.addEventListener("click", belep);
+
+  /* ---------- Személyes belépő ---------- */
+  var SZEM = window.IKANA_BELEPO || null;
+  var SAJAT_HET = null;
+
+  function bentVagyunk(v){
+    KULCS = v.kulcs;
+    SAJAT_HET = v.het || null;
+    try { sessionStorage.setItem("ikana-kulcs", v.kulcs); } catch (e) {}
+    kapu.hidden = true;
+    hetekKi();
+  }
+
+  if (SZEM) {
+    (function(){
+      var sor = kapu.querySelector(".sor") || mezo.parentNode;
+      var cimMezo = document.createElement("input");
+      cimMezo.type = "email";
+      cimMezo.id = "belep-cim";
+      cimMezo.placeholder = "az e-mail-címed — ha saját jelszóval lépsz be";
+      cimMezo.autocomplete = "email";
+      cimMezo.style.cssText = "display:block;width:100%;padding:13px 14px;margin:0 0 10px;"
+        + "font:400 1rem/1.3 var(--szoveg);color:var(--tinta);background:#FEFCF8;"
+        + "border:1px solid var(--vonal);border-radius:4px;box-sizing:border-box";
+      sor.parentNode.insertBefore(cimMezo, sor);
+
+      var p = document.createElement("p");
+      p.style.cssText = "margin:14px 0 0;font-size:.9rem";
+      p.innerHTML = '<a href="#" style="color:#3C6C75">Elfelejtettem — küldj belépő linket</a>';
+      kapu.appendChild(p);
+      p.querySelector("a").addEventListener("click", function(ev){
+        ev.preventDefault();
+        var c = (cimMezo.value || "").trim();
+        if (!c || c.indexOf("@") < 1) { mutat("Írd be az e-mail-címed, és küldöm a linket.", "bad"); cimMezo.focus(); return; }
+        mutat("Küldöm…", "var");
+        SZEM.linketKer(c).then(function(){
+          mutat("Ha ezzel a címmel vagy bent, elküldtem a belépő linket. Nézd meg a postafiókod.", "var");
+        }).catch(function(){ mutat("Most nem sikerült elküldeni. Próbáld meg kicsit később.", "bad"); });
+      });
+
+      gomb.removeEventListener("click", belep);
+      gomb.addEventListener("click", function(){
+        var c = (cimMezo.value || "").trim();
+        if (!c) { belep(); return; }
+        var j = (mezo.value || "").trim();
+        if (!j) { mutat("Írd be a saját jelszavad.", "bad"); mezo.focus(); return; }
+        mutat("Nyitom…", "var");
+        SZEM.kulcsJelszoval(c, j).then(function(v){
+          if (v && v.ok) bentVagyunk(v); else mutat(SZEM.uzenet(v), "bad");
+        }).catch(function(){ mutat("Most nem sikerült. Próbáld meg kicsit később.", "bad"); });
+      });
+
+      var tok = SZEM.kodAzUrlbol();
+      if (tok) {
+        mutat("Nyitom…", "var");
+        SZEM.kulcsKoddal(tok).then(function(v){
+          if (v && v.ok) { SZEM.kodElrejt(); bentVagyunk(v); }
+          else { mutat(SZEM.uzenet(v), "bad"); }
+        }).catch(function(){ mutat("Most nem sikerült megnyitni. Próbáld meg kicsit később.", "bad"); });
+      }
+    })();
+  }
+
   mezo.addEventListener("keydown", function(e){ if (e.key === "Enter") belep(); });
 
   /* Ha ebben a bongeszo-munkamenetben mar belepett, ne kerdezzuk ujra. */
