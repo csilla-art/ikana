@@ -49,6 +49,7 @@ def csere(fej, minta, uj):
 # Keresoben megjeleno cim. Az oldalon latszo cim NEM valtozik.
 # Csak azoknal van bejegyzes, ahol valodi keresett kifejezes van.
 SEO_CIM = {
+ "januar":              "Téli napforduló 2026: mikor van, és miért nem január",
  "varazslas-szavai":   "Bűbáj jelentése és a varázslás magyar szavai",
  "buun":                "Büün: a bűn szó, amit a szótár nem tud megfejteni",
  "ukapa-full":          "Ükapa jelentése, és mi jön a dédapa után",
