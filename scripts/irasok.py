@@ -71,7 +71,7 @@ SEO_CIM = {
 def lap(index, a, alap):
     cim = tiszta(a["title"])
     leir = tiszta(a.get("teaser") or a.get("sub") or "")
-    url = "%s/irasok/%s" % (alap, a["id"])
+    url = "%s/irasok/%s/" % (alap, a["id"])
     kep = "%s/img/og/%s.jpg" % (alap, a["id"])
 
     # kepalairas a borito alt-jebol, hogy a megosztasnak is legyen leirasa

@@ -25,7 +25,7 @@ for d in [blokk('unshift'), blokk('kozep'), blokk('push')]:
         azonositok.append(re.match(r'\{id:"([^"]+)"', d[i:]).group(1))
 
 lapok = ['']                                   # kezdolap
-lapok += ['irasok/%s' % a for a in azonositok] # a cikkek
+lapok += ['irasok/%s/' % a for a in azonositok] # a cikkek
 if os.path.exists('tabla/index.html'):
     lapok.append('tabla/')
 
