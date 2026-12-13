@@ -46,6 +46,28 @@ def csere(fej, minta, uj):
     return uj_fej
 
 
+# Keresoben megjeleno cim. Az oldalon latszo cim NEM valtozik.
+# Csak azoknal van bejegyzes, ahol valodi keresett kifejezes van.
+SEO_CIM = {
+ "ukapa-full":          "Ükapa jelentése, és mi jön a dédapa után",
+ "boldog":              "Boldog szó jelentése és eredete",
+ "kikelet":             "Kikelet jelentése — honnan jön a szó",
+ "jobb-anya":           "A boszorkány szó eredete: a jobb anyából lett",
+ "ket-szo":             "Asszony, szépasszony, boszorkány — a szavak eredete",
+ "raolvasas-nyelvtana": "Ráolvasás: jelentése, nyelvtana, magyar szövegek",
+ "perekben-no":         "Táltos nők: a perekben nő, a mondákban férfi",
+ "najduk":              "Táltos nő, aki dobolt — egy 1900-as feljegyzés",
+ "soos-peter":          "Magyar táltosok neve — és a névtelen boszorkányok",
+ "negy-falu":           "Magyar táltosok és tudók a Rábaközben",
+ "kerdes-1885":         "Ki a Nagyboldogasszony? Egy 1885-ös kérdés",
+ "nem-betegseg":        "Népi gyógyítás a Rábaközben — nem a betegséget nézték",
+ "haromszor":           "Miért háromszor? Egy rábaközi gyógyító szabály",
+ "a-szabaly":           "Rontás és szerelmi mágia — a szabály, ami tiltja",
+ "tunet-valodi":        "Minden lelet negatív, mégis fáj — a tünet valódi",
+ "ikerorveny":          "Kármán-örvénysor — az örvény, ami egyenlet",
+ "magam":               "Magam, mag, test — egy szó eredete",
+}
+
 def lap(index, a, alap):
     cim = tiszta(a["title"])
     leir = tiszta(a.get("teaser") or a.get("sub") or "")
@@ -60,7 +82,8 @@ def lap(index, a, alap):
     vag = index.find("</head>")
     fej, torzs = index[:vag], index[vag:]
 
-    fej = csere(fej, r"<title>.*?</title>", "<title>%s — Ikana</title>" % e(cim))
+    keresocim = SEO_CIM.get(a["id"], cim)
+    fej = csere(fej, r"<title>.*?</title>", "<title>%s — Ikana</title>" % e(keresocim))
     fej = csere(fej, r'<meta name="description" content="[^"]*">',
                 '<meta name="description" content="%s">' % e(leir))
     fej = csere(fej, r'<link rel="canonical" href="[^"]*">',
