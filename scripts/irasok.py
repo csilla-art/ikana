@@ -48,6 +48,31 @@ def csere(fej, minta, uj):
 
 # Keresoben megjeleno cim. Az oldalon latszo cim NEM valtozik.
 # Csak azoknal van bejegyzes, ahol valodi keresett kifejezes van.
+# Keresoben megjeleno leiras (csak a <meta name="description">).
+# A megosztashoz hasznalt og:/twitter: leiras marad a szerzoi fulszoveg.
+SEO_LEIRAS = {
+ "ukapa-full":          "Ükapa, szépapa, dédapa: mit jelentenek pontosan, és milyen sorrendben követik egymást. Az ük szó hatszáz éve nagyanyát jelentett.",
+ "boldog":              "A boldog szó jelentése és eredete: mit takart, mielőtt jókedvűt kezdett jelenteni. Szótári adatokkal, évszámmal.",
+ "kikelet":             "A kikelet jelentése és eredete: a tavasz régi neve ugyanabból a tőből van, mint a kelet égtáj. Első írásos adata 1559-ből.",
+ "jobb-anya":           "A boszorkány szó eredete: hogyan lett a jobb anyából boszorkány a perek nyelvében. 1562-től 1791-ig, forrásokkal.",
+ "ket-szo":             "Asszony, szépasszony, boszorkány: honnan jön a három szó, és miért csak az egyiket írták ránk kívülről.",
+ "raolvasas-nyelvtana": "A ráolvasás jelentése és nyelvtana: hogyan épülnek fel a magyar ráolvasások, és miért nem állnak meg a nyelvhatáron.",
+ "perekben-no":         "Táltos nők a boszorkányperekben: a vádlottak közt nő, a mondákban férfi. Mit mutat erről a peranyag.",
+ "najduk":              "Egy táltos nő, aki dobolt: 1900-ban feljegyzett asszony, saját sátorral, havi három tánccal. Amit a gyűjtő leírt róla.",
+ "soos-peter":          "A magyar táltosok neve fennmaradt, a boszorkányoké nem. Mit árul el ez a kisalföldi néprajzi gyűjtésekről.",
+ "negy-falu":           "Magyar táltosok és tudók a Rábaközben: nem egy ember volt, hanem egy kör, négy faluban. Megnevezett adatközlőkkel.",
+ "kerdes-1885":         "Ki a Nagyboldogasszony? 1885-ben megkérdezték a szegedi falvakban, és a választ máig nem tudjuk. És hogy miért éppen kedd.",
+ "nem-betegseg":        "Népi gyógyítás a Rábaközben: a tudó nem a betegséget nézte először. Mit csinált helyette, a néprajzi gyűjtés szerint.",
+ "haromszor":           "Miért kellett háromszor menni a rábaközi gyógyítóhoz? Egy szabály, aminek köze van ahhoz, ahogy ma is dolgozunk.",
+ "a-szabaly":           "Rontás, kötés, szerelmi mágia: megkérték, hogy szedjen szét két házasságot. És a szabály, ami ezt tiltja.",
+ "tunet-valodi":        "Minden lelet negatív, mégis fáj: mit tudunk ma a funkcionális zavarokról, és mit csinált ilyenkor a falusi tudó.",
+ "ikerorveny":          "Kármán-örvénysor: miért nem rajz az örvény, hanem egyenlet. A Strouhal-szám egyszerűen elmagyarázva.",
+ "magam":               "Magam, mag, test: a szó eredete, és miért a testedet mondod ki, amikor azt mondod, hogy magam.",
+ "buun":                "Büün és a bűn szó eredete: a bűn ismeretlen eredetű, és ott áll az első magyar mondatainkban. 1092-ben törvény tiltotta a forrásnál való áldozást.",
+ "varazslas-szavai":    "A bűbáj jelentése: a bű varázslatot, a báj köteléket jelentett, az ige legősibb értelme varázsszó. Négy szó, amit ma is használsz.",
+ "januar":              "Téli napforduló 2026: december 21., 21:50. Miért nem januárban kezdődik az éved, és miért Luca napján volt régen a napforduló.",
+}
+
 SEO_CIM = {
  "januar":              "Téli napforduló 2026: mikor van, és miért nem január",
  "varazslas-szavai":   "Bűbáj jelentése és a varázslás magyar szavai",
@@ -87,8 +112,9 @@ def lap(index, a, alap):
 
     keresocim = SEO_CIM.get(a["id"], cim)
     fej = csere(fej, r"<title>.*?</title>", "<title>%s — Ikana</title>" % e(keresocim))
+    keresoleiras = SEO_LEIRAS.get(a["id"], leir)
     fej = csere(fej, r'<meta name="description" content="[^"]*">',
-                '<meta name="description" content="%s">' % e(leir))
+                '<meta name="description" content="%s">' % e(keresoleiras))
     fej = csere(fej, r'<link rel="canonical" href="[^"]*">',
                 '<link rel="canonical" href="%s">' % e(url))
     fej = csere(fej, r'<meta property="og:type" content="[^"]*">',
