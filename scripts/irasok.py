@@ -49,6 +49,7 @@ def csere(fej, minta, uj):
 # Keresoben megjeleno cim. Az oldalon latszo cim NEM valtozik.
 # Csak azoknal van bejegyzes, ahol valodi keresett kifejezes van.
 SEO_CIM = {
+ "buun":                "Büün és a bűn szó eredete — amit a szótár nem tud",
  "ukapa-full":          "Ükapa jelentése, és mi jön a dédapa után",
  "boldog":              "Boldog szó jelentése és eredete",
  "kikelet":             "Kikelet jelentése — honnan jön a szó",
