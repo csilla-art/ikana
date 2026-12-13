@@ -1019,6 +1019,19 @@ a.entry:hover h3,a.entry:focus-visible h3{color:var(--plum)}
     </div>
   </div>
   <p class="cs-mod">Te választasz, és utólag is váltogathatod. Ugyanazt kapod mind a két módon — az egész évet, az első naptól. Aki egyben fizet, kevesebbet fizet összesen; a havi részlet bizalmon alapul, és nem vonok le semmit automatikusan.</p>
+  <form class="signup jel-urlap" id="tanfolyam-jel" data-tipus="tanfolyam" novalidate>
+    <p class="hp" hidden aria-hidden="true"><label>Hagyd üresen: <input name="website" tabindex="-1" autocomplete="off"></label></p>
+    <span class="disz" aria-hidden="true">&#10086; &#10087; &#10086;</span>
+    <label for="jel-nev">Mielőtt fizetsz, írd ide a neved és az e-mail-címed</label>
+    <div class="row">
+      <input id="jel-nev" type="text" name="nev" required autocomplete="name" placeholder="a neved">
+      <input id="jel-email" type="email" name="email" required autocomplete="email" inputmode="email" placeholder="az e-mail-címed">
+      <button type="submit">Jelentkezem</button>
+    </div>
+    <p class="su-msg" role="status" hidden></p>
+    <p class="fine">Így tudom, kinek nyissam meg a kört: a fizetés beérkezése után erre a címre küldöm a belépési jelszót és a linket. A jelentkezés még nem fizetés — a gombok alul várnak.</p>
+  </form>
+
   <div class="cs-gombok">
     <a class="cs-gomb" href="https://wise.com/pay/r/3lxCELRJ5DjLbtc" target="_blank" rel="noopener">Fizetek havonta &middot; 9 900 Ft</a>
     <a class="cs-gomb cs-gomb-fo" href="https://wise.com/pay/r/bw8Bzbh4LpEZfM0" target="_blank" rel="noopener">Fizetek egyben &middot; 99 000 Ft</a>
@@ -4681,7 +4694,11 @@ body{background:#1C2A1E!important;
   box-shadow:0 8px 18px -10px rgba(217,178,103,.85);transition:transform .12s,filter .12s}
 .signup button:hover{filter:brightness(1.06);transform:translateY(-1px)}
 .signup button:active{transform:translateY(0)}
-.signup .fine{margin:18px auto 0;max-width:31rem;text-align:center;font-size:.85rem;color:var(--muted);line-height:1.65}
+.signup .jel-urlap .row{max-width:34rem}
+.jel-urlap input[type=text]{flex:1 1 11rem;min-width:0}
+.jel-urlap input[type=text]:focus{outline:0;border-bottom-color:var(--brass)}
+.jel-urlap input[type=text]::placeholder{color:var(--muted);opacity:.7}
+.fine{margin:18px auto 0;max-width:31rem;text-align:center;font-size:.85rem;color:var(--muted);line-height:1.65}
 @media(max-width:430px){
   .signup{padding:24px 18px 20px}
   .signup .row{flex-direction:column;align-items:stretch;gap:16px}
@@ -4840,6 +4857,8 @@ details.f>.f-be .hol{display:block;margin-top:6px;font:500 .66rem/1.4 var(--mono
 
   Array.prototype.forEach.call(urlapok, function(f){
     var mezo = f.querySelector('input[type="email"]');
+    var nevmezo = f.querySelector('input[name="nev"]');
+    var tipus = f.getAttribute("data-tipus") || "evkor";
     var gomb = f.querySelector('button[type="submit"]');
     var uzi  = f.querySelector(".su-msg");
     if (!mezo || !gomb || !uzi) return;
@@ -4860,6 +4879,12 @@ details.f>.f-be .hol{display:block;margin-top:6px;font:500 .66rem/1.4 var(--mono
         mezo.focus();
         return;
       }
+      var nev = nevmezo ? (nevmezo.value || "").trim() : "";
+      if (nevmezo && nev.length < 2){
+        mutat("A nevedet is írd ide, hogy tudjam, kinek nyissam meg.", false);
+        nevmezo.focus();
+        return;
+      }
 
       if (!VEGPONT){
         var targy = encodeURIComponent("Ikana - szolast kerek");
@@ -4877,10 +4902,12 @@ details.f>.f-be .hol{display:block;margin-top:6px;font:500 .66rem/1.4 var(--mono
         method: "POST",
         mode: "no-cors",
         headers: {"Content-Type": "text/plain;charset=utf-8"},
-        body: JSON.stringify({email: cim, honnan: location.pathname + location.hash})
+        body: JSON.stringify({email: cim, nev: nev, tipus: tipus, honnan: location.pathname + location.hash})
       }).then(function(){
         f.reset();
-        mutat("Megvan. Küldtem egy levelet az évkörrel — nézd meg a postafiókod, és ha nem látod, a spam mappát is.", true);
+        mutat(tipus === "tanfolyam"
+          ? "Megvan, köszönöm. Küldtem egy levelet a részletekkel — nézd meg a postafiókod, és ha nem látod, a spam mappát is. Utána jöhet a fizetés."
+          : "Megvan. Küldtem egy levelet az évkörrel — nézd meg a postafiókod, és ha nem látod, a spam mappát is.", true);
       })["catch"](function(){
         mutat("Most nem sikerült elküldeni. Próbáld meg kicsit később, vagy írj a " + POSTAFIOK + " címre.", false);
       })["finally"](function(){
