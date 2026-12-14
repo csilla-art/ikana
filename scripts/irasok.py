@@ -166,6 +166,26 @@ TANF_GORGETO = u"""<script>
 </body>"""
 
 
+# A /tanfolyam/ lapon tobb all, mint a fooldalon: mit ad, es mi lesz,
+# ha vegigmesz rajta. A rendszer vaza szandekosan nincs benne.
+TANF_HORGONY = u'    <div class="vegen">\n      <p class="blokk-cim">Mit tudsz a végén</p>'
+
+TANF_BOVITES = u"""    <div class="vegen">
+      <p class="blokk-cim">Mi lesz, ha végigmész rajta</p>
+      <p>Volt már olyan éved, ami elment melletted? Hogy decemberben visszanézel, és nem tudod megmondani, mi történt? Hogy tudod, mit kellene, és mégsem arra megy el a napod?</p>
+      <p>Nem fogsz mást csinálni, mint eddig. Ugyanúgy dolgozol, ugyanúgy főzöl, ugyanúgy viszed a gyereket. A különbség annyi, hogy a hét elején ott lesz egy mondat arról, mi az az egy dolog, amire abban a hétben figyelsz, és a hét végén tudni fogod, megcsináltad-e.</p>
+      <p>Öt perc, azzal, ami már a házban van.</p>
+      <p>A nyolc ünnep pedig megfog. Nem ünneplés: nyolc pont az évben, ahol megállsz, és megkérdezed magadtól azt, amit egyébként nem szoktál.</p>
+      <p>És mivel minden lecke mellett ott áll, honnan való, végig a magadé marad a döntés, mit kezdesz vele.</p>
+    </div>
+"""
+
+TANF_ZAR_HORGONY = (u'<p class="v-zar">Egy mondatban: <strong>hogy az erődnek ne csak '
+                    u'a tudatában, hanem a birtokában is légy.</strong></p>')
+TANF_ZAR = (u'<p class="v-zar">Megtanulsz az örvény közepén állni. '
+            u'Ott mindig csend van, és onnantól minden melletted sodródik.</p>')
+
+
 def tanfolyam_lap(index, alap):
     url = "%s/tanfolyam/" % alap
     e = html.escape
@@ -192,6 +212,15 @@ def tanfolyam_lap(index, alap):
                         '<meta name="%s" content="%s">' % (nev, e(ertek)))
 
     lap_szoveg = fej + torzs
+
+    if TANF_HORGONY not in lap_szoveg:
+        sys.exit("Nem talalom a 'Mit tudsz a vegen' blokkot.")
+    lap_szoveg = lap_szoveg.replace(TANF_HORGONY, TANF_BOVITES + TANF_HORGONY, 1)
+
+    if TANF_ZAR_HORGONY not in lap_szoveg:
+        sys.exit("Nem talalom a tanfolyam zaromondatat.")
+    lap_szoveg = lap_szoveg.replace(TANF_ZAR_HORGONY, TANF_ZAR_HORGONY + "\n      " + TANF_ZAR, 1)
+
     if lap_szoveg.count("</body>") != 1:
         sys.exit("A tanfolyam-lapon %d darab </body> van." % lap_szoveg.count("</body>"))
     return lap_szoveg.replace("</body>", TANF_GORGETO, 1)
