@@ -9,8 +9,8 @@
   /* A lap gyokere: GitHub Pages alkonyvtar (/ikana/) vagy sajat domain (/). */
   var p = location.pathname, b = "/";
   var m = p.match(/^\/([^\/]+)\/(?=irasok\/|$)/);
-  if (m && m[1] !== "irasok") b = "/" + m[1] + "/";
-  else if (/^\/[^\/]+\/?$/.test(p) && !/^\/irasok/.test(p) && p !== "/") {
+  if (m && m[1] !== "irasok" && m[1] !== "tanfolyam") b = "/" + m[1] + "/";
+  else if (/^\/[^\/]+\/?$/.test(p) && !/^\/irasok/.test(p) && !/^\/tanfolyam/.test(p) && p !== "/") {
     /* /ikana vagy /ikana/ */
     b = p.replace(/\/?$/, "/");
   }

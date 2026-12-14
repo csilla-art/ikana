@@ -26,6 +26,8 @@ for d in [blokk('unshift'), blokk('kozep'), blokk('push')]:
 
 lapok = ['']                                   # kezdolap
 lapok += ['irasok/%s/' % a for a in azonositok] # a cikkek
+if os.path.exists('tanfolyam/index.html'):
+    lapok.append('tanfolyam/')
 if os.path.exists('tabla/index.html'):
     lapok.append('tabla/')
 

@@ -141,6 +141,62 @@ def lap(index, a, alap):
     return fej + torzs
 
 
+# --- A tanfolyamnak sajat lapja: ikana.hu/tanfolyam/ ---
+# Ugyanaz a lap, ugyanazzal a szoveggel; csak a fejlec cimkei masok,
+# es betoltes utan egyenesen a tanfolyam-szakaszra nyit.
+TANF_CIM = u"Öt irány felé fordulva — 52 heti lecke nőknek"
+TANF_LEIRAS = (u"Ötvenkét heti lecke napfordulótól napfordulóig, nyolc ünnep, "
+               u"7×7 rítus a Fonóban. Indul 2026. december 21-én. "
+               u"Minden tétel mellett kötet, évszám, oldalszám.")
+TANF_OG_CIM = u"Öt irány felé fordulva"
+TANF_OG_LEIR = u"Két kör fut egyszerre. Az egyik kint, a másik benned."
+
+TANF_GORGETO = u"""<script>
+/* A /tanfolyam/ lap egyenesen a tanfolyam-szakaszra nyit. */
+(function(){
+  function oda(){
+    if (!/\\/tanfolyam\\/?$/.test(location.pathname)) return;
+    var el = document.getElementById("tanfolyam");
+    if (el) el.scrollIntoView();
+  }
+  if (document.readyState === "complete") { oda(); }
+  else { window.addEventListener("load", oda); }
+})();
+</script>
+</body>"""
+
+
+def tanfolyam_lap(index, alap):
+    url = "%s/tanfolyam/" % alap
+    e = html.escape
+    vag = index.find("</head>")
+    fej, torzs = index[:vag], index[vag:]
+
+    fej = csere(fej, r"<title>.*?</title>",
+                "<title>%s — Ikana</title>" % e(TANF_CIM))
+    fej = csere(fej, r'<meta name="description" content="[^"]*">',
+                '<meta name="description" content="%s">' % e(TANF_LEIRAS))
+    fej = csere(fej, r'<link rel="canonical" href="[^"]*">',
+                '<link rel="canonical" href="%s">' % e(url))
+    fej = csere(fej, r'<meta property="og:url" content="[^"]*">',
+                '<meta property="og:url" content="%s">' % e(url))
+    fej = csere(fej, r'<meta property="og:title" content="[^"]*">',
+                '<meta property="og:title" content="%s">' % e(TANF_OG_CIM))
+    fej = csere(fej, r'<meta property="og:description" content="[^"]*">',
+                '<meta property="og:description" content="%s">' % e(TANF_OG_LEIR))
+    for nev, ertek in (("twitter:title", TANF_OG_CIM),
+                       ("twitter:description", TANF_OG_LEIR)):
+        minta = r'<meta name="%s" content="[^"]*">' % nev
+        if re.search(minta, fej):
+            fej = csere(fej, minta,
+                        '<meta name="%s" content="%s">' % (nev, e(ertek)))
+
+    lap_szoveg = fej + torzs
+    if lap_szoveg.count("</body>") != 1:
+        sys.exit("A tanfolyam-lapon %d darab </body> van." % lap_szoveg.count("</body>"))
+    return lap_szoveg.replace("</body>", TANF_GORGETO, 1)
+
+
 def main():
     if not os.path.exists(ADAT):
         sys.exit("Eloszor: node scripts/irasok-kigyujt.js")
@@ -156,7 +212,12 @@ def main():
             lap(index, a, alap))
         kesz += 1
 
-    print("%d iraslap kesz (%s)" % (kesz, alap))
+    tk = os.path.join(GYOKER, "tanfolyam")
+    os.makedirs(tk, exist_ok=True)
+    io.open(os.path.join(tk, "index.html"), "w", encoding="utf-8").write(
+        tanfolyam_lap(index, alap))
+
+    print("%d iraslap kesz + tanfolyam lap (%s)" % (kesz, alap))
 
 
 if __name__ == "__main__":
