@@ -5195,5 +5195,36 @@ details.f>.f-be .hol{display:block;margin-top:6px;font:500 .66rem/1.4 var(--mono
   }
 })();
 </script>
+<script>
+/* latogatoszamlalo - sutimentes, sajat Google-tablazatba ir */
+(function(){
+  try{
+    var CIM = "https://script.google.com/macros/s/AKfycbwr42XFvF9oXn_c9Vw16cKRQIe1bwpMKSu51B7dXKVQdnytOTL9N2zSdCAIB-HVtx6-/exec";
+    var kuld = function(){
+      try{
+        fetch(CIM, {
+          method: "POST",
+          mode: "no-cors",
+          headers: {"Content-Type": "text/plain;charset=utf-8"},
+          body: JSON.stringify({
+            o: location.pathname + location.hash,
+            h: document.referrer || "k\u00f6zvetlen",
+            e: /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? "mobil" : "asztali",
+            ny: navigator.language || ""
+          })
+        });
+      }catch(e){}
+    };
+    kuld();
+    var utolso = location.hash, ido = null;
+    window.addEventListener("hashchange", function(){
+      if (location.hash === utolso) return;
+      utolso = location.hash;
+      clearTimeout(ido);
+      ido = setTimeout(kuld, 800);
+    });
+  }catch(e){}
+})();
+</script>
 </body>
 </html>
