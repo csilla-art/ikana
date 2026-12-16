@@ -71,6 +71,18 @@ SEO_LEIRAS = {
  "buun":                "Büün és a bűn szó eredete: a bűn ismeretlen eredetű, és ott áll az első magyar mondatainkban. 1092-ben törvény tiltotta a forrásnál való áldozást.",
  "varazslas-szavai":    "A bűbáj jelentése: a bű varázslatot, a báj köteléket jelentett, az ige legősibb értelme varázsszó. Négy szó, amit ma is használsz.",
  "januar":              "Téli napforduló 2026: december 21., 21:50. Miért nem januárban kezdődik az éved, és miért Luca napján volt régen a napforduló.",
+ "taltos-ma":              "A táltos és a tudó nem ugyanaz. Mi szűnt meg a kettő közül, és mi az, ami el sem tudott tűnni — forrásokkal, 1620-tól 1993-ig.",
+ "a-jo-koz":               "Egy rábaközi földműves egy mondatban megfogalmazta azt, amihez száz évvel később száznegyvennyolc vizsgálat kellett (Holt-Lunstad, 2010).",
+ "fuzfa-odva":             "A könyv ennyit őriz Giczi Jánosról: aszkéta volt, bogaras, és kidobták a kéziratával együtt. A családi emlékezet többet tud róla.",
+ "negy-jegy":              "A kezelést négy jegy szerint osztották, és a növény csak az egyik volt. Rábaközi és mecséri adatok 1776-tól a 20. századig.",
+ "giczi-konyve":           "Egy barbacsi földműves leírta, amit tudott. A kéziratot kidobták, a mondatait viszont megjegyezték. Adatok a 20. század elejéről.",
+ "majd-ha-lesz-idom":      "Amit évek óta el akarsz kezdeni, nem időhiány miatt áll. Egy feltételről szól, ami elé beáll. Tizenhárom év a mosogatónál.",
+ "lattad-szoltal":         "Ami a szólás után jön: öt perc múlva már a hangnemedről beszélnek, nem a dologról. Arról, amire senki nem készít fel.",
+ "elso-szint":             "A háromnapos állapot egy jó tanfolyam után, és hogy miért párolog el szerda délutánra. Az első lépcső, amit majdnem mindenki kihagy.",
+ "masodik-szint":          "Belépsz a szobába, és egy perc alatt más lesz a levegő. Ez igaz — és pont ezért áll meg itt a legtöbb nő.",
+ "szabadsag":              "Egy háromszavas üzenet elviszi az estét, egy kedves mondattól szárnyalsz. Mind a kettő ugyanaz a dolog, és a kulcs belül van.",
+ "magyarazod":             "Amíg magyarázod, addig tárgyalsz: a három mondat magyarázat három fogást ad a másiknak. Nem gyöngeség — eljárási hiba.",
+ "villamharito":           "Téged hívnak elsőként, mindenkiről mindent tudsz, a sajátodat meg elhallgatod. A segítő szerepről, ami tényleg jó — és ezért nehéz letenni.",
 }
 
 SEO_CIM = {
@@ -94,6 +106,18 @@ SEO_CIM = {
  "tunet-valodi":        "Minden lelet negatív, mégis fáj — a tünet valódi",
  "ikerorveny":          "Kármán-örvénysor — az örvény, ami egyenlet",
  "magam":               "Magam, mag, test — egy szó eredete",
+ "taltos-ma":              "Táltos és tudó: mi a különbség a kettő között",
+ "a-jo-koz":               "A jó köz: amit a közösség tesz az emberrel",
+ "fuzfa-odva":             "Giczi János és a fűzfa odva — amit a könyv nem ír",
+ "negy-jegy":              "Népi gyógyítás: miért nem elég a gyógynövény",
+ "giczi-konyve":           "A kézirat, amit senki nem kért el",
+ "majd-ha-lesz-idom":      "„Majd ha lesz időm” — a mondat, ami nem az időről szól",
+ "lattad-szoltal":         "Szóltál, és utána te lettél a probléma",
+ "elso-szint":             "Miért múlik el a tanfolyam utáni lelkesedés",
+ "masodik-szint":          "Amikor a hangulatod átragad az egész házra",
+ "szabadsag":              "Amikor más hangulata viszi el a napodat",
+ "magyarazod":             "Hogyan mondj nemet indoklás nélkül",
+ "villamharito":           "A villámhárító szerep: akit mindig elsőként hívnak",
 }
 
 def lap(index, a, alap):
