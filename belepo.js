@@ -4,7 +4,7 @@
 (function () {
   "use strict";
 
-  var VEGPONT = "https://script.google.com/macros/s/AKfycbyUKaBqoY3ad0jJvbXqzLD4u6g8q5OBq6rI7dZHPuVaM7DULssiFGqq9AQs3g8P_weT/exec";
+  var VEGPONT = "https://script.google.com/macros/s/AKfycbz7_YbZlpBvT3ZyXhfNlnq5h1YXlUd-JYkETBUbNDcOZTyCNDdFSQcN4e6QrA-o5Ehc/exec";
 
   function hiv(parok) {
     var sor = Object.keys(parok).map(function (k) {
