@@ -8,6 +8,7 @@
 
   var GA_AZONOSITO = "G-HMGV4FYX32";
   var CF_JELZO = "217b8ce4af134d57bd5108aacf60263a";   /* Cloudflare Web Analytics */
+  var FB_KEPPONT = "4246407398827511";                /* Meta-keppont */
   var KULCS = "ikana-sutik";
 
   function olvas() {
@@ -44,6 +45,24 @@
     gtag("config", GA_AZONOSITO, { anonymize_ip: true });
   }
 
+  /* ---- 3. Meta-keppont: csak elfogadas utan ---- */
+  function facebook() {
+    if (!FB_KEPPONT || window.__ikanaFb) return;
+    window.__ikanaFb = true;
+
+    !function (f, b, e, v, n, t, s) {
+      if (f.fbq) return; n = f.fbq = function () {
+        n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+      };
+      if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0";
+      n.queue = []; t = b.createElement(e); t.async = !0; t.src = v;
+      s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
+    }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+
+    window.fbq("init", FB_KEPPONT);
+    window.fbq("track", "PageView");
+  }
+
   /* ---- a sav ---- */
   function sav() {
     var doboz = document.createElement("div");
@@ -52,7 +71,7 @@
     doboz.setAttribute("aria-label", "Sütik");
     doboz.innerHTML =
       '<p class="sutisav-szoveg">Szeretném látni, hányan olvassák ezt az oldalt. ' +
-      'Ehhez a Google mérője egy sütit tenne a gépedre. ' +
+      'Ehhez a Google és a Facebook mérője egy-egy sütit tenne a gépedre. ' +
       'Enélkül is ugyanúgy olvashatsz mindent, semmiről nem maradsz le. ' +
       '<a href="/jog/adatkezeles.html">Bővebben</a></p>' +
       '<div class="sutisav-gombok">' +
@@ -89,14 +108,14 @@
       var valasz = g.getAttribute("data-valasz");
       ir(valasz);
       doboz.parentNode.removeChild(doboz);
-      if (valasz === "igen") google();
+      if (valasz === "igen") { google(); facebook(); }
     });
   }
 
   function indul() {
     sutimentes();
     var dontes = olvas();
-    if (dontes === "igen") { google(); return; }
+    if (dontes === "igen") { google(); facebook(); return; }
     if (dontes === "nem") { return; }
     sav();
   }
