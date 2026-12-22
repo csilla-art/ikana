@@ -51,6 +51,10 @@ def csere(fej, minta, uj):
 # Keresoben megjeleno leiras (csak a <meta name="description">).
 # A megosztashoz hasznalt og:/twitter: leiras marad a szerzoi fulszoveg.
 SEO_LEIRAS = {
+ "farado":              "December 21-én 8 óra 26 perc a nappal Budapesten, nyáron 15 óra 58. Hét döntés, ami sosem kerül teendőlistára, és mégis elfogy tőle az erőd.",
+ "bucsu":               "A búcsú szó engedélyt jelentett, mielőtt szomorúságot kezdett jelenteni. Ótörök jövevényszó, öt jelentés 1372-től 1803-ig, az ÚESz adataival.",
+ "ot-hagyomany":        "Rábaközi szusz és isz, kínai hun és po, Steiner három része, Kaczvinszky hat rétege, Hamvas négy éberségfoka. Mind ugyanott vágja ketté az embert.",
+ "ciklus-hold":         "A Science Advances 2021-es kutatása szerint a huszonhét napnál hosszabb ciklusok időnként együtt futnak a holdéval. A mesterséges fény gyengíti.",
  "ukapa-full":          "Ükapa, szépapa, dédapa: mit jelentenek pontosan, és milyen sorrendben követik egymást. Az ük szó hatszáz éve nagyanyát jelentett.",
  "boldog":              "A boldog szó jelentése és eredete: mit takart, mielőtt jókedvűt kezdett jelenteni. Szótári adatokkal, évszámmal.",
  "kikelet":             "A kikelet jelentése és eredete: a tavasz régi neve ugyanabból a tőből van, mint a kelet égtáj. Első írásos adata 1559-ből.",
@@ -86,6 +90,10 @@ SEO_LEIRAS = {
 }
 
 SEO_CIM = {
+ "farado":              "Téli fáradtság: miért vagy fáradt decemberben",
+ "bucsu":               "Búcsú szó jelentése és eredete",
+ "ot-hagyomany":        "Test, lélek, szellem öt hagyományban",
+ "ciklus-hold":         "Női ciklus és a hold: mit mond a kutatás",
  "januar":              "Téli napforduló 2026: mikor van, és miért nem január",
  "varazslas-szavai":   "Bűbáj jelentése és a varázslás magyar szavai",
  "buun":                "Büün: a bűn szó, amit a szótár nem tud megfejteni",
