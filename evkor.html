@@ -680,7 +680,7 @@ a.entry:hover h3,a.entry:focus-visible h3{color:var(--plum)}
     <div class="hl">
       <span class="hl-sz">Harmadik &middot; a lecke &middot; Öt irány felé fordulva</span>
       <p>Az ünnep a saját hetébe ágyazva: tűnődés, lépésmeditáció, szobai meditáció, gyakorlat, ének, regösének, forrás. Mellette fut a Fonó: 7 &times; 7 rítus.</p>
-      <p class="hl-zar">Hetente két levél. <a href="#tanfolyam">Dec. 21-én nyílik &rarr;</a></p>
+      <p class="hl-zar">Hetente két levél. <a href="#tanfolyam">Bármikor bekapcsolódhatsz &rarr;</a></p>
     </div>
   </div>
   <p class="harom-turn">Bármelyiken elindulhatsz, és bármelyiken megállhatsz. <strong>Ahol megállsz, ott is teljes a kör.</strong></p>
@@ -1121,7 +1121,6 @@ const ARTICLES = [
 const SOON = [
   {id:"farado", tag:"Saját", title:"Miért vagy fáradt, ha semmit nem csináltál", teaser:"Hét dolgot csináltál. Egyik sem kerül fel soha semmilyen teendőlistára."},
   {id:"het-dolog", tag:"Saját", title:"Hét dolog van folyamatban, és egy a tiéd", teaser:"Minden ügyednek van egy sürgetője. Egynek nincs, és pontosan az marad el."},
-  {id:"harom-szint", tag:"Saját", title:"Három szint van, és a legtöbb nő a másodikon megáll", teaser:"Nem azért áll meg, mert nem bírja. Azért, mert a második működik."},
   {id:"bucsu", tag:"ÚESz · búcsú", title:"Amit nem zártál le, az nyitva van", teaser:"A búcsú szó nem a sajnálkozásról szól. Arról, hogy valami le van zárva."},
 ];
 
@@ -5044,27 +5043,6 @@ details.f>.f-be .hol{display:block;margin-top:6px;font:500 .66rem/1.4 var(--mono
     });
   });
 
-  /* Hany nap a nyitasig */
-  var h = document.getElementById("nyitas-hatra");
-  if (h) {
-    var nyitas = new Date(2026, 11, 21);
-    var ma = new Date();
-    ma = new Date(ma.getFullYear(), ma.getMonth(), ma.getDate());
-    var nap = Math.round((nyitas - ma) / 86400000);
-    if (nap > 1)        h.textContent = " \u00b7 m\u00e9g " + nap + " nap";
-    else if (nap === 1) h.textContent = " \u00b7 holnap";
-    else if (nap === 0) h.textContent = " \u00b7 ma";
-    else {
-      /* A kor mar elindult: a lap atall magatol. */
-      h.textContent = " \u00b7 a k\u00f6r elindult";
-      var d = document.querySelector(".startdate");
-      if (d) d.innerHTML = "<strong>Ez a k\u00f6r elindult " +
-        "2026. december 21-\u00e9n, a t\u00e9li napfordul\u00f3n.</strong>" +
-        "<span id=\"nyitas-hatra\"></span> A k\u00f6vetkez\u0151 a j\u00f6v\u0151 t\u00e9li " +
-        "napfordul\u00f3n indul. Addig az \u00e9vk\u00f6rt b\u00e1rmikor elkezdheted, " +
-        "\u00e9s sz\u00f3lok, amikor nyit a k\u00f6vetkez\u0151 k\u00f6r.";
-    }
-  }
 })();
 </script>
 <script>
