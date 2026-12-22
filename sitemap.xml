@@ -39,4 +39,8 @@
     <loc>https://ikana.hu/unnep/</loc>
     <lastmod>2026-12-19</lastmod>
   </url>
+  <url><loc>https://ikana.hu/irasok/farado/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://ikana.hu/irasok/bucsu/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://ikana.hu/irasok/ot-hagyomany/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://ikana.hu/irasok/ciklus-hold/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>
