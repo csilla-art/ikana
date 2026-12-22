@@ -170,7 +170,7 @@ def lap(index, a, alap):
 # es betoltes utan egyenesen a tanfolyam-szakaszra nyit.
 TANF_CIM = u"Öt irány felé fordulva — 52 heti lecke nőknek"
 TANF_LEIRAS = (u"Ötvenkét heti lecke napfordulótól napfordulóig, nyolc ünnep, "
-               u"7×7 rítus a Fonóban. Indul 2026. december 21-én. "
+               u"7×7 rítus a Fonóban. Bármikor bekapcsolódhatsz. "
                u"Minden tétel mellett kötet, évszám, oldalszám.")
 TANF_OG_CIM = u"Öt irány felé fordulva"
 TANF_OG_LEIR = u"Két kör fut egyszerre. Az egyik kint, a másik benned."
