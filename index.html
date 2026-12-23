@@ -3632,9 +3632,40 @@ ARTICLES.unshift(
 );
 
 Object.assign(REL, {
- "giczi-konyve":["haromszor","nem-betegseg","soos-peter"],
- "nem-betegseg":["haromszor","giczi-konyve","soos-peter"],
- "haromszor":["nem-betegseg","giczi-konyve","soos-peter"]
+ "ukapa-full":["magam","boldog","ket-szo","kikelet"],
+ "lattad-szoltal":["szabadsag","magyarazod","villamharito","masodik-szint"],
+ "ket-szo":["varazslas-szavai","raolvasas-nyelvtana","jobb-anya","soos-peter"],
+ "kerdes-1885":["boldog","ket-szo","perekben-no","buun"],
+ "najduk":["perekben-no","taltos-ma","soos-peter","rasdi"],
+ "perekben-no":["soos-peter","najduk","taltos-ma","rasdi"],
+ "taltos-ma":["perekben-no","najduk","soos-peter","samanfajtak"],
+ "elso-szint":["masodik-szint","szabadsag","magam"],
+ "masodik-szint":["elso-szint","szabadsag","villamharito"],
+ "szabadsag":["masodik-szint","magyarazod","villamharito","lattad-szoltal"],
+ "magam":["elso-szint","ukapa-full","masodik-szint","boldog"],
+ "magyarazod":["villamharito","szabadsag","majd-ha-lesz-idom","lattad-szoltal"],
+ "villamharito":["magyarazod","masodik-szint","szabadsag"],
+
+ "raolvasas-nyelvtana":["lehetetlen-feltetel","varazslas-szavai","haromszor","ket-szo"],
+ "varazslas-szavai":["raolvasas-nyelvtana","ket-szo","bucsu","nem-betegseg"],
+ "nem-betegseg":["tunet-valodi","raolvasas-nyelvtana","haromszor","negy-falu"],
+ "haromszor":["raolvasas-nyelvtana","negy-falu","nem-betegseg","a-szabaly"],
+ "buun":["raolvasas-nyelvtana","ket-szo","taltos-ma","negy-jegy"],
+
+ "negy-falu":["a-jo-koz","a-szabaly","negy-jegy","haromszor"],
+ "a-jo-koz":["negy-falu","a-szabaly","tunet-valodi","fuzfa-odva"],
+ "tunet-valodi":["nem-betegseg","a-jo-koz","negy-falu","haromszor"],
+ "a-szabaly":["negy-falu","a-jo-koz","negy-jegy","giczi-konyve"],
+ "negy-jegy":["negy-falu","a-szabaly","giczi-konyve","taltos-ma"],
+ "giczi-konyve":["negy-jegy","buun","nem-betegseg","a-szabaly"],
+ "fuzfa-odva":["a-jo-koz","negy-falu","masodik-szint","elso-szint"],
+
+ "bucsu":["kikelet","varazslas-szavai","boldog","magam"],
+ "farado":["januar","majd-ha-lesz-idom","ciklus-hold","tunet-valodi"],
+ "januar":["farado","kikelet","ciklus-hold","majd-ha-lesz-idom"],
+ "ciklus-hold":["januar","farado","ot-hagyomany","masodik-szint"],
+ "ot-hagyomany":["ikerorveny","ciklus-hold","elso-szint","nem-betegseg"],
+ "ikerorveny":["ot-hagyomany","elso-szint","masodik-szint","ciklus-hold"]
 });
 
 
@@ -3697,21 +3728,6 @@ Object.assign(QA, {
      "„Megoldom helyetted” és „itt vagyok, amíg megoldod”: mind a kettő szeretet, és ugyanannyi idődbe kerül. Csak az elsőből lesz munkakör, a másodikból nem.",
      "És van itt valami, amit nehéz kimondani: aki mindig megoldja, az nemcsak magát fárasztja el. Elveszi a másiktól a lehetőséget, hogy megtanulja.",
      "Szóval nem a segítséget vonod meg. A műszakot teszed le."]}
-});
-
-Object.assign(REL, {
- "ukapa-full":["jobb-anya","ket-szo","soos-peter","boldog"],
- "lattad-szoltal":["szabadsag","masodik-szint","magyarazod"],
- "ket-szo":["jobb-anya","soos-peter","najduk","boldog"],
- "kerdes-1885":["boldog","ket-szo","perekben-no"],
- "najduk":["perekben-no","ket-szo","soos-peter"],
- "perekben-no":["soos-peter","najduk","kerdes-1885"],
- "elso-szint":["masodik-szint","szabadsag","magam"],
- "masodik-szint":["elso-szint","szabadsag","villamharito"],
- "szabadsag":["masodik-szint","magyarazod","villamharito"],
- "magam":["elso-szint","majd-ha-lesz-idom","masodik-szint"],
- "magyarazod":["villamharito","szabadsag","majd-ha-lesz-idom"],
- "villamharito":["magyarazod","masodik-szint","szabadsag"]
 });
 
 /* Ami már fent van teljes szöveggel, az kikerül a "hamarosan" listából. */
