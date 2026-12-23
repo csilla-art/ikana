@@ -212,8 +212,8 @@ TANF_BOVITES = u"""    <div class="vegen">
     </div>
 """
 
-TANF_ZAR_HORGONY = (u'<p class="v-zar">Egy mondatban: <strong>hogy az erődnek ne csak '
-                    u'a tudatában, hanem a birtokában is légy.</strong></p>')
+TANF_ZAR_HORGONY = (u'<p class="v-zar">Egy mondatban: <strong>hogy tudd, mennyi erőd van, '
+                    u'és használd is.</strong></p>')
 TANF_ZAR = (u'<p class="v-zar">Megtanulsz az örvény közepén állni. '
             u'Ott mindig csend van, és onnantól minden melletted sodródik.</p>')
 
