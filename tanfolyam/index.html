@@ -5510,7 +5510,11 @@ details.f>.f-be .hol{display:block;margin-top:6px;font:500 .66rem/1.4 var(--mono
           mode: "no-cors",
           headers: {"Content-Type": "text/plain;charset=utf-8"},
           body: JSON.stringify({
-            o: location.pathname + location.search + location.hash,
+            o: location.pathname + (function(){
+              try{ var f = new URLSearchParams(location.search).get("f");
+                   return f ? "?f=" + f.replace(/[^a-z0-9_-]/gi,"").slice(0,24) : ""; }
+              catch(e){ return ""; }
+            })() + location.hash,
             h: document.referrer || "k\u00f6zvetlen",
             e: /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? "mobil" : "asztali",
             ny: navigator.language || ""
