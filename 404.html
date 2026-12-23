@@ -5501,7 +5501,7 @@ details.f>.f-be .hol{display:block;margin-top:6px;font:500 .66rem/1.4 var(--mono
           mode: "no-cors",
           headers: {"Content-Type": "text/plain;charset=utf-8"},
           body: JSON.stringify({
-            o: location.pathname + location.hash,
+            o: location.pathname + location.search + location.hash,
             h: document.referrer || "k\u00f6zvetlen",
             e: /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? "mobil" : "asztali",
             ny: navigator.language || ""
