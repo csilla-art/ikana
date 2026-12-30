@@ -51,6 +51,7 @@ def csere(fej, minta, uj):
 # Keresoben megjeleno leiras (csak a <meta name="description">).
 # A megosztashoz hasznalt og:/twitter: leiras marad a szerzoi fulszoveg.
 SEO_LEIRAS = {
+ "voynich-irat":        "Mi van a Voynich-kéziratban? Növények, holdak, zöld medencék és arcos gyökerek, tizenkilenc eredeti lappal. Mi biztos, mi sejtés, és ki mit olvasott bele.",
  "farado":              "December 21-én 8 óra 26 perc a nappal Budapesten, nyáron 15 óra 58. Hét döntés, ami sosem kerül teendőlistára, és mégis elfogy tőle az erőd.",
  "bucsu":               "A búcsú szó engedélyt jelentett, mielőtt szomorúságot kezdett jelenteni. Ótörök jövevényszó, öt jelentés 1372-től 1803-ig, az ÚESz adataival.",
  "ot-hagyomany":        "Rábaközi szusz és isz, kínai hun és po, Steiner három része, Kaczvinszky hat rétege, Hamvas négy éberségfoka. Mind ugyanott vágja ketté az embert.",
@@ -91,6 +92,7 @@ SEO_LEIRAS = {
 }
 
 SEO_CIM = {
+ "voynich-irat":        "Voynich-kézirat: a füvek, a hold és a zöld medencék könyve",
  "farado":              "Téli fáradtság: miért vagy fáradt decemberben",
  "bucsu":               "Búcsú szó jelentése és eredete",
  "ot-hagyomany":        "Test, lélek, szellem öt hagyományban",
