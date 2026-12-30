@@ -1914,25 +1914,38 @@ const REL = {
 
 /* Idővonal — az adatok éve, nem a megjelenésé. */
 const TIMELINE = [
-  {y:"1181", t:"Ana", d:"Az <em>anya</em> szó legkorábbi adata, helynévi alakban, kérdőjellel.", a:"ukapa"},
-  {y:"1395", t:"yk", d:"Az <em>ük</em> első írásos adata a Besztercei Szójegyzékben. Jelentése akkor: ’nagyanya’.", a:"ukapa"},
+  {y:"1181", t:"Ana", d:"Az <em>anya</em> szó legkorábbi adata, helynévi alakban, kérdőjellel.", a:"ukapa-full"},
+  {y:"1395", t:"yk", d:"Az <em>ük</em> első írásos adata a Besztercei Szójegyzékben. Jelentése akkor: ’nagyanya’.", a:"ukapa-full"},
   {y:"1559", t:"ki keletre", d:"A <em>kikelet</em> első írásos adata.", a:"kikelet"},
   {y:"1562", t:"Iob annya", d:"A <em>jobb anya</em> még nagyanyát jelent.", a:"jobb-anya"},
   {y:"1723", t:"banya", d:"Az önálló <em>banya</em> alak első adata: ’öregasszony’.", a:"jobb-anya"},
   {y:"1764", t:"banya", d:"’rosszindulatú öregasszony’", a:"jobb-anya"},
   {y:"1791", t:"banya", d:"’boszorkány’. Kétszázhuszonkilenc év alatt ideért.", a:"jobb-anya"},
-  {y:"1807", t:"ükapa", d:"A férfi belép abba a szóba, amelyik négyszáz évig nőt jelentett.", a:"ukapa"},
+  {y:"1807", t:"ükapa", d:"A férfi belép abba a szóba, amelyik négyszáz évig nőt jelentett.", a:"ukapa-full"},
   {y:"17–18. sz.", t:"a perek", d:"A boszorkányperekben a mindent ellátó táltos következetesen nő. Névvel.", a:"perekben-no"},
   {y:"1885", t:"Kálmány Lajos", d:"Szegedi falvakban az asszonyok azt mondják: a Nagyboldogasszony Szent Anna.", a:"kerdes-1885"},
   {y:"1900", t:"Jankó János", d:"Najdük, a nő, akinek saját sátra volt, és aki minden hónap 9-én, 19-én és 29-én táncolt.", a:"najduk"},
   {y:"1992", t:"Timaffy László", d:"Százhetvenkilenc oldal kisalföldi népmonda. Egyetlen nőnek sincs neve benne.", a:"soos-peter"},
   {y:"1999", t:"Erdélyi Zsuzsanna", d:"„Ég szülte Annát, Anna szülte Máriát.” A sor, visszamondva.", a:null},
-  {y:"2017", t:"Pócs Éva", d:"A perek táltosasszonyai, és hogy a mondák férfi táltosa honnan jön.", a:"perekben-no"}
+  {y:"2017", t:"Pócs Éva", d:"A perek táltosasszonyai, és hogy a mondák férfi táltosa honnan jön.", a:"perekben-no"},
+  {y:"1061", t:"Rasdi", d:"Az utolsó pogány lázadás után elfogják. A hagyomány szerint a király börtönében éheztetik halálra.", a:"rasdi"},
+  {y:"1092", t:"Szabolcs", d:"A zsinat tiltása. Amit megtiltottak, arról tudjuk, hogy volt.", a:"buun"},
+  {y:"1195", t:"bűn", d:"A szó első írásos adata a Halotti beszédben. A jelentése már ott: vétek.", a:"buun"},
+  {y:"1404–1438", t:"a kézirat bőre", d:"A Voynich-kézirat lapjainak kora. Öt kéz írta, ismeretlen betűkkel.", a:"voynich"},
+  {y:"1456–1604", t:"báj, kötés, ige, ígéret", d:"Négy szó, amelyik varázslást jelentett, és ma a hétköznapokban dolgozik.", a:"varazslas-szavai"},
+  {y:"1582", t:"Gergely-naptár", d:"Január elseje könyvelési dátum lesz. Az égen aznap nem fordul semmi.", a:"januar"},
+  {y:"1620", t:"az első per", d:"A táltos szó első hivatalos papíron: Békés megyei határjárási per.", a:"taltos-ma"},
+  {y:"20. sz.", t:"az egyetlen kemény szabály", d:"Egy próbatétel hozta elő: amit összekötöttek, azt nem bontod.", a:"a-szabaly"},
+  {y:"19–20. sz.", t:"a tíz sor", d:"Amit a rábaközi tudók rontásnak hívtak. Egyik sem betegség.", a:"nem-betegseg"},
+  {y:"1985", t:"Magyar ráolvasások", d:"Pócs Éva gyűjtése több mint nyolcezer szövegből válogat.", a:"raolvasas-nyelvtana"},
+  {y:"2010", t:"Holt-Lunstad", d:"A kapcsolatok hiánya mérhetően árt. A jó köz nem hangulat kérdése.", a:"a-jo-koz"},
+  {y:"2021", t:"Science Advances", d:"A ciklus és a holdritmus összefüggéséről, adatokkal és határokkal.", a:"ciklus-hold"},
+  {y:"2026", t:"téli napforduló", d:"December 21., 21 óra 50 perc. Ekkor fordult meg a Nap.", a:"januar"}
 ];
 
 /* Szavak, amiket végigkövetünk. */
 const WORDS = [
-  {w:"ük", g:"1395-ben még ’nagyanya’. A férfi 1807-ben került bele. A finn megfelelője az <em>eukko</em>: idős nő, nagyanya.", a:"ukapa"},
+  {w:"ük", g:"1395-ben még ’nagyanya’. A férfi 1807-ben került bele. A finn megfelelője az <em>eukko</em>: idős nő, nagyanya.", a:"ukapa-full"},
   {w:"banya", g:"1562-ben <em>Iob annya</em>, vagyis a jobb anya. 1791-ben boszorkány. Egy elcsúszott szótaghatár.", a:"jobb-anya"},
   {w:"boldog", g:"Gazdag, elhunyt, szent — és terhes. A ’jókedvű’ csak az egyik jelentése, és nem a legrégebbi.", a:"boldog"},
   {w:"kikelet", g:"Azt jelentette: kizöldül. A közepén pedig ott áll egy égtáj.", a:"kikelet"},
@@ -1941,7 +1954,12 @@ const WORDS = [
   {w:"maga", g:"A <em>mag</em> főnévből, annak ’test’ jelentéséből. Ugyanaz a tő, mint a <em>magzat</em>-ban.", a:"magam"},
   {w:"búcsú", g:"Nem a sajnálkozásról szól. Arról, hogy valami le van zárva.", a:"bucsu"},
   {w:"táltos", g:"A perekben nő, a mondákban férfi. És tudni lehet, melyik volt előbb.", a:"perekben-no"},
-  {w:"Boldogasszony", g:"Egy névtábla, amit rátettek valaki másra — és elfelejtődött, mi van alatta.", a:"kerdes-1885"}
+  {w:"Boldogasszony", g:"Egy névtábla, amit rátettek valaki másra — és elfelejtődött, mi van alatta.", a:"kerdes-1885"},
+  {w:"bűn", g:"1195-ben már ’vétek’. Az eredetét a szótár sem tudja: a megfejtési kísérletek nem váltak be.", a:"buun"},
+  {w:"báj", g:"Eredetileg kötelet jelentett. Ma bókolunk vele.", a:"varazslas-szavai"},
+  {w:"rontás", g:"Tíz sor a gyűjtésben, és egyik sem betegség. Lenyelt méreg, függés, kielégületlenség.", a:"nem-betegseg"},
+  {w:"ráolvasás", g:"Rá, és olvasás. A mondatot rámondod valamire: a sebre, a vízre, a kenyérre.", a:"raolvasas-nyelvtana"},
+  {w:"ötödik lényeg", g:"Amit a lepárlóban a négy elem után kerestek. A Voynich 77. levelén a középső cső üres.", a:"voynich"}
 ];
 
 /* Akiknek a feljegyzésein az írások állnak. */
@@ -1950,14 +1968,18 @@ const PEOPLE = [
   {n:"Jankó János", y:"1900", d:"Az Ethnographiában leírt egy Najdük nevű nőt, akinek saját sátra volt, és aki minden hónap 9-én, 19-én és 29-én táncolt. Az anyja melegítette a dobot és szórta a borókát. Ugyanitt jegyezte fel a kirgiz nők névtabuját.", a:["najduk"]},
   {n:"Erdélyi Zsuzsanna", y:"1999", d:"Archaikus népi imádságokat gyűjtött. Tőle való a sor: „Ég szülte Annát, Anna szülte Máriát.” A hosszabb változatok végigmennek a földtől a fán, az ágon és a bimbón át Szent Annáig.", a:[]},
   {n:"Timaffy László", y:"1992", d:"Kisalföldi népmondákat gyűjtött össze. Százhetvenkilenc oldal, öt megnevezett táltos, mind férfi — és a boszorkányok fejezetében egyetlen nőnek sincs neve. Nem ő tüntette el őket: ő jegyezte fel, mi maradt.", a:["soos-peter"]},
-  {n:"Pócs Éva", y:"2017", d:"Végignézte a tizenhetedik és tizennyolcadik századi boszorkányperek anyagát. A perekben a táltos következetesen nő, névvel. A huszadik századi mondák férfi táltosa viszont a hősepikai hagyományból való.", a:["perekben-no","soos-peter"]}
+  {n:"Pócs Éva", y:"2017", d:"Végignézte a tizenhetedik és tizennyolcadik századi boszorkányperek anyagát. A perekben a táltos következetesen nő, névvel. A huszadik századi mondák férfi táltosa viszont a hősepikai hagyományból való.", a:["perekben-no","soos-peter","raolvasas-nyelvtana"]},
+  {n:"Rasdi", y:"1061", d:"Az egyetlen pogány varázslónő, akinek neve van a magyar krónikákban. A hagyomány szerint a király börtönében éheztették halálra. Még az sem biztos, hogy ez volt a neve.", a:["rasdi"]},
+  {n:"Giczi János", y:"20. század eleje", d:"Barbacsi földműves. Látomásai voltak, leírta őket, és a kéziratával együtt dobták ki mindenhonnan. A mondatait viszont megjegyezték azok, akik hallgatták.", a:["giczi-konyve","fuzfa-odva"]},
+  {n:"Wilfrid Voynich", y:"1912", d:"Könyvkereskedő, aki megvette a kéziratot, és maga sem tudta elolvasni. Talán az egyetlen könyv a világon, amelyet arról neveztek el, aki nem értette.", a:["voynich"]},
+  {n:"Bingeni Hildegárd", y:"12. század", d:"Apátnő, orvosi könyvet írt. A havi vérzést az asszony zöldjének nevezte, és huszonhárom saját betűt talált ki.", a:["voynich"]}
 ];
 
 </script>
 <script>
 /* „Ma” — egy dolog naponta. Semmit nem kér. */
 const MA = [
- {k:"szó", t:"ük", s:"1395-ben még ’nagyanya’. A férfi 1807-ben került bele a szóba.", a:"ukapa"},
+ {k:"szó", t:"ük", s:"1395-ben még ’nagyanya’. A férfi 1807-ben került bele a szóba.", a:"ukapa-full"},
  {k:"gyakorlat", t:"Három nap", s:"Válassz három napot a hónapban. Szám legyen, ne hangulat.", a:"najduk"},
  {k:"évszám", t:"1562", s:"Ebben az évben a <em>jobb anya</em> még nagyanyát jelentett.", a:"jobb-anya"},
  {k:"mondat", t:"Az igazi akadálynak dátuma van.", s:"A feltételnek nincs.", a:"majd-ha-lesz-idom"},
@@ -1975,11 +1997,11 @@ const MA = [
  {k:"mondat", t:"A könyv nem a tett.", s:"A könyv a lelet.", a:"soos-peter"},
  {k:"szó", t:"asszony", s:"Régi alakja <em>ahszin</em>. A legrégebbi nyelvemlékünkben még úrnőt jelentett.", a:"ket-szo"},
  {k:"gyakorlat", t:"Egy nem, indoklás nélkül", s:"Egyetlen egy a héten. Sajnálkozás igen, ok nem.", a:"magyarazod"},
- {k:"évszám", t:"1395", s:"Az <em>ük</em> első írásos adata: <em>yk</em>, a Besztercei Szójegyzékben.", a:"ukapa"},
+ {k:"évszám", t:"1395", s:"Az <em>ük</em> első írásos adata: <em>yk</em>, a Besztercei Szójegyzékben.", a:"ukapa-full"},
  {k:"mondat", t:"A kedvesség nem cáfolható.", s:"Az indok igen.", a:"magyarazod"},
  {k:"szó", t:"búcsú", s:"Nem a sajnálkozásról szól. Arról, hogy valami le van zárva.", a:"bucsu"},
  {k:"kérdés", t:"Ez honnan van?", s:"Nem azt, hogy igaz-e. Azt, hogy miből tudjuk.", a:"perekben-no"},
- {k:"évszám", t:"1181", s:"Az <em>anya</em> szó legkorábbi adata, <em>Ana</em> alakban.", a:"ukapa"},
+ {k:"évszám", t:"1181", s:"Az <em>anya</em> szó legkorábbi adata, <em>Ana</em> alakban.", a:"ukapa-full"},
  {k:"mondat", t:"Ami dátumhoz van kötve, az megmarad.", s:"Ami a maradék időhöz, az eltűnik.", a:"najduk"},
  {k:"szó", t:"boszorkány", s:"Sosem jelentett nőt. Egy ótörök szó volt egy éjszakai rosszullétre.", a:"ket-szo"},
  {k:"gyakorlat", t:"Egy munka, csendben", s:"Amit a kezeddel csinálsz. Telefon nélkül, zene nélkül.", a:"elso-szint"},
@@ -5345,7 +5367,15 @@ Object.assign(TESTS, {
     {n:"Hegyeshalom", d:"Innen való a harmadik gyógyulás: egy vasutas, aki nem bírt dolgozni.",
      a:["haromszor"]},
     {n:"A Hany", d:"A láp, ahol a fűz megmarad. Itt van a fűzfa odva, és itt tanít a hely.",
-     a:["fuzfa-odva","giczi-konyve"]}
+     a:["fuzfa-odva","giczi-konyve"]},
+    {n:"Yale, Beinecke könyvtár", d:"Itt őrzik a Voynich-kéziratot, MS 408 jelzeten. Az egész végiglapozható az interneten.",
+     a:["voynich"]},
+    {n:"Pozzuoli", d:"Nápoly mellett meleg források törnek fel. A középkori fürdőkönyv képein a víz mindenütt zöld.",
+     a:["voynich"]},
+    {n:"Wörishofen", d:"Sebastian Kneipp faluja. Napszámosok és grófnők álltak sorban, és mindenki ugyanazt kapta: vizet a lábára.",
+     a:["voynich"]},
+    {n:"A soproni és mosoni járás", d:"Innen való a tíz sor, amit rontásnak hívtak, és a jó közről szóló mondat.",
+     a:["nem-betegseg","a-jo-koz"]}
   ];
 
   function viewHely(){
