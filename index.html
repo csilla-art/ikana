@@ -1623,7 +1623,7 @@ const ARTICLES = [
 <a class="tovabb-gomb" href="#tanfolyam">Gyere a tanfolyamra</a>
 </aside>`},
 
-  {id:"jobb-anya", tag:"1562 → 1791",
+  {id:"jobb-anya", tovabbad:"Ez a szó nem magától változott meg. Emberek mondták, kétszáz éven át, amíg más lett belőle.", tag:"1562 → 1791",
  title:"A jobb anyából lett a boszorkány",
  teaser:"Egy magyar szó útja 1562-től 1791-ig, és ami közben történt a nőkkel.",
  sub:"Egy magyar szó útja 1562-től 1791-ig, és ami közben a nőkkel történt.",
@@ -2292,7 +2292,7 @@ ARTICLES.push(
 <a class="tovabb-gomb" href="#tanfolyam">Gyere a tanfolyamra</a>
 </aside>`},
 
-{id:"rasdi", tag:"Képes Krónika · Budai Krónika · Pallas · Révai 1926",
+{id:"rasdi", tovabbad:"Rasdiról három sor maradt fenn, és kilencszáz évig senki nem mondta ki a nevét.", tag:"Képes Krónika · Budai Krónika · Pallas · Révai 1926",
  title:"Addig éheztették, míg a saját húsát rágta. Emlékül Rasdira.",
  teaser:"A neve nem név volt. Egy másolói félreolvasásból lett belőle az.",
  sub:"A hagyomány szerint 1061-ben fogták el, és éheztették halálra a király börtönében. Ő az egyetlen pogány varázslónő, akinek neve van a magyar krónikákban.",
@@ -3045,7 +3045,7 @@ ARTICLES.push(
 
 /* A rabakozi tudok harom irasa — 2026. december */
 ARTICLES.unshift(
-{id:"voynich", tag:"1404 → 1438",
+{id:"voynich", tovabbad:"Ez az írás arról szól, hogy a tudás attól vész el, hogy nincs kinek átadni.", tag:"1404 → 1438",
  title:"A Voynich-irat nyomában",
  teaser:"Több mint kétszáz oldal, ismeretlen betűkkel. A könyv megvan, a kulcs nincs.",
  sub:"Valaki leírta. Úgy, hogy ne értsük.",
@@ -3381,7 +3381,7 @@ ARTICLES.unshift(
 <p>Ha többet szeretnél tudni, gyere a tanfolyamra. Járjuk együtt az égi kört, te pedig haladj a saját körödön, a természet törvényei szerint.</p>
 <a class="tovabb-gomb" href="#tanfolyam">Gyere a tanfolyamra</a>
 </aside>`},
-{id:"taltos-ma", tag:"1620 → 1993",
+{id:"taltos-ma", tovabbad:"Akiről nem beszélnek, arról nem marad adat. Pedig ott volt.", tag:"1620 → 1993",
  title:"Az ismerősöm, aki a kávé mellé is táltos volt",
  teaser:"Minden forrásunk azokról szól, akik nyilvánossá váltak. Aki tud valamit, pontosan ezt kerüli.",
  sub:"Arról, mi tűnt el, és mi az, ami el sem tudott tűnni.",
@@ -4864,6 +4864,14 @@ Object.assign(QA, {
 .utvonalak details{margin:0 0 8px}
 .utvonalak a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}
 .utvonalak a:hover{border-bottom-color:var(--brass)}
+.tovabbad{margin:38px 0 0;padding:20px 18px;background:var(--card);border:1px solid var(--rule);border-left:3px solid var(--brass)}
+.tovabbad .ta-fej{margin:0 0 10px;font:600 .74rem/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--brass)}
+.tovabbad p{margin:0 0 10px;font:400 .95rem/1.72 var(--serif);color:var(--muted)}
+.tovabbad p:last-of-type{margin-bottom:16px}
+.ta-gombok{display:flex;flex-wrap:wrap;gap:10px}
+.ta-gomb{font:400 .84rem/1 var(--mono);color:var(--ink);background:transparent;border:1px solid var(--rule);padding:11px 16px;cursor:pointer;border-radius:2px}
+.ta-gomb:hover{border-color:var(--brass);color:var(--brass)}
+.ta-gomb.kesz{border-color:var(--brass);color:var(--brass)}
 .tst{margin:34px 0 0;padding:24px 22px 22px;background:var(--card);border:1px solid var(--rule);border-top:3px solid var(--plum)}
 .tst .lab{display:block;font:500 .68rem/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--brass)}
 .tst-i{margin:12px 0 22px;color:var(--muted);font-size:.97rem;line-height:1.6}
@@ -5576,6 +5584,49 @@ Object.assign(TESTS, {
     }
   }
 
+  function tovabbadBlock(a){
+    if(!a.tovabbad) return "";
+    var u = "https://ikana.hu" + hrefFor(a.id);
+    var c = a.title.replace(/"/g, "&quot;");
+    return '<aside class="tovabbad">'
+      + '<p class="ta-fej">Add tov\u00e1bb</p>'
+      + '<p>' + a.tovabbad + '</p>'
+      + '<p>Ha olvas\u00e1s k\u00f6zben eszedbe jutott valaki, k\u00fcldd el neki. Egy embernek. Az el\u00e9g.</p>'
+      + '<div class="ta-gombok">'
+      + '<button type="button" class="ta-gomb" data-kuld="' + u + '" data-cim="' + c + '">K\u00fcld\u00f6m valakinek</button>'
+      + '<button type="button" class="ta-gomb" data-masol="' + u + '">Link m\u00e1sol\u00e1sa</button>'
+      + '</div></aside>';
+  }
+  document.addEventListener("click", function(e){
+    var b = e.target && e.target.closest ? e.target.closest(".ta-gomb") : null;
+    if(!b) return;
+    var u = b.getAttribute("data-kuld");
+    if(u){
+      if(navigator.share){ navigator.share({title:b.getAttribute("data-cim")||"", url:u}).catch(function(){}); }
+      else { masol(u, b); }
+      return;
+    }
+    u = b.getAttribute("data-masol");
+    if(u) masol(u, b);
+  });
+  function masol(u, b){
+    var kesz = function(){
+      var r = b.textContent; b.textContent = "Lem\u00e1solva"; b.classList.add("kesz");
+      setTimeout(function(){ b.textContent = r; b.classList.remove("kesz"); }, 2200);
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(u).then(kesz, function(){ regiMasol(u, kesz); });
+    } else { regiMasol(u, kesz); }
+  }
+  function regiMasol(u, kesz){
+    try{
+      var t = document.createElement("textarea");
+      t.value = u; t.setAttribute("readonly",""); t.style.position="fixed"; t.style.left="-9999px";
+      document.body.appendChild(t); t.select(); document.execCommand("copy");
+      document.body.removeChild(t); kesz();
+    }catch(err){}
+  }
+
   function render(){
     var id = currentId();
     var a = null;
@@ -5585,6 +5636,7 @@ Object.assign(TESTS, {
         + '<span class="tag">'+a.tag+'</span><h1>'+a.title+'</h1>'
         + (a.sub ? '<p class="sub">'+a.sub+'</p>' : '')
         + a.body
+        + tovabbadBlock(a)
         + relatedBlock(a.id)
         + qaBlock(a.id)
         + (typeof testBlock === 'function' ? testBlock(a.id) : '');
