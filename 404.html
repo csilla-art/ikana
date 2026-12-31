@@ -1855,7 +1855,6 @@ const ARTICLES = [
 /* Soron lévő írások — cím, forrás, teaser. Teljes szöveg hamarosan. */
 const SOON = [
   {id:"het-dolog", tag:"Saját", title:"Hét dolog van folyamatban, és egy a tiéd", teaser:"Minden ügyednek van egy sürgetője. Egynek nincs, és pontosan az marad el."},
-  {id:"lehetetlen-feltetel", tag:"A zár", title:"A szemölcs akkor jöjjön vissza, ha megtalálod azt a morzsát", teaser:"A mozdulat visszafordíthatatlanná tesz valamit, és a mondat ahhoz köti a baj visszatérését."},
   {id:"samanfajtak", tag:"A táltos", title:"A táltos szó 1211 óta megvan. A sámánság csak 1616-tól tapad rá", teaser:"1211-től megvan a szó. Sámánisztikus vonásáról 1616-ig semmit nem tudunk."},
   {id:"helyettesites", tag:"A váltság", title:"Tésztából formálnak egy kicsi embert, és kiviszik a házból", teaser:"Tésztából formálnak egy kicsi embert, kiviszik a házból, és nem néznek utána."},
   {id:"harom-kerdes", tag:"Saját", title:"Mindenki két típusról beszél. Én hatot számoltam össze", teaser:"Nem embertípusokat kell csoportosítani. Munkát."},
@@ -1959,6 +1958,7 @@ const WORDS = [
   {w:"báj", g:"Eredetileg kötelet jelentett. Ma bókolunk vele.", a:"varazslas-szavai"},
   {w:"rontás", g:"Tíz sor a gyűjtésben, és egyik sem betegség. Lenyelt méreg, függés, kielégületlenség.", a:"nem-betegseg"},
   {w:"ráolvasás", g:"Rá, és olvasás. A mondatot rámondod valamire: a sebre, a vízre, a kenyérre.", a:"raolvasas-nyelvtana"},
+  {w:"gilka", g:"A torokgyulladás neve moldvai és gyimesi magyar nyelvjárásban. Visszafelé számoltak rá: hétről hatra, egyről semmire.", a:"lehetetlen-feltetel"},
   {w:"ötödik lényeg", g:"Amit a lepárlóban a négy elem után kerestek. A Voynich 77. levelén a középső cső üres.", a:"voynich"}
 ];
 
@@ -1968,7 +1968,7 @@ const PEOPLE = [
   {n:"Jankó János", y:"1900", d:"Az Ethnographiában leírt egy Najdük nevű nőt, akinek saját sátra volt, és aki minden hónap 9-én, 19-én és 29-én táncolt. Az anyja melegítette a dobot és szórta a borókát. Ugyanitt jegyezte fel a kirgiz nők névtabuját.", a:["najduk"]},
   {n:"Erdélyi Zsuzsanna", y:"1999", d:"Archaikus népi imádságokat gyűjtött. Tőle való a sor: „Ég szülte Annát, Anna szülte Máriát.” A hosszabb változatok végigmennek a földtől a fán, az ágon és a bimbón át Szent Annáig.", a:[]},
   {n:"Timaffy László", y:"1992", d:"Kisalföldi népmondákat gyűjtött össze. Százhetvenkilenc oldal, öt megnevezett táltos, mind férfi — és a boszorkányok fejezetében egyetlen nőnek sincs neve. Nem ő tüntette el őket: ő jegyezte fel, mi maradt.", a:["soos-peter"]},
-  {n:"Pócs Éva", y:"2017", d:"Végignézte a tizenhetedik és tizennyolcadik századi boszorkányperek anyagát. A perekben a táltos következetesen nő, névvel. A huszadik századi mondák férfi táltosa viszont a hősepikai hagyományból való.", a:["perekben-no","soos-peter","raolvasas-nyelvtana"]},
+  {n:"Pócs Éva", y:"2017", d:"Végignézte a tizenhetedik és tizennyolcadik századi boszorkányperek anyagát. A perekben a táltos következetesen nő, névvel. A huszadik századi mondák férfi táltosa viszont a hősepikai hagyományból való.", a:["perekben-no","soos-peter","raolvasas-nyelvtana","lehetetlen-feltetel"]},
   {n:"Rasdi", y:"1061", d:"Az egyetlen pogány varázslónő, akinek neve van a magyar krónikákban. A hagyomány szerint a király börtönében éheztették halálra. Még az sem biztos, hogy ez volt a neve.", a:["rasdi"]},
   {n:"Giczi János", y:"20. század eleje", d:"Barbacsi földműves. Látomásai voltak, leírta őket, és a kéziratával együtt dobták ki mindenhonnan. A mondatait viszont megjegyezték azok, akik hallgatták.", a:["giczi-konyve","fuzfa-odva"]},
   {n:"Wilfrid Voynich", y:"1912", d:"Könyvkereskedő, aki megvette a kéziratot, és maga sem tudta elolvasni. Talán az egyetlen könyv a világon, amelyet arról neveztek el, aki nem értette.", a:["voynich"]},
@@ -4745,8 +4745,90 @@ ARTICLES.unshift(
 <p>Ebből ennyit tudtunk most elmondani. Egy írás megmutatja, merre nézz. A többit nem lehet elolvasni, csak végigjárni.</p>
 <p>Ha többet szeretnél tudni, gyere a tanfolyamra. Járjuk együtt az égi kört, te pedig haladj a saját körödön, a természet törvényei szerint.</p>
 <a class="tovabb-gomb" href="#tanfolyam">Gyere a tanfolyamra</a>
-</aside>`}
+</aside>`},
+{id:"lehetetlen-feltetel", tag:"Pócs 1985",
+ title:"A legravaszabb ráolvasás nem kér semmit. Feltételt szab",
+ teaser:"Majd ha piros hó esik. Ugyanezt mondták a betegségre is, és nem viccnek szánták.",
+ sub:"A lehetetlen feltétel: egy szerkezet, amelyik a bajt olyasmihez köti, ami soha nem történik meg.",
+ tovabbad:"A piros havat mindenki mondta már. Azt kevesebben tudják, hogy ugyanezzel a mondattal zárták ki a betegséget is.",
+ body:`<p class="yes"><span>Mondtad már valakinek, hogy majd ha piros hó esik?</span><span>Hallottad, hogy majd ha a Duna visszafelé folyik?</span><span>Mondta már neked anyád, hogy majd ha a tyúk fogat mos?</span><span>Nevettél rajta?</span><span>Gondoltad volna, hogy ennek a mondatnak formája van?</span><span>Tudod, hogy ugyanezt mondták a betegségre is?</span><span>És hogy nem viccnek szánták?</span></p>
+<p>A gyerek ott áll a konyhában, és azt kérdezi, mikor kap már telefont. Az anyja felnéz a mosogatásból. <em>Majd ha piros hó esik.</em> A gyerek elvonul. Nem azért, mert meggyőzted, hanem mert hallja, hogy ez a mondat lezárta a vitát.</p>
+<p>Ami a legszebb benne: te sem gondoltad végig soha, miért pont a piros hó.</p>
+<figure class="artfig"><picture><source type="image/avif" srcset="img/rao-konyha-480.avif 480w, img/rao-konyha-800.avif 800w, img/rao-konyha-1280.avif 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><source type="image/webp" srcset="img/rao-konyha-480.webp 480w, img/rao-konyha-800.webp 800w, img/rao-konyha-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><img src="img/rao-konyha-1280.jpg" alt="Asszony mosogat egy napsütötte konyhaablaknál, a polcon és az ablak mellett szárított gyógynövények" width="1280" height="1600" loading="lazy" decoding="async"></picture><figcaption>A konyhában mondod ki, mosogatás közben. Ott is tanultad.</figcaption></figure>
+<h2>Ez a mondat nem a te találmányod</h2>
+<p>A magyar ráolvasások egyik nagy csoportja pontosan így épül fel.</p>
+<p>Pócs Éva <em>Magyar ráolvasások</em> című gyűjtése több mint nyolcezer szövegből válogat (MTA Könyvtára, 1985–86), és a szövegeket <strong>szerkezet szerint</strong> rendezi, nem téma szerint. A negyedik fejezet azoké, ahol a bajt lehetetlen feltételhez kötik. Nem lábjegyzet, nem alfejezet: <strong>önálló típus, saját fejezettel.</strong></p>
+<p>Ezek a szövegek nem könyörögnek. Nem azt mondják, hogy múljon el a baj, légy szíves, hagyjál békén. Azt mondják, hogy <em>maradjon</em> — de csak akkor, ha valami lehetetlen megtörténik.</p>
+<p>A fő szövegszervezőjük a <strong>ha–akkor</strong> szerkezet. Ugyanaz, amit ma is a konyhában használsz, amikor lezársz egy vitát.</p>
+<p>Mágia ez, és a gyűjtés sem hívja másnak. Csak nem a ködös fajtából való. <strong>Szerződéskötés egy olyan partnerrel, akit erővel nem lehet legyőzni, nyelvtannal viszont túl lehet járni az eszén.</strong></p>
+<figure class="artfig"><picture><source type="image/avif" srcset="img/rao-konyok-ajto-480.avif 480w, img/rao-konyok-ajto-800.avif 800w, img/rao-konyok-ajto-1280.avif 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><source type="image/webp" srcset="img/rao-konyok-ajto-480.webp 480w, img/rao-konyok-ajto-800.webp 800w, img/rao-konyok-ajto-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><img src="img/rao-konyok-ajto-1280.jpg" alt="Női kar, amint a beütött könyököt fogja egy régi faajtónál, az ajtófélfán szárított levendula és cickafark" width="1280" height="1600" loading="lazy" decoding="async"></picture><figcaption>Beütöd a könyököd az ajtófélfába, és már mondod is.</figcaption></figure>
+<h2>Fájjon a fogam, de csak gyíkhúsra</h2>
+<p>Itt a legszebb példa, egy fogfájásra mondott szövegből:</p>
+<p class="pull">„Akkor fájjon az én fogam, mikor háromféle húst eszem: gyíkhúst, kígyóhúst, békahúst!”</p>
+<p>Olvasd el még egyszer. Nem tiltja meg a fájást. Nem is tiltakozik ellene. <strong>Engedélyt ad rá</strong> — egy olyan feltétellel, amit az ember soha az életben nem fog teljesíteni.</p>
+<p>Ki enne gyíkhúst, kígyóhúst és békahúst, egyszerre, egy étkezésen belül? Senki. A feltétel teljesíthetetlen, és ezzel a fájdalom joga is megszűnik.</p>
+<p>Ez nem fohász. Ez egy olyan megállapodás, amiben a másik fél nem tud nyerni. A beszélő látszólag engedékeny, valójában vasmarokkal zárja le a kijáratot.</p>
+<figure class="artfig"><picture><source type="image/avif" srcset="img/rao-rafuj-480.avif 480w, img/rao-rafuj-800.avif 800w, img/rao-rafuj-1280.avif 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><source type="image/webp" srcset="img/rao-rafuj-480.webp 480w, img/rao-rafuj-800.webp 800w, img/rao-rafuj-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><img src="img/rao-rafuj-1280.jpg" alt="Közeli kép: asszony ráfúj a saját könyökére, mellette mezei virágok az ablakpárkányon" width="1280" height="1600" loading="lazy" decoding="async"></picture><figcaption>A levegő nem gyógyít. A mozdulat mégis megmaradt.</figcaption></figure>
+<h2>Amit a természet soha nem csinál meg</h2>
+<p>A lehetetlen feltételnek van egy másik fajtája is. Ez nem az embertől kér képtelenséget, hanem a világtól.</p>
+<p class="pull">„Akkor jöjjön vissza a betegség, ha a folyó visszafelé folyik!”</p>
+<p class="pull">„Akkor leljen ki a hideg, ha ez a száraz fa kizöldül!”</p>
+<p>A folyó nem folyik visszafelé. A száraz fa nem zöldül ki. A mondat erre a biztosra ül rá.</p>
+<p>És most figyelj, mert ez a szép benne. A hasonlatos ráolvasás arra épít, ami <strong>biztosan megtörténik</strong>: ahogy ez a kenyér lemegy a torkomon, úgy menjen el a hideglelés. Ez meg arra, ami <strong>biztosan nem.</strong></p>
+<p>Ugyanaz az eszköz, két ellentétes irányban. Az egyik azt mondja: ahogy ez elmúlik, úgy múljon el a baj is. A másik azt: akkor jöjjön vissza, amikor a lehetetlen megtörténik.</p>
+<p>És mivel a világ rendje szilárd, a baj kint reked.</p>
+<figure class="artfig"><picture><source type="image/avif" srcset="img/rao-folyo-480.avif 480w, img/rao-folyo-800.avif 800w, img/rao-folyo-1280.avif 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><source type="image/webp" srcset="img/rao-folyo-480.webp 480w, img/rao-folyo-800.webp 800w, img/rao-folyo-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><img src="img/rao-folyo-1280.jpg" alt="Folyó a vadon partján, a parton margaréta és magas fű, a víz egy irányba sodor" width="1280" height="1600" loading="lazy" decoding="async"></picture><figcaption>Egy irányba visz. Erre lehet számítani.</figcaption></figure>
+<figure class="artfig"><picture><source type="image/avif" srcset="img/rao-szaraz-fa-480.avif 480w, img/rao-szaraz-fa-800.avif 800w, img/rao-szaraz-fa-1280.avif 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><source type="image/webp" srcset="img/rao-szaraz-fa-480.webp 480w, img/rao-szaraz-fa-800.webp 800w, img/rao-szaraz-fa-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><img src="img/rao-szaraz-fa-1280.jpg" alt="Lombtalan, száraz fa áll egy napsütötte, virágos mezőn, mögötte világos ég" width="1280" height="1600" loading="lazy" decoding="async"></picture><figcaption>Ez a fa a mondat másik fele. Amíg ki nem zöldül, áll az alku.</figcaption></figure>
+<h2>Visszafelé számolni</h2>
+<p>Van egy másik csoport is, ami egészen más logikával dolgozik. Nem feltételt szab, hanem <strong>elfogyasztja</strong> a bajt.</p>
+<p>A moldvai magyaroknál a torokfájásra — a <em>gilkára</em> — ezt mondták:</p>
+<p class="pull">„Gilka, én téged elolvaslak. Hétről maradjál el hatra, hatról ötre… egyről semmire.”</p>
+<p>Gyimesben a kelésre ment ugyanez, és a végére ez a kép került:</p>
+<p class="pull">„…úgy elmúljék, mind a füst a szélbe, s a só a vízbe.”</p>
+<p>Hétről semmire. Ez a szöveg nem kér, és nem parancsol. <strong>Számol.</strong> Mire a végére érsz, nincs miről beszélni.</p>
+<p>És vedd észre a szót benne: <em>elolvaslak.</em> Ugyanaz, ami a műfaj nevében is ott van. Rá, és olvasás.</p>
+<figure class="artfig"><picture><source type="image/avif" srcset="img/rao-visszaszamol-480.avif 480w, img/rao-visszaszamol-800.avif 800w, img/rao-visszaszamol-1280.avif 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><source type="image/webp" srcset="img/rao-visszaszamol-480.webp 480w, img/rao-visszaszamol-800.webp 800w, img/rao-visszaszamol-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><img src="img/rao-visszaszamol-1280.jpg" alt="Női kéz nyugszik egy faasztalon, az ujjak félig behajlítva, mellette szárított kamilla és cickafark" width="1280" height="1600" loading="lazy" decoding="async"></picture><figcaption>Hétről hatra, hatról ötre. Az ujjadon is kijön.</figcaption></figure>
+<h2>És volt, amikor egyszerűen letagadták</h2>
+<p>A legmerészebb forma már nem is alkudozik. Kerek perec kijelenti, hogy a baj ott sincs.</p>
+<p class="pull">„– Árpa van a szemeden!<br>– Hazudsz, hazudsz, hazudsz!”</p>
+<p>Két ember rituális párbeszéde ez: a gyógyító és a beteg. Háromszor nevezik hazugnak a tünetet.</p>
+<p>Nem a beteget vádolják. <strong>A valóságot kérdőjelezik meg.</strong> Van ebben valami kamaszos dac, makacs nemet mondás — és pont ettől működik. Aki ezt kimondja, az már nem az, aki elszenvedi a bajt, hanem az, aki megvonja tőle a létezés jogát.</p>
+<figure class="artfig"><picture><source type="image/avif" srcset="img/rao-pohar-viz-480.avif 480w, img/rao-pohar-viz-800.avif 800w, img/rao-pohar-viz-1280.avif 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><source type="image/webp" srcset="img/rao-pohar-viz-480.webp 480w, img/rao-pohar-viz-800.webp 800w, img/rao-pohar-viz-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><img src="img/rao-pohar-viz-1280.jpg" alt="Asszony keze egy pohár víz fölött, a szája beszédre mozdul, az asztalon kamilla és körömvirág" width="1280" height="1600" loading="lazy" decoding="async"></picture><figcaption>A szót rá kell mondani valamire. Vízre a leggyakrabban.</figcaption></figure>
+<h2>Ami nem fér bele</h2>
+<p>Őszintének kell lenni a gyűjtéssel. Nem minden lehetetlen feltétel szolgált védelmet. Van köztük olyan is, amelyik másik ember ellen fordult.</p>
+<p class="pull">„Az vegye el a tehenem tejét, akinek ez a mákszem szúrja ki a szemét!”</p>
+<p>A küszöbre apró mákszemeket szórtak. A feltétel az volt, hogy a rontó szedje össze mindet, egyenként, mielőtt kárt tehetne.</p>
+<p>Ugyanaz a nyelvtan. Csak a másik ember felé fordított éllel.</p>
+<p><strong>Az Ikanában itt van a határ.</strong> A szerkezetet használjuk, ezt a fordulatot nem. Nem azért, mert ítélkezünk a régiek fölött — az ő zárt, kiszolgáltatott világukban ennek is megvolt a maga kényszerű logikája. Hanem mert ma már nincs rá szükségünk.</p>
+<p>Két dolog nem fér bele: <strong>nem ígér eredményt, és nem irányul másik emberre.</strong> Minden más belefér.</p>
+<figure class="artfig"><picture><source type="image/avif" srcset="img/rao-makszem-480.avif 480w, img/rao-makszem-800.avif 800w, img/rao-makszem-1280.avif 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><source type="image/webp" srcset="img/rao-makszem-480.webp 480w, img/rao-makszem-800.webp 800w, img/rao-makszem-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><img src="img/rao-makszem-1280.jpg" alt="Apró mákszemek egy régi faküszöb repedéseiben, mellette szárított kamillacsokor" width="1280" height="1600" loading="lazy" decoding="async"></picture><figcaption>Mákszem a küszöb repedésében. A feltétel: szedje össze mind.</figcaption></figure>
+<h2>Egy dolog, amit meg lehet csinálni</h2>
+<p>Vegyél elő valamit, ami hónapok óta visszajár benned. Nem feltétlenül betegséget — egy gondolatot, egy szorongást, egy visszatérő önvádat, ami mindig ugyanakkor és ugyanúgy szólal meg.</p>
+<p>Írd le <strong>egyetlen sorban, ha–akkor szerkezetben.</strong></p>
+<p>Keress hozzá feltételt a saját mindennapjaidból. Olyat, amiről pontosan tudod, hogy soha, semmilyen körülmények között nem fog teljesülni. Ne a piros havat vedd át: <strong>legyen a tiéd.</strong></p>
+<p>Aztán mondd ki háromszor, hangosan.</p>
+<p>Nem attól lesz könnyebb, hogy elhiszed a csodát. Hanem attól, hogy kimondtad a feltételt — és onnantól az a gondolat nem jön be hívatlanul. Engedélyt kellene kérnie, egy zárt ajtónál.</p>
+<figure class="artfig"><picture><source type="image/avif" srcset="img/rao-zokni-480.avif 480w, img/rao-zokni-800.avif 800w, img/rao-zokni-1280.avif 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><source type="image/webp" srcset="img/rao-zokni-480.webp 480w, img/rao-zokni-800.webp 800w, img/rao-zokni-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"><img src="img/rao-zokni-1280.jpg" alt="Egy gyapjúzokni fekszik egy napsütötte terrakotta konyhakövön, mellette apró sárga mezei virág" width="1280" height="1600" loading="lazy" decoding="async"></picture><figcaption>Zokni, konyhakő, délelőtti fény. Ennyi kell hozzá.</figcaption></figure>
+<blockquote><span class="t">A tanítás</span><p>A legtöbben úgy állunk a bajunkhoz, hogy kérünk tőle. Múljon el. Ne jöjjön vissza. Hagyjon békén. Könyörgünk neki, vagy harcolunk vele.</p><p>Ezek a régi szövegek mást csinálnak. Nem kérnek. <strong>Keretet adnak.</strong> Kijelölik, mikor jöhet vissza a baj — és azt a pillanatot úgy választják meg, hogy soha ne érkezzen el.</p><p>Aki ezt kimondja, az nem küzd. Rendezi a viszonyt.</p><p>És ezt a mozdulatot nem kell megtanulnod. Benne van a nyelvedben, és minden áldott nap használod. <strong>Majd ha piros hó esik.</strong> Akkor, és nem előbb.</p><p>A nagyanyáid nyelvtana ott van a szádban. Eddig viccnek hitted.</p></blockquote>
+<h2>Kérdések</h2>
+<details class="kq2"><summary>Ez varázslás?</summary><div class="kq2b"><p>Az. A gyűjtés is mágikus szövegként tartja számon, és nem nevezi másnak.</p><p>Csak nem köd van benne, hanem nyelvtan: a mondat rendje szorítja sarokba azt, amitől félünk. Az Ikanában két dolog nem fér bele — nem ígér eredményt, és nem irányul másik emberre. Minden más belefér.</p></div></details>
+<details class="kq2"><summary>Honnan tudom, hogy ezek valódi szövegek, és nem most találta ki valaki?</summary><div class="kq2b"><p>Mert ki vannak adva, és vissza lehet keresni. Pócs Éva gyűjtése kritikai kiadás: a kötetben a szövegek mellett ott áll a hely, ahonnan való, és a típusszám, ami alatt szerepel.</p><p>Amit én itt nem tudok mellétenni, azt az írás végén meg is írom. Ennyi, és nem több.</p></div></details>
+<details class="kq2"><summary>Miért pont háromszor?</summary><div class="kq2b"><p>Mert a gyűjtött szövegek mellett ez áll: háromszor kell mondani. Ez a leggyakoribb ismétlésszám a magyar anyagban.</p><p>Hogy miért pont három, arra nincs ellenőrizhető válaszom. A szokást tudom, a magyarázatát nem.</p></div></details>
+<details class="kq2"><summary>Mi van, ha nem jut eszembe lehetetlen feltétel?</summary><div class="kq2b"><p>Nézz körül ott, ahol vagy. A régiek is ezt csinálták: a száraz fa ott állt a kertben, a folyó ott folyt a falu alatt.</p><p>Nem kozmikus képeket kerestek. Olyat kerestek, ami előttük volt, és amiről mindenki tudta, hogy sosem fordul meg.</p></div></details>
+<details class="kq2"><summary>Kell hinni benne, hogy működjön?</summary><div class="kq2b"><p>Hogy mitől működik, arra nincs adatom, és nem is állítok róla semmit.</p><p>Azt viszont látni lehet, mi történik, amikor kimondod: a visszajáró gondolatnak hirtelen feltétele lesz. Eddig csak jött. Mostantól van egy mondat, ami elé áll.</p></div></details>
+<details class="kq2"><summary>Mondhatok ilyet valakire?</summary><div class="kq2b"><p>Itt húzódik a határ. A rontó, ártó feltételeket elengedjük.</p><p>A nyelv erejét védelemre és határhúzásra használjuk, nem támadásra. Ez az egyetlen kemény szabály, és nem lehet megkerülni.</p></div></details>
+<details class="kq2"><summary>A betegség helyett mire használhatom?</summary><div class="kq2b"><p>Bármilyen belső rágódásra, makacs félelemre, visszatérő rossz szokásra. A szerkezet nem a bajhoz tartozik, hanem a mondathoz.</p></div></details>
+<details class="kq2"><summary>Mi az a gilka?</summary><div class="kq2b"><p>A torokgyulladás, mandulagyulladás népi neve a moldvai és a gyimesi magyar nyelvjárásban.</p></div></details>
+<details class="kq2"><summary>Miért van ennyi különböző forma?</summary><div class="kq2b"><p>Mert a gyűjtés szerkezet szerint rendezi a szövegeket, és annyi fejezet lett, ahányféleképpen a nyelv neki tudott menni a bajnak.</p><p>Kérés, parancs, hasonlat, ellentét, tagadás, számlálás — és a legravaszabb: a teljesíthetetlen feltétel.</p></div></details>
+<p class="src">A szövegek forrása Pócs Éva: Magyar ráolvasások I–II., MTA Könyvtára, 1985–86. A kötet szabadon olvasható az MTA Könyvtárának oldalán. A lehetetlen feltétel a gyűjtésben önálló típus, saját fejezettel; a számláló és a tagadó szövegeknek szintén külön fejezetük van. A gilkára mondott szöveg moldvai, a kelésre mondott gyimesi. A többi idézett szöveghez nem tudom ideírni a falut és a típusszámot, mert nincs a kezemben: a kötetben ott állnak, nálam most nem — ezért a típust állítom róluk, nem az adatközlőt. A szövegek a gyűjtés helyesírásával szerepelnek. Ez az írás nem orvosi tanács.</p>
+<p class="nincs-teszt">Ehhez az íráshoz nem tartozik teszt. Ahol magadra ismerhetsz, ott a cikk végén találod.</p>
+<div class="rao-ajanlo"><p class="rao-fej">A ráolvasás hete</p><p class="rao-al">Hét nap, hét levél. Az első azonnal érkezik.</p><p class="rao-mi">Végigmegyünk a formákon — <em>ahogyan — úgy</em>, <em>amikor — akkor</em>, a tagadás és a lehetetlen feltétel —, mindegyikhez gyűjtött szövegekkel. A hetedik napon megcsinálod a sajátodat.</p></div><form class="signup rao-signup" data-tipus="raolvasas" novalidate><p class="hp" hidden aria-hidden="true"><label>Hagyd üresen: <input name="website" tabindex="-1" autocomplete="off"></label></p><span class="disz" aria-hidden="true">&#10086; &#10087; &#10086;</span><label for="su-email-lf">Elküldjem e-mailben?</label><div class="row"><input id="su-email-lf" type="email" name="email" required autocomplete="email" inputmode="email" placeholder="az e-mail-címed"><button type="submit">Kérem</button></div><p class="su-msg" role="status" hidden></p><p class="fine">Hét levél, hét napon át. Semmit nem ígér, és nem irányul senkire. Mást nem küldök, és bármikor leiratkozhatsz.</p></form>
+<aside class="tovabb"><p>Ebből ennyit tudtunk most elmondani. Egy írás megmutatja, merre nézz. A többit nem lehet elolvasni, csak végigjárni.</p><p>Ha többet szeretnél tudni, gyere a tanfolyamra. Járjuk együtt az égi kört, te pedig haladj a saját körödön, a természet törvényei szerint.</p><a class="tovabb-gomb" href="#tanfolyam">Gyere a tanfolyamra</a></aside>`}
 );
+
+Object.assign(REL, {
+ "lehetetlen-feltetel":["raolvasas-nyelvtana","varazslas-szavai","nem-betegseg","a-szabaly"]
+});
 
 Object.assign(REL, {
  "ukapa-full":["magam","boldog","ket-szo","kikelet"],
