@@ -578,6 +578,7 @@ body>header.site-head,body>main,body>footer{position:relative;z-index:1}
   <p>Annyi vagyok, aki sokat ült öregek mellett, aztán sokat olvasott utánuk.</p>
   <p>Ezért van minden mellett évszám és oldalszám: hogy ne kelljen elhinned nekem semmit. Ha hibát találsz benne, írd meg, kijavítom, és azt is kiírom, hogy javítottam.</p>
   <p class="zar"><strong>Nézz utána. A forrás ott áll mellette, és ettől az egész a tiéd lesz, nem az enyém.</strong></p>
+  <details class="kq"><summary>Miért így épülnek fel az írások?</summary><p>Mert nem az a cél, hogy elolvasd. Az, hogy megmaradjon belőle valami.</p><p>Mindegyik írás ugyanazon az öt szabályon áll, és nem ötletszerűen. A végén megmutatom, mi van mögötte mérésben is.</p><p><b>Úgy van megírva, mintha leülnék melléd.</b> Nem előadás és nem tanulmány. Ahogy gyerekként leültem a faluban az öregek mellé, ők meg beszéltek hozzám: mondat mondat után, ugrás nélkül. Amit így hallasz, arra másképp emlékszel, mint arra, amit felolvasnak neked.</p><p><b>Rövid kérdésekkel kezdődik.</b> Mire az első bekezdéshez érsz, te már válaszoltál néhányszor. Így nem kívülről nézed, amiről szó van.</p><p><b>Minden szakaszban van valami fogható.</b> Egy évszám, egy tárgy, egy asszony neve. Ahol csak gondolat lenne, ott elszáll.</p><p><b>Egy szó sem marad megmagyarázatlanul</b> ott, ahol először előfordul. Ha egy szón átsiklasz, onnantól a többi sem áll meg benned.</p><p><b>A végén kérdések vannak.</b> Ez a legfontosabb rész, és nem díszítés.</p><p>Azért a kérdés, mert az újraolvasástól azt <em>érzed</em>, hogy tudod, a kérdéstől pedig tudod is. Ezt megmérték.<details class="f"><summary>forrás</summary><span class="f-be">A diákok elolvastak egy szöveget, majd az egyik csoport újra meg újra átolvasta, a másik helyette visszakérdezést kapott, visszajelzés nélkül. Öt perccel később az újraolvasás adott jobb eredményt. Egy héttel később viszont a visszakérdezett csoport emlékezett többre.<span class="hol">Roediger, H. L. III – Karpicke, J. D.: Test-Enhanced Learning. Psychological Science, 17. évf. 3. sz. (2006), 249–255. o.</span></span></details></p><p>És nem egyetlen kísérletről van szó. Tíz tanulási technikát értékeltek végig, és kettő kapott magas minősítést: a visszakérdezés és az elosztott tanulás. Az újraolvasás, a kiemelés és az összefoglalás az alacsony csoportba került, vagyis pont az, amit a legtöbben csinálnak.<details class="f"><summary>forrás</summary><span class="f-be">Dunlosky, J. – Rawson, K. A. – Marsh, E. J. – Nathan, M. J. – Willingham, D. T.: Improving Students’ Learning With Effective Learning Techniques. Psychological Science in the Public Interest, 2013. januári szám.<span class="hol">Egy 2021-es metaelemzés 242 vizsgálat és 169 179 résztvevő adatán ugyanezt a két technikát találta a leghatékonyabbnak.</span></span></details></p><p>Ezért nincs a cikkek alatt teszt. A kérdés maga a teszt, és azt magadnak teszed fel. Amire magadtól válaszolsz, az a tiéd marad.</p></details>
   <details class="kq kosz"><summary>Kinek köszönöm</summary>
     <p class="kosz-cim">Akiktől tanultam</p>
     <p>A rábaközi tudóknak és javasoknak, és az öregeknek, akik leültettek maguk mellé. A rábaközi, szigetközi, hansági és Sopron környéki embereknek.</p>
@@ -1142,6 +1143,8 @@ a.entry:hover h3,a.entry:focus-visible h3{color:var(--plum)}
 .art blockquote .t{font:500 .72rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--plum);display:block;margin-bottom:12px}
 .art .src{font:400 .82rem/1.6 var(--mono);color:var(--muted);margin:22px 0}
 .art .pull{font-size:1.12rem;font-weight:600;margin:22px 0}
+.art .pull.taj{font-size:1.2rem;font-weight:700;margin:26px 0 4px;letter-spacing:.005em}
+.art .mai{font-size:.95rem;color:var(--muted);margin:0 0 26px;font-style:italic}
 .qa{margin:40px 0 0;padding:24px 22px;background:var(--card);border:1px solid var(--rule)}
 .qa .lab{font:500 .72rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--brass);display:block;margin-bottom:14px}
 .qa .q{font-size:1.08rem;font-weight:600;font-style:italic;margin:0 0 12px}
@@ -1962,6 +1965,7 @@ const WORDS = [
   {w:"rontás", g:"Tíz sor a gyűjtésben, és egyik sem betegség. Lenyelt méreg, függés, kielégületlenség.", a:"nem-betegseg"},
   {w:"ráolvasás", g:"Rá, és olvasás. A mondatot rámondod valamire: a sebre, a vízre, a kenyérre.", a:"raolvasas-nyelvtana"},
   {w:"gilka", g:"A torokgyulladás neve moldvai és gyimesi magyar nyelvjárásban. Visszafelé számoltak rá: hétről hatra, egyről semmire.", a:"lehetetlen-feltetel"},
+  {w:"andaság", g:"Választott rokonság a rábaközi hagyományban. Akivel nem vagy vérbéli rokon, azzal rokonságra lehet lépni, ha egymást érdemesnek tartjátok.", a:"harom-nadszal"},
   {w:"ötödik lényeg", g:"Amit a lepárlóban a négy elem után kerestek. A Voynich 77. levelén a középső cső üres.", a:"voynich"}
 ];
 
@@ -4826,8 +4830,174 @@ ARTICLES.unshift(
 <p class="src">A szövegek forrása Pócs Éva: Magyar ráolvasások I–II., MTA Könyvtára, 1985–86. A kötet szabadon olvasható az MTA Könyvtárának oldalán. A lehetetlen feltétel a gyűjtésben önálló típus, saját fejezettel; a számláló és a tagadó szövegeknek szintén külön fejezetük van. A gilkára mondott szöveg moldvai, a kelésre mondott gyimesi. A többi idézett szöveghez nem tudom ideírni a falut és a típusszámot, mert nincs a kezemben: a kötetben ott állnak, nálam most nem — ezért a típust állítom róluk, nem az adatközlőt. A szövegek a gyűjtés helyesírásával szerepelnek. Ez az írás nem orvosi tanács.</p>
 <p class="nincs-teszt">Ehhez az íráshoz nem tartozik teszt. Ahol magadra ismerhetsz, ott a cikk végén találod.</p>
 <div class="rao-ajanlo"><p class="rao-fej">A ráolvasás hete</p><p class="rao-al">Hét nap, hét levél. Az első azonnal érkezik.</p><p class="rao-mi">Végigmegyünk a formákon — <em>ahogyan — úgy</em>, <em>amikor — akkor</em>, a tagadás és a lehetetlen feltétel —, mindegyikhez gyűjtött szövegekkel. A hetedik napon megcsinálod a sajátodat.</p></div><form class="signup rao-signup" data-tipus="raolvasas" novalidate><p class="hp" hidden aria-hidden="true"><label>Hagyd üresen: <input name="website" tabindex="-1" autocomplete="off"></label></p><span class="disz" aria-hidden="true">&#10086; &#10087; &#10086;</span><label for="su-email-lf">Elküldjem e-mailben?</label><div class="row"><input id="su-email-lf" type="email" name="email" required autocomplete="email" inputmode="email" placeholder="az e-mail-címed"><button type="submit">Kérem</button></div><p class="su-msg" role="status" hidden></p><p class="fine">Hét levél, hét napon át. Semmit nem ígér, és nem irányul senkire. Mást nem küldök, és bármikor leiratkozhatsz.</p></form>
-<aside class="tovabb"><p>Ebből ennyit tudtunk most elmondani. Egy írás megmutatja, merre nézz. A többit nem lehet elolvasni, csak végigjárni.</p><p>Ha többet szeretnél tudni, gyere a tanfolyamra. Járjuk együtt az égi kört, te pedig haladj a saját körödön, a természet törvényei szerint.</p><a class="tovabb-gomb" href="#tanfolyam">Gyere a tanfolyamra</a></aside>`}
+<aside class="tovabb"><p>Ebből ennyit tudtunk most elmondani. Egy írás megmutatja, merre nézz. A többit nem lehet elolvasni, csak végigjárni.</p><p>Ha többet szeretnél tudni, gyere a tanfolyamra. Járjuk együtt az égi kört, te pedig haladj a saját körödön, a természet törvényei szerint.</p><a class="tovabb-gomb" href="#tanfolyam">Gyere a tanfolyamra</a></aside>`},
+{id:"harom-nadszal", tag:"Rábaköz · Lifton 1961 · Sampson 1997",
+ title:"A táltos három nádszálon áll. Egy nádszálon nem áll meg senki",
+ teaser:"A szeretet egy a háromból. Ha egyedül marad, abból lesz a baj.",
+ sub:"Mitől jó egy eszmerendszer, és mit vesz el tőled a buzgó szeretet.",
+ tovabbad:"A buzgó szeretet a hármat egyre húzza össze. Aki ezt egyszer látta működni, fel fogja ismerni.",
+ body:`<p class="yes"><span>Voltál már olyan közösségben, ahol mindenki nagyon kedves volt?</span><span>És észrevetted, hogy valamit mégsem lehet kimondani?</span><span>Hogy aki kérdez, az még nem tart ott?</span><span>Hogy a szeretetre hivatkoztak, amikor nemet mondtál?</span><span>Hogy jó volt bemenni, és fáradtan jöttél ki?</span><span>Hogy nem tudtad megmondani, mi a baj?</span><span>És hogy erről nem volt kivel beszélni?</span></p>
+<p>Képzeld el a kört. Mindenki mosolyog, mindenki ölel, a gyertya ég. Aztán valaki megkérdezi, mi lesz a pénzzel, amit befizetett.</p>
+<p>És a szoba elhallgat.</p>
+<p>Nem kiabál senki. Nem dob ki senki. Csak annyit mondanak, lágyan, résztvevően: <em>érdekes, hogy pont ez jött fel benned.</em></p>
+<p>Ennyi. Ebben az egy mondatban van benne az egész írás. És egy dolgot már most elárulok: ennek a mondatnak <strong>neve van.</strong> Több mint hatvan éve. A végén visszajövünk rá.</p>
+<h2>Mielőtt belekezdenék: ez nem hit</h2>
+<p>Nem kell elhinned semmit ahhoz, hogy ez az írás használható legyen neked.</p>
+<p>Nincs benne istennév, amit el kell fogadnod. Nincs benne szertartás, amit el kell végezned. Nincs benne tanítás, amire rá kell bólintanod.</p>
+<p>Négy szó van benne, három hármas, és egy módszer, amivel bármit leellenőrizhetsz. Ezt az írást is.</p>
+<p>Ha vallást keresel, rossz helyen jársz. Ha keretet keresel, maradj.</p>
+<h2>A négy szó, ami törvény</h2>
+<p>Ahogy a Rábaközben mondták, egyszerűen, ahogy ezek az emberek beszéltek:</p>
+<p class="pull taj">Në bánts, në árts, istápolj, segíts!</p>
+<p class="mai">Ne bánts, ne árts, gondoskodj, segíts.</p>
+<p>Két tiltás, két biztatás. Az istápolj ma már ritka szó: azt jelenti, gondoskodj róla, tartsd a hátad mögötte.</p>
+<p>És mellette a másik, amit Jó Szomszédság Törvényének hívtak:</p>
+<p class="pull taj">Mindënt szabad, ami másnak nëm árt.</p>
+<p class="mai">Mindent szabad, ami másnak nem árt.</p>
+<p>Olvasd el még egyszer. Nincs benne, hogy mit higgy. Nincs benne, hogy kit szeress. Nincs benne, hogyan éld az életed.</p>
+<p>Egy határ van benne. És minden, ami azon belül van, a tiéd.</p>
+<p>Mai szóval ugyanez három fogalom: <strong>határ, beleegyezés, önrendelkezés.</strong> Ezek a szavak ma mindenkinek ismerősek. Ugyanazt jelentik. Százötven éve még nem volt rájuk szavunk, csak szabályunk volt rájuk.</p>
+<p>A négy szó alá pedig tizenhat tétel tartozik: <strong>hét javallat és kilenc tilalom.</strong> A javallatok közt olyanok, hogy legyen tartásod, amiért kiállsz; oltalmazd, aki az oltalmad alá fut; ne vidd magaddal sírba a tudományodat; gondod legyen minden közösségre, aminek tagja vagy. A tilalmak közt pedig olyanok, hogy ne erősködj, ne hazudj, és ne sanyargasd azt, aki a kényedre került.</p>
+<p>Tizenhat kézzelfogható dolog. Egy sincs köztük, amit ne lehetne holnap reggel eldönteni.</p>
+<h2>A táltos három nádszálon áll</h2>
+<p>Ezt sokan szépnek hallják, és nem értik. Pedig nem érteni kell először. <strong>Tudni kell.</strong></p>
+<p>A Hanyban rengeteg nád volt, és a legjobb nádat itt aratták. Minden családban volt <strong>nádarató cipő</strong>, a paucs. Nyírfából készült.</p>
+<p>Azért kellett, mert a nádasba bele lehet süllyedni. A cipő <strong>elosztotta a testsúlyt</strong>, és attól tartott meg a nád. Volt hozzá kasza is, üllő is, és apáról gyerekre szállt.</p>
+<p>Aki nádat vágott, az a lábában tudta, mit jelent megállni a nádon. Nem erő kellett hozzá, és nem ügyesség. Az kellett, hogy <strong>ne egy pontra nehezedj.</strong></p>
+<h2>És ezért lett belőle jelkép</h2>
+<p>A néphit szerint a táltos szó szerint megáll három nádszálon, és ezt sokan látni vélték.</p>
+<p>A szöveg viszont kimondja, hogy ez nem mutatvány:</p>
+<p class="pull taj">Három erény ez: igazság, böcsesség, szeretet.</p>
+<p class="mai">Három erény: igazság, bölcsesség, szeretet.</p>
+<p>A böcsesség a bölcsesség, ahogy a Rábaközben mondták, ugyanúgy, ahogy a böcsületet is.</p>
+<p>Nehéz rajtuk megállni, mert <strong>törékenyek, mint a száraz nád, de hajlékonyak is, mint az eleven nád.</strong> Töretlenül csak kiváló lelkek képesek rá.</p>
+<h2>Amit ebből én értek</h2>
+<p>A nádas négy dolgot tanít, és mind a négy igaz arra is, ami rajta áll.</p>
+<p><strong>Egy szálra nem teheted a súlyod.</strong> Aki csak az igazságot gyakorolja, kemény lesz, és elvágja azt, akit tartania kéne. Aki csak a szeretetet, azt elnyeli. Aki csak a bölcsességet, az nézi a dolgot, és nem lép bele.</p>
+<p><strong>Az egyensúly nem helyzet, hanem munka.</strong> A nádason nem lehet megállni és ott maradni. Menni kell, és minden lépésnél újra elosztani a súlyt. Aki azt hiszi, hogy egyszer beállította, az süllyed.</p>
+<p><strong>Ha egy eltörik, még kettő van.</strong> Ezért nem kettő és nem egy. A három nem díszítés. A három a tartalék.</p>
+<p><strong>És nem a nád a rossz, ahol elsüllyedsz.</strong> A lépés volt rossz. Ezt a legnehezebb elfogadni, mert kényelmesebb azt mondani, hogy a hagyomány rossz, az ember rossz, a közösség rossz. Néha csak rosszul léptél rá.</p>
+<p>Ez nem költői kép volt. Ez munka volt, és aki csinálta, az a testével tudta.</p>
+<h2>És a szeretet maga is három</h2>
+<p>Itt van a válasz arra, amiért ez az egész írás született.</p>
+<p>A hagyomány szerint a szeretet soha nem egy dolog. Három, és mindegyiknek más a dolga:</p>
+<p class="pull">Van szeretkezés, szeretet, szerelem.</p>
+<p>A <strong>szeretkezés</strong> a szaporodásért van. A <strong>szeretet</strong> a biztonságérzetért. A <strong>szerelem</strong> pedig a lélek révületéért, amely nőt és férfit testi-lelki örök epekedésben Isten szellemével összeköt.</p>
+<p>Három külön dolog, három külön feladattal. És a szöveg két helyen is kimondja, hogy ez a hármasság a lényeg:</p>
+<p class="pull">A szeretet, szerelem és szeretkezés hármasság a Jó Istenség legfontosabb találmánya.</p>
+<p class="pull">A szeretet-szerelem-szeretkezés isteni hármasságán semmi rossz nem tud erőt venni.</p>
+<p>Olvasd el még egyszer azt a második mondatot. Nem azt mondja, hogy a szereteten nem tud erőt venni a rossz. Azt mondja, hogy <strong>a hármasságán</strong> nem tud.</p>
+<p>Ez a különbség az egész írás tengelye.</p>
+<h2>Mit csinál a buzgó szeretet</h2>
+<p>Most már meg lehet fogalmazni pontosan, mi a baj vele.</p>
+<p>A buzgó szeretet <strong>összehúzza a hármat egyre.</strong> Marad belőle a biztonságérzet, és elvész mellőle a másik kettő. Nincs test, nincs révület, nincs saját élet. Csak az, hogy valahova tartozol, és hogy ott melegben vagy.</p>
+<p>Ami egy lábon áll, azt el lehet billenteni. És ezt bárki meg tudja tenni, aki rájön.</p>
+<p>Mert ha csak a biztonságérzet maradt, akkor <strong>annak elvételével lehet irányítani téged.</strong> Nem kell kiabálni veled. Elég, ha egy kicsit hűvösebbek lesznek. Elég, ha nem szólnak hozzád egy estén át.</p>
+<p>A hagyomány ehhez még egy szót ad, és ez mindennél pontosabb: <em>minden erőltetett hit szolgaság.</em></p>
+<h2>Ahogy megbizonyosodsz</h2>
+<p>A harmadik hármas a gyógyászatból való, és a szöveg maga nevezi így: <strong>az oknyomozás hármassága.</strong></p>
+<p class="pull">Ránézés. Tapintás. Kérdezés.</p>
+<p>A tudó nem vaktában gyógyított. Megnézte az embert: sápadt-e, görnyedt-e, hogyan áll. Megtapintotta: rugalmas-e a bőr, fáj-e nyomásra. Aztán végigkérdezte, és nem csak a bajt, hanem az élete minden vonatkozását.</p>
+<p>Azért kérdezett ennyit, mert a kezelést <strong>az emberre szabta, nem a betegségre.</strong></p>
+<blockquote><span class="t">Ez a rész az én olvasatom</span><p>A könyvben ez a hármasság a betegre vonatkozik, nem közösségekre. Hogy ugyanezt egy körre, egy munkahelyre, egy családi asztalra is alkalmazni lehet, az az én olvasatom, és nem a forrás állítása.</p><p>Ránézel: milyen arccal jönnek ki onnan az emberek. Megtapintod: mi történik, ha nemet mondasz. Végigkérdezed: nem a tanítást, hanem azt, hogyan élnek.</p></blockquote>
+<h2>Kétkedj</h2>
+<p>És itt van az, ami az egészet megvédi. Ez a hagyomány azt mondta a tanítványnak, hogy <strong>ne higgyen neki.</strong></p>
+<p class="pull taj">Kétkëdj! A hit a gondókodást pótolja. Kétkëdj, kutass, győződj mëg. Asztán ha mëggyőződtél, në azt mondd: ezt hiszëm. Azt mondd: tudom.</p>
+<p class="mai">Kételkedj! A hit a gondolkodást pótolja. Kételkedj, kutass, győződj meg. Aztán ha meggyőződtél, ne azt mondd: ezt hiszem. Azt mondd: tudom.</p><p>Vagyis: ne fogadj el semmit csak azért, mert mondják. Nézz utána, és ha megbizonyosodtál, akkor már nem hiszed. Tudod.</p>
+<p>Van hozzá egy másik mondat is, egy gyógyító táltostól: <em>a szilárd hit kényelem és butaság közös eredménye. Az okos és igyekvő nem hisz, hanem meggyőződik, noha az fáradságos.</em></p>
+<p>A mesterek nem úgy beszéltek, hogy ez így van. Úgy beszéltek, hogy <strong>így véljük, így gondoljuk.</strong> Azt is mondták, hogy Isten nevében kérni lehet, parancsolni nem. És hogy senki nem cseresznyézett Istennel egy tálból, vagyis senki ne mondja meg neked, mit akar tőled az ég.</p>
+<h2>Négy jel, amiről megismered</h2>
+<p>Ebből négy ismertetőjegy jön ki. Jegyezd meg őket, mert bárhol használhatod.</p>
+<p><strong>Van benne határ.</strong> Nem csak érzés. Ki van mondva, hol az állj. <em>Ma úgy mondjuk: önrendelkezés.</em></p>
+<p><strong>Szabad benne kérdezni.</strong> Nem jutalmazza a hitet, és nem bünteti a kételyt. <em>Ma úgy mondjuk: átláthatóság.</em></p>
+<p><strong>Nem beszél az ég nevében.</strong> Aki ezt teszi, a saját véleményét adja el neked isteni parancsként. <em>Ma úgy mondjuk: nincs megkérdőjelezhetetlen tekintély.</em></p>
+<p><strong>Ki lehet belőle lépni.</strong> Úgy, hogy közben nem leszel bukott ember. <em>Ma úgy mondjuk: a kilépés joga.</em></p>
+<blockquote><span class="t">Amit én láttam ebből</span><p>Ez a rész a sajátom. Nem forrás és nem gyűjtés. Ezt megéltem.</p><p>A Rábaközben nőttem fel, és Fertőd környékét is jól ismerem. Ott ez a négy szó nem elmélet volt. Működött.</p><p>Gyerekként elengedtek egyedül a boltba. Nem azért, mert akkor biztonságosabb volt a világ. Azért, mert mindenki tudta, kinek a gyereke vagyok. Az Ilonka gyereke. Ennyi volt a védőháló.</p><p>És nem úgy védtek, hogy szerettek. Nem ismert engem mindenki olyan közelről. Hanem úgy, hogy ha baj lett volna, beleszóltak volna. Ez nem ugyanaz.</p><p>Senki nem bántott senkit. Nem azért, mert jobb emberek voltunk. Azért, mert kiderült volna, és mert egyek voltunk.</p><p>Évtizedekkel később, amikor a saját gyerekeimet engedtem el egyedül, ugyanez volt. Tudták, kinek a fia. Volt közösség.</p><p>Nem ölelkezés. Figyelem.</p></blockquote>
+<h2>Van erre egy szó, és nem a testvériség</h2>
+<p>A hagyománynak saját szava van arra, amit az előbb leírtam. <strong>Andaság.</strong></p>
+<p>A szöveg meg is adja a jelentését: <em>andaság, testvériség. Ha ki nem vérbéli rokon, avval rokonságra lehet lépni, ha egymást érdemesnek tartják.</em></p>
+<p>A mondákban végig ez szerepel. Testvériséget kötöttek, és attól kezdve andák voltak. És a szöveg külön kiemeli, hogy ezt komolyan csinálták, nem játékból.</p>
+<p><strong>Választott rokonság.</strong> Nem vér szerinti, hanem kölcsönös elismerés alapján: ha egymást érdemesnek tartják.</p>
+<p>Akik a faluban tudták, kinek a gyereke vagyok, azok nem voltak a rokonaim. Mégis úgy viselkedtek. Ennek a szónak a neve ez.</p>
+<h2>Ennek ma neve van, és mérik is</h2>
+<p>Hogy ez ne nosztalgia legyen, hanem bizonyíték: pontosan ezt mérték meg, és nem is akárhol.</p>
+<p>1997-ben három kutató, Robert Sampson, Stephen Raudenbush és Felton Earls 343 chicagói városrész 8782 lakosának válaszait elemezte. A tanulmány a Science-ben jelent meg.</p>
+<p>A neve <strong>kollektív hatóképesség.</strong> A meghatározása szó szerint ez: a szomszédok közti kölcsönös bizalom, párosulva azzal, hogy hajlandók közbelépni a közös érdekében, különösen hogy felügyeljék a gyerekeket és fenntartsák a rendet.</p>
+<p>Ahol ez magasabb volt, ott kevesebb volt az erőszak. És erősebb előrejelzőnek bizonyult, mint a hagyományosak: mint a szegénység, a lakosság összetétele vagy az, hogy mennyien költöznek el onnan.</p>
+<p>Earls így foglalta össze a legfontosabb elemét: a lakók hajlandósága arra, hogy beleszóljanak a gyerekek életébe.</p>
+<p>És most jön, amiért ez ide tartozik. Sampson külön kimondta, hogy ez <strong>nem a sűrű, bensőséges érzelmi kötelékekről szól</strong> — azt a feltevést elavultnak nevezte. Ami számít: a működő bizalom és a közös hajlandóság a cselekvésre.</p>
+<p>Vagyis a témában a legnagyobb városkutatás ugyanoda jutott, ahova egy hansági ember. Nem a szeretet tartja össze a közösséget. A szabály, ami érvényben van.</p>
+<h2>Ez nem falusi különcség</h2>
+<p>Most tegyünk egy kitérőt, mert ez engem is meglepett.</p>
+<p>1859-ben egy angol filozófus, John Stuart Mill kiadott egy könyvet A szabadságról címmel. A könyv magva egyetlen gondolat: a hatalomnak egyetlen jogos oka van arra, hogy valakit akarata ellenére korlátozzon, az, hogy <strong>másnak kárt ne okozzon.</strong></p>
+<p>Ezt ma ártalom-elvnek hívják, és ez a modern jogállam alapköve.</p>
+<p>Ugyanaz, mint a Jó Szomszédság Törvénye. Nem hasonlít rá. Ugyanaz.</p>
+<p>Egy hansági ember és egy angol filozófus ugyanarra jutott, és egyikük sem tudott a másikról. Mill nem járt a Hanyban, annyi biztos.</p>
+<p>A kételyre is van párja, és az még régebbi. Buddha a kálámáknak azt mondta: ne fogadj el valamit azért, mert hagyomány, mert szent iratban áll, vagy mert a tanítód mondta. Nézd meg magad. És ha megbizonyosodtál róla, akkor fogadd el.</p>
+<p>Huszonöt évszázad. Ugyanaz a mondat.</p>
+<p>Karl Popper pedig 1945-ben kimondta a mércét: egy állítás akkor vehető komolyan, ha <strong>meg lehet cáfolni.</strong> Amit nem lehet megcáfolni, az nem erős. Az csak sérthetetlen.</p>
+<p>Erre gondolj, ha valaki azt mondja neked, hogy ez egy elavult parasztvallás. Nem maradt el a kortól. <strong>Megelőzte.</strong></p>
+<h2>Amit a buzgó szeretet még elvesz</h2>
+<p>A biztonságérzeten kívül van még valami, ami eltűnik, és ez a legnehezebben észrevehető: <strong>a vita lehetősége.</strong></p>
+<p>Ahol a szeretet a mérce, ott nem tudsz vitatkozni. Mert aki nem ért egyet, az nem téved, hanem nem szeret eléggé. A kérdésedből jellemhiba lesz. Nem megcáfolnak, hanem megsajnálnak.</p>
+<p>Próbáld ki fejben. Mondd ki, hogy ezzel nem értek egyet. Aztán mondd ki azt a választ, hogy érzem, hogy most nagyon sok fájdalom van benned.</p>
+<p>Érzed a különbséget? Az egyik egy mondat. A másik egy ajtó, ami becsukódik.</p>
+<h2>Aki ezt végigkutatta</h2>
+<p>Robert Jay Lifton pszichiáter. 1953-ban kezdte: koreai hadifogságot megjárt amerikai katonákat kérdezett ki, huszonötöt, plusz tizenöt kínait, akik egyetemi átnevelés után menekültek el. 1961-ben adta ki, amit ebből megértett.</p>
+<p>Nyolc kritériumot írt le. Az ő szavával: nyolc szempont, <strong>amely alapján bármely környezet megítélhető.</strong></p>
+<p>Kettő közülük szóról szóra a rábaközi szabályok ellentéte.</p>
+<p><strong>A szent tudomány:</strong> a csoport tanítása a Végső Igazság, és kérdezni vagy vitatkozni nem szabad. Ez a Kétkedj pontos fordítottja.</p>
+<p><strong>A nyelv megterhelése:</strong> gondolatmegállító közhelyek. Olyan mondatok, amiknek az a dolguk, hogy ne gondolkodj tovább. Lifton a nem-gondolkodás nyelvének hívta.</p>
+<p>És most menj vissza az írás elejére.</p>
+<p class="pull">Érdekes, hogy pont ez jött fel benned.</p>
+<p>Ez az. Tankönyvi gondolatmegállító közhely. Nem válasz a kérdésedre. Az a dolga, hogy ne legyen kérdésed.</p>
+<p>Lifton még valamit leírt, és ezt érdemes megjegyezni: ahol ez a szerkezet megjelenik, ott egy vallásból vagy egy politikai mozgalomból alig több lesz, mint egy zárt szekta. És hozzátette, hogy ugyanez megtörténhet egy <strong>tudományos szervezettel</strong> is.</p>
+<p>Nem a téma dönti el. A szerkezet.</p>
+<h2>Hol tart ez ma</h2>
+<p>Mérik, számokkal.</p>
+<p>1994-ben négy kutató, Chambers, Langone, Dole és Grice összeállított egy skálát a csoportos lelki bántalmazás mérésére. A spanyol változata három tényezőt talált: alávetés, gondolatkontroll, kizsákmányolás.</p>
+<p>Azóta újabbak jöttek. Az egyiket 1480 fős nemzetközi mintán próbálták ki: 946 bántalmazott és 534 nem bántalmazott volt tag. Egy másikat 706 emberrel.</p>
+<p>És megvan a tényleges választóvonal is jó és rossz közösség között. A kutatás szerint a szektaszerű csoportokat az különbözteti meg a jóindulatúaktól, hogy <strong>etikátlan meggyőzési, ellenőrzési és kizsákmányolási eszközöket használnak.</strong></p>
+<p>Nem a hiedelem. Az eszköz.</p>
+<h2>Egy megjegyzés, ami ide tartozik</h2>
+<p>Az agymosás szó körül tudományos vita van, és ezt tisztességes kimondani. Vannak kutatók, akik szerint a fogalom túl tág, és van, aki a csoportkutatás egész irányzatát vitatja.</p>
+<p>Én ezért nem is ezt a szót használom. A szerkezetről beszélek, és arról, hogy mérhető. Ha nem hiszed el, nézz utána. Ez az írás pont erre biztat.</p>
+<h2>Hét kérdés, amit bárhol fel lehet tenni</h2>
+<p>Ezekre egy szóval lehet válaszolni.</p>
+<p>Ki lehet mondani, hogy nem?</p>
+<p>Lehet kérdezni úgy, hogy abból nem lesz baj?</p>
+<p>Van, akivel odakint is beszélhetsz róla?</p>
+<p>Ha holnap kilépnél, maradnál ember?</p>
+<p>Megmondják neked, hogy az ég mit akar tőled?</p>
+<p>Azt mondják, így van, vagy azt, hogy így gondoljuk?</p>
+<p>Jobban vagy tőle két nap múlva is?</p>
+<p>Egy nem még nem ítélet. Három már válasz.</p>
+<p>És most jön a nehezebbik fele: <strong>tedd fel ezeket az Ikanára is.</strong> Erre az írásra is.</p>
+<p>Nem vicc. Azok a kutatók 1994-ben ugyanezt tették fel maguknak: vannak-e olyan csoportok, egyetemi, vállalati, vallási, szakmai, amiket senki nem tartana szektának, mégis magas pontszámot érnének el.</p>
+<p>Én sem vagyok kivétel, és nem is akarok az lenni. Ha bármelyikre rossz választ kapsz, azt akarom tudni.</p>
+<h2>Egy dolog, amit meg lehet csinálni</h2>
+<p>Ezen a héten válassz ki egy helyet, ahová rendszeresen jársz. Lehet kör, lehet munkahely, lehet családi asztal.</p>
+<p>Fuss végig rajta a hét kérdésen. Fejben, csöndben. Ne mondd el senkinek.</p>
+<p>Aztán írd le egy papírra, hogy két nap múlva jobban vagy-e tőle, vagy fáradtabban.</p>
+<p>Ennyi. Ne dönts semmiről. Csak nézd meg.</p>
+<blockquote><span class="t">A tanítás</span><p>A régiek nem azt mondták, hogy szeress. Azt mondták: ne árts.</p><p>Ez elsőre szárazabbnak hangzik. Pedig pont fordítva van. A szeress parancsolható, számonkérhető, és rá lehet fogni valakire, hogy nem teljesítette. A ne árts nem rajtad kérhető számon, azt rajtuk lehet.</p><p>Ezért tették oda. Nem azért, mert hidegek voltak, hanem mert tudták, hogy egy szabály akkor véd meg téged, ha a másiknak is szól.</p><p>És amit a Hanyban tudtak, azt Londonban 1859-ben írták le először. Nem te vagy lemaradva, ha ezt választod.</p><p>A táltos három nádszálon áll, és a szeretet csak az egyik. Ez nem kevesebb szeretet. Ez az, ami megtartja: egy szál eltörik, három elbír.</p></blockquote>
+<p class="src">A rábaközi idézetek a tudók nyomtatásban megjelent szellemi hagyatékából valók; a szövegezésük a gyűjtőé, ezért itt egyszerűsítve állnak. A három nádszál, a négy szó, a hét javallat, a kilenc tilalom és a szeretet-szerelem-szeretkezés hármassága mind onnan. A városkutatás: Sampson, Raudenbush és Earls, Science, 1997. A nyolc kritérium: Robert Jay Lifton, 1961. A mérőskála: Chambers, Langone, Dole és Grice, 1994. Mill: A szabadságról, 1859. Popper: 1945. A rábaközi tájszólás alakjai Kiss Jenő mihályi tájszótárából (1979) és a kötetek saját szóhasználatából valók.</p>
+<p class="nincs-teszt">Ehhez az íráshoz nem tartozik teszt. A hét kérdés a teszt, és azt magadnak teszed fel.</p>
+<h2>Kérdések</h2>
+<details class="kq2"><summary>Honnan tudom, hogy egy közösség jót tesz-e nekem?</summary><div class="kq2b"><p>A hét kérdés erre való. Fuss végig rajta, és nézd meg, hány nem jön ki.</p><p>A legegyszerűbb jel pedig az, ami nem is kérdés: két nap múlva jobban vagy tőle, vagy fáradtabban. A test ezt hamarabb tudja, mint a fejed.</p></div></details>
+<details class="kq2"><summary>Mi a baj azzal, ha valaki a szeretetet teszi az első helyre?</summary><div class="kq2b"><p>Önmagában semmi. A baj akkor kezdődik, ha egyedül marad.</p><p>A szeretetben nincs benne, hogy hol az állj. A ne árts-ban benne van. Egy szabály, amit nem korlátoz semmi, előbb-utóbb mindennek az indoklása lesz, és akkor már azt is szeretetből teszik veled, ami árt.</p></div></details>
+<details class="kq2"><summary>Mit jelent a ne árts a gyakorlatban?</summary><div class="kq2b"><p>Azt, hogy a határ nem érzés kérdése, hanem kimondott dolog. Nem azt nézed, mit érzel iránta, hanem azt, hogy a tetted okoz-e kárt.</p><p>Mai szóval ez a beleegyezés és az önrendelkezés. A hagyomány ezt így mondta: mindent szabad, ami nem árt másnak.</p></div></details>
+<details class="kq2"><summary>Mi az a gondolatmegállító közhely?</summary><div class="kq2b"><p>Egy mondat, aminek nem az a dolga, hogy válaszoljon, hanem az, hogy lezárja a kérdést.</p><p>Robert Jay Lifton nevezte el 1961-ben. Úgy ismered fel, hogy a kérdésedre nem érkezik válasz, hanem rólad kezdenek beszélni.</p></div></details>
+<details class="kq2"><summary>Miért nehezebb kilépni egy kedves közösségből, mint egy szigorúból?</summary><div class="kq2b"><p>Mert a hidegből kimész, a melegből nem akarsz.</p><p>Ha ugyanaz a hely a biztonság forrása és a feszültség forrása is, akkor nem tudsz elmenni, mert ott a melegség, és nem tudsz megnyugodni, mert ott a nyomás is. Ez a kettő együtt tart bent.</p></div></details>
+<details class="kq2"><summary>Hogyan kérdezzek anélkül, hogy megbántanék valakit?</summary><div class="kq2b"><p>Ne a szándékukat kérdezd, hanem a működést. Nem azt, hogy jó emberek vagytok-e, hanem azt, hogy ki lehet-e mondani egy nemet.</p><p>Egy jó közösségben ez a kérdés nem sértés. Ha sértésnek veszik, az már maga a válasz.</p></div></details>
+<details class="kq2"><summary>Ez az írás egy konkrét csoportról szól?</summary><div class="kq2b"><p>Nem. Nincs benne egyetlen név sem, és nem is lesz.</p><p>A szerkezetről szól, ami sokféle helyen előáll: hívő körben, terápiás körben, munkahelyen, családban. A családban a leggyakrabban.</p></div></details>
+<details class="kq2"><summary>Honnan tudom, hogy ez a hagyomány nem találta ki mindezt utólag?</summary><div class="kq2b"><p>Jogos kérdés, és pont ezt a kérdést bátorítja maga a hagyomány.</p><p>Amit itt olvastál, az mind ki van adva és visszakereshető: a négy szó, a hét javallat, a kilenc tilalom, a három nádszál és a szeretet-szerelem-szeretkezés hármassága. A mellé tett kutatások pedig évszámmal és szerzővel állnak. Bárki utánanézhet.</p><p>Amit nem állítok: hogy minden szó így hangzott el a maga idejében. A szövegezés a gyűjtőé. A szabály viszont az övék.</p></div></details>
+<aside class="tovabb"><p>Ebből ennyit tudtunk most elmondani. Egy írás megmutatja, merre nézz. A többit nem lehet elolvasni, csak végigjárni.</p><p>Ha többet szeretnél tudni, gyere a tanfolyamra. Járjuk együtt az égi kört, te pedig haladj a saját körödön.</p></aside>`}
 );
+
+Object.assign(REL, {
+ "harom-nadszal":["a-szabaly","a-jo-koz","buun","negy-jegy"]
+});
 
 Object.assign(REL, {
  "lehetetlen-feltetel":["raolvasas-nyelvtana","varazslas-szavai","nem-betegseg","a-szabaly"]
